@@ -1,0 +1,1812 @@
+[
+  {
+    "id": "cn-bj-beijing",
+    "name": "北京",
+    "prov": "北京",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-tj-tianjin",
+    "name": "天津",
+    "prov": "天津",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sh-shanghai",
+    "name": "上海",
+    "prov": "上海",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-cq-chongqing",
+    "name": "重庆",
+    "prov": "重庆",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-he-shijiazhuang",
+    "name": "石家庄",
+    "prov": "河北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-he-tangshan",
+    "name": "唐山",
+    "prov": "河北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-he-qinhuangdao",
+    "name": "秦皇岛",
+    "prov": "河北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-he-handan",
+    "name": "邯郸",
+    "prov": "河北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-he-xingtai",
+    "name": "邢台",
+    "prov": "河北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-he-baoding",
+    "name": "保定",
+    "prov": "河北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-he-zhangjiakou",
+    "name": "张家口",
+    "prov": "河北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-he-chengde",
+    "name": "承德",
+    "prov": "河北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-he-cangzhou",
+    "name": "沧州",
+    "prov": "河北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-he-langfang",
+    "name": "廊坊",
+    "prov": "河北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-he-hengshui",
+    "name": "衡水",
+    "prov": "河北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sx-taiyuan",
+    "name": "太原",
+    "prov": "山西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sx-datong",
+    "name": "大同",
+    "prov": "山西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sx-yangquan",
+    "name": "阳泉",
+    "prov": "山西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sx-changzhi",
+    "name": "长治",
+    "prov": "山西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sx-jincheng",
+    "name": "晋城",
+    "prov": "山西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sx-shuozhou",
+    "name": "朔州",
+    "prov": "山西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sx-jinzhong",
+    "name": "晋中",
+    "prov": "山西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sx-yuncheng",
+    "name": "运城",
+    "prov": "山西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sx-xinzhou",
+    "name": "忻州",
+    "prov": "山西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sx-linfen",
+    "name": "临汾",
+    "prov": "山西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sx-lvliang",
+    "name": "吕梁",
+    "prov": "山西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-nm-hohhot",
+    "name": "呼和浩特",
+    "prov": "内蒙古",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-nm-baotou",
+    "name": "包头",
+    "prov": "内蒙古",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-nm-wuhai",
+    "name": "乌海",
+    "prov": "内蒙古",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-nm-chifeng",
+    "name": "赤峰",
+    "prov": "内蒙古",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-nm-tongliao",
+    "name": "通辽",
+    "prov": "内蒙古",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-nm-ordos",
+    "name": "鄂尔多斯",
+    "prov": "内蒙古",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-nm-hulunbuir",
+    "name": "呼伦贝尔",
+    "prov": "内蒙古",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-nm-bayannur",
+    "name": "巴彦淖尔",
+    "prov": "内蒙古",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-nm-ulanqab",
+    "name": "乌兰察布",
+    "prov": "内蒙古",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ln-shenyang",
+    "name": "沈阳",
+    "prov": "辽宁",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ln-dalian",
+    "name": "大连",
+    "prov": "辽宁",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ln-anshan",
+    "name": "鞍山",
+    "prov": "辽宁",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ln-fushun",
+    "name": "抚顺",
+    "prov": "辽宁",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ln-benxi",
+    "name": "本溪",
+    "prov": "辽宁",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ln-dandong",
+    "name": "丹东",
+    "prov": "辽宁",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ln-jinzhou",
+    "name": "锦州",
+    "prov": "辽宁",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ln-yingkou",
+    "name": "营口",
+    "prov": "辽宁",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ln-fuxin",
+    "name": "阜新",
+    "prov": "辽宁",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ln-liaoyang",
+    "name": "辽阳",
+    "prov": "辽宁",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ln-panjin",
+    "name": "盘锦",
+    "prov": "辽宁",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ln-tieling",
+    "name": "铁岭",
+    "prov": "辽宁",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ln-chaoyang",
+    "name": "朝阳",
+    "prov": "辽宁",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ln-huludao",
+    "name": "葫芦岛",
+    "prov": "辽宁",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jl-changchun",
+    "name": "长春",
+    "prov": "吉林",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jl-jilin",
+    "name": "吉林",
+    "prov": "吉林",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jl-siping",
+    "name": "四平",
+    "prov": "吉林",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jl-liaoyuan",
+    "name": "辽源",
+    "prov": "吉林",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jl-tonghua",
+    "name": "通化",
+    "prov": "吉林",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jl-baishan",
+    "name": "白山",
+    "prov": "吉林",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jl-songyuan",
+    "name": "松原",
+    "prov": "吉林",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jl-baicheng",
+    "name": "白城",
+    "prov": "吉林",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hl-harbin",
+    "name": "哈尔滨",
+    "prov": "黑龙江",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hl-qiqihar",
+    "name": "齐齐哈尔",
+    "prov": "黑龙江",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hl-jixi",
+    "name": "鸡西",
+    "prov": "黑龙江",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hl-hegang",
+    "name": "鹤岗",
+    "prov": "黑龙江",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hl-shuangyashan",
+    "name": "双鸭山",
+    "prov": "黑龙江",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hl-daqing",
+    "name": "大庆",
+    "prov": "黑龙江",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hl-yichun_hlj",
+    "name": "伊春",
+    "prov": "黑龙江",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hl-jiamusi",
+    "name": "佳木斯",
+    "prov": "黑龙江",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hl-qitaihe",
+    "name": "七台河",
+    "prov": "黑龙江",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hl-mudanjiang",
+    "name": "牡丹江",
+    "prov": "黑龙江",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hl-heihe",
+    "name": "黑河",
+    "prov": "黑龙江",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hl-suihua",
+    "name": "绥化",
+    "prov": "黑龙江",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-js-nanjing",
+    "name": "南京",
+    "prov": "江苏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-js-wuxi",
+    "name": "无锡",
+    "prov": "江苏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-js-xuzhou",
+    "name": "徐州",
+    "prov": "江苏",
+    "nation": "中国",
+    "seal": "xuzhou"
+  },
+  {
+    "id": "cn-js-changzhou",
+    "name": "常州",
+    "prov": "江苏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-js-suzhou",
+    "name": "苏州",
+    "prov": "江苏",
+    "nation": "中国",
+    "seal": "suzhou"
+  },
+  {
+    "id": "cn-js-nantong",
+    "name": "南通",
+    "prov": "江苏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-js-lianyungang",
+    "name": "连云港",
+    "prov": "江苏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-js-huaian",
+    "name": "淮安",
+    "prov": "江苏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-js-yancheng",
+    "name": "盐城",
+    "prov": "江苏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-js-yangzhou",
+    "name": "扬州",
+    "prov": "江苏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-js-zhenjiang",
+    "name": "镇江",
+    "prov": "江苏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-js-taizhou_js",
+    "name": "泰州",
+    "prov": "江苏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-js-suqian",
+    "name": "宿迁",
+    "prov": "江苏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-zj-hangzhou",
+    "name": "杭州",
+    "prov": "浙江",
+    "nation": "中国",
+    "seal": "hangzhou"
+  },
+  {
+    "id": "cn-zj-ningbo",
+    "name": "宁波",
+    "prov": "浙江",
+    "nation": "中国",
+    "seal": "ningbo"
+  },
+  {
+    "id": "cn-zj-wenzhou",
+    "name": "温州",
+    "prov": "浙江",
+    "nation": "中国",
+    "seal": "wenzhou"
+  },
+  {
+    "id": "cn-zj-jiaxing",
+    "name": "嘉兴",
+    "prov": "浙江",
+    "nation": "中国",
+    "seal": "jiaxing"
+  },
+  {
+    "id": "cn-zj-huzhou",
+    "name": "湖州",
+    "prov": "浙江",
+    "nation": "中国",
+    "seal": "huzhou"
+  },
+  {
+    "id": "cn-zj-shaoxing",
+    "name": "绍兴",
+    "prov": "浙江",
+    "nation": "中国",
+    "seal": "shaoxing"
+  },
+  {
+    "id": "cn-zj-jinhua",
+    "name": "金华",
+    "prov": "浙江",
+    "nation": "中国",
+    "seal": "jinhua"
+  },
+  {
+    "id": "cn-zj-quzhou",
+    "name": "衢州",
+    "prov": "浙江",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-zj-zhoushan",
+    "name": "舟山",
+    "prov": "浙江",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-zj-taizhou_zj",
+    "name": "台州",
+    "prov": "浙江",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-zj-lishui",
+    "name": "丽水",
+    "prov": "浙江",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ah-hefei",
+    "name": "合肥",
+    "prov": "安徽",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ah-wuhu",
+    "name": "芜湖",
+    "prov": "安徽",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ah-bengbu",
+    "name": "蚌埠",
+    "prov": "安徽",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ah-huainan",
+    "name": "淮南",
+    "prov": "安徽",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ah-maanshan",
+    "name": "马鞍山",
+    "prov": "安徽",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ah-huaibei",
+    "name": "淮北",
+    "prov": "安徽",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ah-tongling",
+    "name": "铜陵",
+    "prov": "安徽",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ah-anqing",
+    "name": "安庆",
+    "prov": "安徽",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ah-huangshan",
+    "name": "黄山",
+    "prov": "安徽",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ah-chuzhou",
+    "name": "滁州",
+    "prov": "安徽",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ah-fuyang",
+    "name": "阜阳",
+    "prov": "安徽",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ah-suzhou_ah",
+    "name": "宿州",
+    "prov": "安徽",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ah-liuan",
+    "name": "六安",
+    "prov": "安徽",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ah-bozhou",
+    "name": "亳州",
+    "prov": "安徽",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ah-chizhou",
+    "name": "池州",
+    "prov": "安徽",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ah-xuancheng",
+    "name": "宣城",
+    "prov": "安徽",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-fj-fuzhou",
+    "name": "福州",
+    "prov": "福建",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-fj-xiamen",
+    "name": "厦门",
+    "prov": "福建",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-fj-putian",
+    "name": "莆田",
+    "prov": "福建",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-fj-sanming",
+    "name": "三明",
+    "prov": "福建",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-fj-quanzhou",
+    "name": "泉州",
+    "prov": "福建",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-fj-zhangzhou",
+    "name": "漳州",
+    "prov": "福建",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-fj-nanping",
+    "name": "南平",
+    "prov": "福建",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-fj-longyan",
+    "name": "龙岩",
+    "prov": "福建",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-fj-ningde",
+    "name": "宁德",
+    "prov": "福建",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jx-nanchang",
+    "name": "南昌",
+    "prov": "江西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jx-jingdezhen",
+    "name": "景德镇",
+    "prov": "江西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jx-pingxiang",
+    "name": "萍乡",
+    "prov": "江西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jx-jiujiang",
+    "name": "九江",
+    "prov": "江西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jx-xinyu",
+    "name": "新余",
+    "prov": "江西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jx-yingtan",
+    "name": "鹰潭",
+    "prov": "江西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jx-ganzhou",
+    "name": "赣州",
+    "prov": "江西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jx-jian",
+    "name": "吉安",
+    "prov": "江西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jx-yichun_jx",
+    "name": "宜春",
+    "prov": "江西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jx-fuzhou_jx",
+    "name": "抚州",
+    "prov": "江西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-jx-shangrao",
+    "name": "上饶",
+    "prov": "江西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sd-jinan",
+    "name": "济南",
+    "prov": "山东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sd-qingdao",
+    "name": "青岛",
+    "prov": "山东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sd-zibo",
+    "name": "淄博",
+    "prov": "山东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sd-zaozhuang",
+    "name": "枣庄",
+    "prov": "山东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sd-dongying",
+    "name": "东营",
+    "prov": "山东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sd-yantai",
+    "name": "烟台",
+    "prov": "山东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sd-weifang",
+    "name": "潍坊",
+    "prov": "山东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sd-jining",
+    "name": "济宁",
+    "prov": "山东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sd-taian",
+    "name": "泰安",
+    "prov": "山东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sd-weihai",
+    "name": "威海",
+    "prov": "山东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sd-rizhao",
+    "name": "日照",
+    "prov": "山东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sd-linyi",
+    "name": "临沂",
+    "prov": "山东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sd-dezhou",
+    "name": "德州",
+    "prov": "山东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sd-liaocheng",
+    "name": "聊城",
+    "prov": "山东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sd-binzhou",
+    "name": "滨州",
+    "prov": "山东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sd-heze",
+    "name": "菏泽",
+    "prov": "山东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-zhengzhou",
+    "name": "郑州",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-kaifeng",
+    "name": "开封",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-luoyang",
+    "name": "洛阳",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-pingdingshan",
+    "name": "平顶山",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-anyang",
+    "name": "安阳",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-hebi",
+    "name": "鹤壁",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-xinxiang",
+    "name": "新乡",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-jiaozuo",
+    "name": "焦作",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-puyang",
+    "name": "濮阳",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-xuchang",
+    "name": "许昌",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-luohe",
+    "name": "漯河",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-sanmenxia",
+    "name": "三门峡",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-nanyang",
+    "name": "南阳",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-shangqiu",
+    "name": "商丘",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-xinyang",
+    "name": "信阳",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-zhoukou",
+    "name": "周口",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-ha-zhumadian",
+    "name": "驻马店",
+    "prov": "河南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hb-wuhan",
+    "name": "武汉",
+    "prov": "湖北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hb-huangshi",
+    "name": "黄石",
+    "prov": "湖北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hb-shiyan",
+    "name": "十堰",
+    "prov": "湖北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hb-yichang",
+    "name": "宜昌",
+    "prov": "湖北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hb-xiangyang",
+    "name": "襄阳",
+    "prov": "湖北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hb-ezhou",
+    "name": "鄂州",
+    "prov": "湖北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hb-jingmen",
+    "name": "荆门",
+    "prov": "湖北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hb-xiaogan",
+    "name": "孝感",
+    "prov": "湖北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hb-jingzhou",
+    "name": "荆州",
+    "prov": "湖北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hb-huanggang",
+    "name": "黄冈",
+    "prov": "湖北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hb-xianning",
+    "name": "咸宁",
+    "prov": "湖北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hb-suizhou",
+    "name": "随州",
+    "prov": "湖北",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hn-changsha",
+    "name": "长沙",
+    "prov": "湖南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hn-zhuzhou",
+    "name": "株洲",
+    "prov": "湖南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hn-xiangtan",
+    "name": "湘潭",
+    "prov": "湖南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hn-hengyang",
+    "name": "衡阳",
+    "prov": "湖南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hn-shaoyang",
+    "name": "邵阳",
+    "prov": "湖南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hn-yueyang",
+    "name": "岳阳",
+    "prov": "湖南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hn-changde",
+    "name": "常德",
+    "prov": "湖南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hn-zhangjiajie",
+    "name": "张家界",
+    "prov": "湖南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hn-yiyang",
+    "name": "益阳",
+    "prov": "湖南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hn-chenzhou",
+    "name": "郴州",
+    "prov": "湖南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hn-yongzhou",
+    "name": "永州",
+    "prov": "湖南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hn-huaihua",
+    "name": "怀化",
+    "prov": "湖南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hn-loudi",
+    "name": "娄底",
+    "prov": "湖南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-guangzhou",
+    "name": "广州",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-shaoguan",
+    "name": "韶关",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-shenzhen",
+    "name": "深圳",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-zhuhai",
+    "name": "珠海",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-shantou",
+    "name": "汕头",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-foshan",
+    "name": "佛山",
+    "prov": "广东",
+    "nation": "中国",
+    "seal": "foshan"
+  },
+  {
+    "id": "cn-gd-jiangmen",
+    "name": "江门",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-zhanjiang",
+    "name": "湛江",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-maoming",
+    "name": "茂名",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-zhaoqing",
+    "name": "肇庆",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-huizhou",
+    "name": "惠州",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-meizhou",
+    "name": "梅州",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-shanwei",
+    "name": "汕尾",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-heyuan",
+    "name": "河源",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-yangjiang",
+    "name": "阳江",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-qingyuan",
+    "name": "清远",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-dongguan",
+    "name": "东莞",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-zhongshan",
+    "name": "中山",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-chaozhou",
+    "name": "潮州",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-jieyang",
+    "name": "揭阳",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gd-yunfu",
+    "name": "云浮",
+    "prov": "广东",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gx-nanning",
+    "name": "南宁",
+    "prov": "广西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gx-liuzhou",
+    "name": "柳州",
+    "prov": "广西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gx-guilin",
+    "name": "桂林",
+    "prov": "广西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gx-wuzhou",
+    "name": "梧州",
+    "prov": "广西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gx-beihai",
+    "name": "北海",
+    "prov": "广西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gx-fangchenggang",
+    "name": "防城港",
+    "prov": "广西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gx-qinzhou",
+    "name": "钦州",
+    "prov": "广西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gx-guigang",
+    "name": "贵港",
+    "prov": "广西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gx-yulin",
+    "name": "玉林",
+    "prov": "广西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gx-baise",
+    "name": "百色",
+    "prov": "广西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gx-hezhou",
+    "name": "贺州",
+    "prov": "广西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gx-hechi",
+    "name": "河池",
+    "prov": "广西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gx-laibin",
+    "name": "来宾",
+    "prov": "广西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gx-chongzuo",
+    "name": "崇左",
+    "prov": "广西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hi-haikou",
+    "name": "海口",
+    "prov": "海南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hi-sanya",
+    "name": "三亚",
+    "prov": "海南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hi-sansha",
+    "name": "三沙",
+    "prov": "海南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hi-danzhou",
+    "name": "儋州",
+    "prov": "海南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-chengdu",
+    "name": "成都",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-zigong",
+    "name": "自贡",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-panzhihua",
+    "name": "攀枝花",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-luzhou",
+    "name": "泸州",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-deyang",
+    "name": "德阳",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-mianyang",
+    "name": "绵阳",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-guangyuan",
+    "name": "广元",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-suining",
+    "name": "遂宁",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-neijiang",
+    "name": "内江",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-leshan",
+    "name": "乐山",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-nanchong",
+    "name": "南充",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-meishan",
+    "name": "眉山",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-yibin",
+    "name": "宜宾",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-guangan",
+    "name": "广安",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-dazhou",
+    "name": "达州",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-yaan",
+    "name": "雅安",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-bazhong",
+    "name": "巴中",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sc-ziyang",
+    "name": "资阳",
+    "prov": "四川",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gz-guiyang",
+    "name": "贵阳",
+    "prov": "贵州",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gz-liupanshui",
+    "name": "六盘水",
+    "prov": "贵州",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gz-zunyi",
+    "name": "遵义",
+    "prov": "贵州",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gz-anshun",
+    "name": "安顺",
+    "prov": "贵州",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gz-bijie",
+    "name": "毕节",
+    "prov": "贵州",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gz-tongren",
+    "name": "铜仁",
+    "prov": "贵州",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-yn-kunming",
+    "name": "昆明",
+    "prov": "云南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-yn-qujing",
+    "name": "曲靖",
+    "prov": "云南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-yn-yuxi",
+    "name": "玉溪",
+    "prov": "云南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-yn-baoshan",
+    "name": "保山",
+    "prov": "云南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-yn-zhaotong",
+    "name": "昭通",
+    "prov": "云南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-yn-lijiang",
+    "name": "丽江",
+    "prov": "云南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-yn-puer",
+    "name": "普洱",
+    "prov": "云南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-yn-lincang",
+    "name": "临沧",
+    "prov": "云南",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-xz-lhasa",
+    "name": "拉萨",
+    "prov": "西藏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-xz-rikaze",
+    "name": "日喀则",
+    "prov": "西藏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-xz-chamdo",
+    "name": "昌都",
+    "prov": "西藏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-xz-nyingchi",
+    "name": "林芝",
+    "prov": "西藏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-xz-shannan",
+    "name": "山南",
+    "prov": "西藏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-xz-nagqu",
+    "name": "那曲",
+    "prov": "西藏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sn-xian",
+    "name": "西安",
+    "prov": "陕西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sn-tongchuan",
+    "name": "铜川",
+    "prov": "陕西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sn-baoji",
+    "name": "宝鸡",
+    "prov": "陕西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sn-xianyang",
+    "name": "咸阳",
+    "prov": "陕西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sn-weinan",
+    "name": "渭南",
+    "prov": "陕西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sn-yanan",
+    "name": "延安",
+    "prov": "陕西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sn-hanzhong",
+    "name": "汉中",
+    "prov": "陕西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sn-yulin_sn",
+    "name": "榆林",
+    "prov": "陕西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sn-ankang",
+    "name": "安康",
+    "prov": "陕西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-sn-shangluo",
+    "name": "商洛",
+    "prov": "陕西",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gs-lanzhou",
+    "name": "兰州",
+    "prov": "甘肃",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gs-jiayuguan",
+    "name": "嘉峪关",
+    "prov": "甘肃",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gs-jinchang",
+    "name": "金昌",
+    "prov": "甘肃",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gs-baiyin",
+    "name": "白银",
+    "prov": "甘肃",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gs-tianshui",
+    "name": "天水",
+    "prov": "甘肃",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gs-wuwei",
+    "name": "武威",
+    "prov": "甘肃",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gs-zhangye",
+    "name": "张掖",
+    "prov": "甘肃",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gs-pingliang",
+    "name": "平凉",
+    "prov": "甘肃",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gs-jiuquan",
+    "name": "酒泉",
+    "prov": "甘肃",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gs-qingyang",
+    "name": "庆阳",
+    "prov": "甘肃",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gs-dingxi",
+    "name": "定西",
+    "prov": "甘肃",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-gs-longnan",
+    "name": "陇南",
+    "prov": "甘肃",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-qh-xining",
+    "name": "西宁",
+    "prov": "青海",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-qh-haidong",
+    "name": "海东",
+    "prov": "青海",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-nx-yinchuan",
+    "name": "银川",
+    "prov": "宁夏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-nx-shizuishan",
+    "name": "石嘴山",
+    "prov": "宁夏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-nx-wuzhong",
+    "name": "吴忠",
+    "prov": "宁夏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-nx-guyuan",
+    "name": "固原",
+    "prov": "宁夏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-nx-zhongwei",
+    "name": "中卫",
+    "prov": "宁夏",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-xj-urumqi",
+    "name": "乌鲁木齐",
+    "prov": "新疆",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-xj-karamay",
+    "name": "克拉玛依",
+    "prov": "新疆",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-xj-turpan",
+    "name": "吐鲁番",
+    "prov": "新疆",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-xj-hami",
+    "name": "哈密",
+    "prov": "新疆",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-hk-hongkong",
+    "name": "香港",
+    "prov": "香港",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-mo-macao",
+    "name": "澳门",
+    "prov": "澳门",
+    "nation": "中国"
+  },
+  {
+    "id": "cn-tw-taipei",
+    "name": "台北",
+    "prov": "台湾",
+    "nation": "中国"
+  }
+]

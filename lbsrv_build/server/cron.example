@@ -1,0 +1,2 @@
+# 每天北京时间 03:15 备份（部署者写入 crontab 或 /etc/cron.d/）
+# 15 3 * * * LB_DB=/var/lib/tudou-lbsrv/leaderboard.db LB_BACKUP_DIR=/var/backups/tudou-lbsrv /opt/tudou-lbsrv/backup.sh

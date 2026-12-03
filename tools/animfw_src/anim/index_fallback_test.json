@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "note": "仅测试用：?animfw=1&animfwm=index_fallback_test.json。brawler 的 JSON 不存在；engineer 的图集不存在；balanced 正常。",
+ "chars": {
+  "balanced": {
+   "json": "placeholder/balanced.json",
+   "placeholder": true
+  },
+  "brawler": {
+   "json": "placeholder/no_such_brawler.json",
+   "placeholder": true
+  },
+  "engineer": {
+   "json": "placeholder/engineer_badimg.json",
+   "placeholder": true
+  }
+ }
+}

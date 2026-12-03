@@ -1,0 +1,36 @@
+{
+  "_note": "新增型：装备 hat4_brawler 时新增 bone \"hat4\"（parent face）+ part hat4，z=66 低于 shades(70)，墨镜始终压在护头上面。卸下时移除。",
+  "equip": {
+    "add_bones": [
+      {
+        "name": "hat4",
+        "parent": "face",
+        "pivot": [
+          200.0,
+          96.0
+        ],
+        "part": "hat4"
+      }
+    ],
+    "points_override": {
+      "headTop": [
+        200.0,
+        30.0
+      ]
+    }
+  },
+  "parts": {
+    "hat4": {
+      "file": "hat4.webp",
+      "x": 84,
+      "y": 0,
+      "w": 232,
+      "h": 187,
+      "pivot": [
+        200.0,
+        96.0
+      ],
+      "z": 66
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "_说明": "GODOTFX 可调参数（apply_merge1.py 读取）。改完重跑：python3 tools/apply_merge1.py --out release_merge1 。烟色要重渲染图集（design/vfx_godot_explosion/godot_project/layer.gd 的 SM_SH/SM_BASE/SM_HI），尺寸改 worldMul 即可。见 gaps/merge1/README.md 第 4 节。",
+  "sheets_dir": "design/vfx_godot_explosion/sheets",
+  "file": "exp_godot_sheet",
+  "worldMul": 2.6,
+  "fadeFrom": 0.88,
+  "delayMs": 1200,
+  "lowDpr": 1.5
+}

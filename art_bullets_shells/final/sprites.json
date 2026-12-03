@@ -1,0 +1,922 @@
+{
+ "bullet_smg": {
+  "file": "bullet_smg.png",
+  "file2x": "bullet_smg@2x.png",
+  "group": "玩家",
+  "cn": "冲锋枪·曳光弹",
+  "old": "bullet_pellet（T1/T2）",
+  "use": "SMG 子弹，T1/T2",
+  "canvas_1x": [
+   32,
+   22
+  ],
+  "canvas_2x": [
+   64,
+   44
+  ],
+  "visible_1x": [
+   18.3,
+   9.8
+  ],
+  "anchor_px_1x": [
+   16.0,
+   11.0
+  ],
+  "anchor_px_2x": [
+   32.0,
+   22.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   32,
+   22
+  ],
+  "t3_of": "bullet_smg_t3"
+ },
+ "bullet_smg_t3": {
+  "file": "bullet_smg_t3.png",
+  "file2x": "bullet_smg_t3@2x.png",
+  "group": "玩家",
+  "cn": "冲锋枪·曳光弹 · T3",
+  "old": "bullet_heavy（T3）",
+  "use": "SMG 子弹，T3（tier≥3）",
+  "canvas_1x": [
+   32,
+   22
+  ],
+  "canvas_2x": [
+   64,
+   44
+  ],
+  "visible_1x": [
+   20.7,
+   10.8
+  ],
+  "anchor_px_1x": [
+   16.0,
+   11.0
+  ],
+  "anchor_px_2x": [
+   32.0,
+   22.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   32,
+   22
+  ],
+  "is_t3": true
+ },
+ "bullet_pistol": {
+  "file": "bullet_pistol.png",
+  "file2x": "bullet_pistol@2x.png",
+  "group": "玩家",
+  "cn": "左轮·穿透弹",
+  "old": "bullet_pellet（T1/T2）",
+  "use": "左轮子弹（穿透1），T1/T2",
+  "canvas_1x": [
+   36,
+   24
+  ],
+  "canvas_2x": [
+   72,
+   48
+  ],
+  "visible_1x": [
+   21.5,
+   11.4
+  ],
+  "anchor_px_1x": [
+   18.0,
+   12.0
+  ],
+  "anchor_px_2x": [
+   36.0,
+   24.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   36,
+   24
+  ],
+  "t3_of": "bullet_pistol_t3"
+ },
+ "bullet_pistol_t3": {
+  "file": "bullet_pistol_t3.png",
+  "file2x": "bullet_pistol_t3@2x.png",
+  "group": "玩家",
+  "cn": "左轮·穿透弹 · T3",
+  "old": "bullet_heavy（T3）",
+  "use": "左轮子弹（穿透1），T3（tier≥3）",
+  "canvas_1x": [
+   36,
+   24
+  ],
+  "canvas_2x": [
+   72,
+   48
+  ],
+  "visible_1x": [
+   24.1,
+   12.5
+  ],
+  "anchor_px_1x": [
+   18.0,
+   12.0
+  ],
+  "anchor_px_2x": [
+   36.0,
+   24.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   36,
+   24
+  ],
+  "is_t3": true
+ },
+ "bullet_shotgun": {
+  "file": "bullet_shotgun.png",
+  "file2x": "bullet_shotgun@2x.png",
+  "group": "玩家",
+  "cn": "霰弹·弹丸",
+  "old": "bullet_pellet（T1/T2）",
+  "use": "霰弹 5 连发每发一颗，T1/T2",
+  "canvas_1x": [
+   32,
+   24
+  ],
+  "canvas_2x": [
+   64,
+   48
+  ],
+  "visible_1x": [
+   18.6,
+   13.3
+  ],
+  "anchor_px_1x": [
+   16.0,
+   12.0
+  ],
+  "anchor_px_2x": [
+   32.0,
+   24.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   32,
+   24
+  ],
+  "t3_of": "bullet_shotgun_t3"
+ },
+ "bullet_shotgun_t3": {
+  "file": "bullet_shotgun_t3.png",
+  "file2x": "bullet_shotgun_t3@2x.png",
+  "group": "玩家",
+  "cn": "霰弹·弹丸 · T3",
+  "old": "bullet_heavy（T3）",
+  "use": "霰弹 5 连发每发一颗，T3（tier≥3）",
+  "canvas_1x": [
+   32,
+   24
+  ],
+  "canvas_2x": [
+   64,
+   48
+  ],
+  "visible_1x": [
+   21.6,
+   15.3
+  ],
+  "anchor_px_1x": [
+   16.0,
+   12.0
+  ],
+  "anchor_px_2x": [
+   32.0,
+   24.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   32,
+   24
+  ],
+  "is_t3": true
+ },
+ "bullet_watch": {
+  "file": "bullet_watch.png",
+  "file2x": "bullet_watch@2x.png",
+  "group": "玩家",
+  "cn": "麻醉手表·麻醉针",
+  "old": "bullet_pellet（T1/T2）",
+  "use": "麻醉手表（命中减速），T1/T2",
+  "canvas_1x": [
+   40,
+   22
+  ],
+  "canvas_2x": [
+   80,
+   44
+  ],
+  "visible_1x": [
+   27.5,
+   11.7
+  ],
+  "anchor_px_1x": [
+   20.0,
+   11.0
+  ],
+  "anchor_px_2x": [
+   40.0,
+   22.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   40,
+   22
+  ],
+  "t3_of": "bullet_watch_t3"
+ },
+ "bullet_watch_t3": {
+  "file": "bullet_watch_t3.png",
+  "file2x": "bullet_watch_t3@2x.png",
+  "group": "玩家",
+  "cn": "麻醉手表·麻醉针 · T3",
+  "old": "bullet_heavy（T3）",
+  "use": "麻醉手表（命中减速），T3（tier≥3）",
+  "canvas_1x": [
+   40,
+   22
+  ],
+  "canvas_2x": [
+   80,
+   44
+  ],
+  "visible_1x": [
+   31.1,
+   12.9
+  ],
+  "anchor_px_1x": [
+   20.0,
+   11.0
+  ],
+  "anchor_px_2x": [
+   40.0,
+   22.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   40,
+   22
+  ],
+  "is_t3": true
+ },
+ "bullet_rocket_f1": {
+  "file": "bullet_rocket_f1.png",
+  "file2x": "bullet_rocket_f1@2x.png",
+  "group": "玩家",
+  "cn": "火箭筒·火箭弹 · 尾焰帧1",
+  "old": "bullet_pellet（T1/T2）",
+  "use": "火箭筒，T1/T2；与另一帧交替播放",
+  "canvas_1x": [
+   52,
+   30
+  ],
+  "canvas_2x": [
+   104,
+   60
+  ],
+  "visible_1x": [
+   34.8,
+   17.1
+  ],
+  "anchor_px_1x": [
+   26.0,
+   15.0
+  ],
+  "anchor_px_2x": [
+   52.0,
+   30.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   52,
+   30
+  ],
+  "is_t3": false,
+  "frame": 1
+ },
+ "bullet_rocket_f2": {
+  "file": "bullet_rocket_f2.png",
+  "file2x": "bullet_rocket_f2@2x.png",
+  "group": "玩家",
+  "cn": "火箭筒·火箭弹 · 尾焰帧2",
+  "old": "bullet_pellet（T1/T2）",
+  "use": "火箭筒，T1/T2；与另一帧交替播放",
+  "canvas_1x": [
+   52,
+   30
+  ],
+  "canvas_2x": [
+   104,
+   60
+  ],
+  "visible_1x": [
+   33.7,
+   17.1
+  ],
+  "anchor_px_1x": [
+   26.0,
+   15.0
+  ],
+  "anchor_px_2x": [
+   52.0,
+   30.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   52,
+   30
+  ],
+  "is_t3": false,
+  "frame": 2
+ },
+ "bullet_rocket_t3_f1": {
+  "file": "bullet_rocket_t3_f1.png",
+  "file2x": "bullet_rocket_t3_f1@2x.png",
+  "group": "玩家",
+  "cn": "火箭筒·火箭弹 · T3 · 尾焰帧1",
+  "old": "bullet_heavy（T3）",
+  "use": "火箭筒，T3；与另一帧交替播放",
+  "canvas_1x": [
+   52,
+   30
+  ],
+  "canvas_2x": [
+   104,
+   60
+  ],
+  "visible_1x": [
+   38.5,
+   18.7
+  ],
+  "anchor_px_1x": [
+   26.0,
+   15.0
+  ],
+  "anchor_px_2x": [
+   52.0,
+   30.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   52,
+   30
+  ],
+  "is_t3": true,
+  "frame": 1
+ },
+ "bullet_rocket_t3_f2": {
+  "file": "bullet_rocket_t3_f2.png",
+  "file2x": "bullet_rocket_t3_f2@2x.png",
+  "group": "玩家",
+  "cn": "火箭筒·火箭弹 · T3 · 尾焰帧2",
+  "old": "bullet_heavy（T3）",
+  "use": "火箭筒，T3；与另一帧交替播放",
+  "canvas_1x": [
+   52,
+   30
+  ],
+  "canvas_2x": [
+   104,
+   60
+  ],
+  "visible_1x": [
+   37.3,
+   18.7
+  ],
+  "anchor_px_1x": [
+   26.0,
+   15.0
+  ],
+  "anchor_px_2x": [
+   52.0,
+   30.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   52,
+   30
+  ],
+  "is_t3": true,
+  "frame": 2
+ },
+ "bullet_laser_t1": {
+  "file": "bullet_laser_t1.png",
+  "file2x": "bullet_laser_t1@2x.png",
+  "group": "玩家",
+  "cn": "激光束 · 银（等级 1）",
+  "old": "代码画线 + bullet_energy",
+  "use": "激光枪；颜色=武器等级 1/2/≥3",
+  "canvas_1x": [
+   48,
+   20
+  ],
+  "canvas_2x": [
+   96,
+   40
+  ],
+  "visible_1x": [
+   38.9,
+   12.6
+  ],
+  "anchor_px_1x": [
+   29.0,
+   10.0
+  ],
+  "anchor_px_2x": [
+   58.0,
+   20.0
+  ],
+  "anchor_norm": [
+   0.60417,
+   0.5
+  ],
+  "display_css_px": [
+   48,
+   20
+  ]
+ },
+ "bullet_laser_t2": {
+  "file": "bullet_laser_t2.png",
+  "file2x": "bullet_laser_t2@2x.png",
+  "group": "玩家",
+  "cn": "激光束 · 蓝（等级 2）",
+  "old": "代码画线 + bullet_energy",
+  "use": "激光枪；颜色=武器等级 1/2/≥3",
+  "canvas_1x": [
+   48,
+   20
+  ],
+  "canvas_2x": [
+   96,
+   40
+  ],
+  "visible_1x": [
+   38.9,
+   12.6
+  ],
+  "anchor_px_1x": [
+   29.0,
+   10.0
+  ],
+  "anchor_px_2x": [
+   58.0,
+   20.0
+  ],
+  "anchor_norm": [
+   0.60417,
+   0.5
+  ],
+  "display_css_px": [
+   48,
+   20
+  ]
+ },
+ "bullet_laser_t3": {
+  "file": "bullet_laser_t3.png",
+  "file2x": "bullet_laser_t3@2x.png",
+  "group": "玩家",
+  "cn": "激光束 · 金（等级 3）",
+  "old": "代码画线 + bullet_energy",
+  "use": "激光枪；颜色=武器等级 1/2/≥3",
+  "canvas_1x": [
+   48,
+   20
+  ],
+  "canvas_2x": [
+   96,
+   40
+  ],
+  "visible_1x": [
+   38.9,
+   12.6
+  ],
+  "anchor_px_1x": [
+   29.0,
+   10.0
+  ],
+  "anchor_px_2x": [
+   58.0,
+   20.0
+  ],
+  "anchor_norm": [
+   0.60417,
+   0.5
+  ],
+  "display_css_px": [
+   48,
+   20
+  ]
+ },
+ "bullet_turret": {
+  "file": "bullet_turret.png",
+  "file2x": "bullet_turret@2x.png",
+  "group": "玩家",
+  "cn": "炮台弹（绿）",
+  "old": "bullet_pellet（r=5）",
+  "use": "工程师炮台（cb1Turret，颜色 #34d399）",
+  "canvas_1x": [
+   28,
+   16
+  ],
+  "canvas_2x": [
+   56,
+   32
+  ],
+  "visible_1x": [
+   20.1,
+   11.6
+  ],
+  "anchor_px_1x": [
+   14.0,
+   8.0
+  ],
+  "anchor_px_2x": [
+   28.0,
+   16.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   28,
+   16
+  ]
+ },
+ "bullet_turret_cyan": {
+  "file": "bullet_turret_cyan.png",
+  "file2x": "bullet_turret_cyan@2x.png",
+  "group": "玩家",
+  "cn": "炮台过载弹（青）",
+  "old": "bullet_pellet（r=5）",
+  "use": "炮台过载齐射（cb1Turret，颜色 #22d3ee）",
+  "canvas_1x": [
+   28,
+   16
+  ],
+  "canvas_2x": [
+   56,
+   32
+  ],
+  "visible_1x": [
+   20.1,
+   11.6
+  ],
+  "anchor_px_1x": [
+   14.0,
+   8.0
+  ],
+  "anchor_px_2x": [
+   28.0,
+   16.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   28,
+   16
+  ]
+ },
+ "ebullet_spitter": {
+  "file": "ebullet_spitter.png",
+  "file2x": "ebullet_spitter@2x.png",
+  "group": "敌人",
+  "cn": "吐酸怪·酸液弹",
+  "old": "红圆（代码，#f43f5e）",
+  "use": "spitter，r=6，速度 235",
+  "canvas_1x": [
+   28,
+   28
+  ],
+  "canvas_2x": [
+   56,
+   56
+  ],
+  "visible_1x": [
+   19.1,
+   17.8
+  ],
+  "anchor_px_1x": [
+   14.0,
+   14.0
+  ],
+  "anchor_px_2x": [
+   28.0,
+   28.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   28,
+   28
+  ]
+ },
+ "ebullet_sniper": {
+  "file": "ebullet_sniper.png",
+  "file2x": "ebullet_sniper@2x.png",
+  "group": "敌人",
+  "cn": "狙击怪·狙击矛",
+  "old": "红圆（代码）",
+  "use": "sniper，r=6，速度 420；需按飞行方向旋转",
+  "canvas_1x": [
+   40,
+   20
+  ],
+  "canvas_2x": [
+   80,
+   40
+  ],
+  "visible_1x": [
+   29.3,
+   12.5
+  ],
+  "anchor_px_1x": [
+   20.0,
+   10.0
+  ],
+  "anchor_px_2x": [
+   40.0,
+   20.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   40,
+   20
+  ],
+  "rotate": true
+ },
+ "ebullet_inferno": {
+  "file": "ebullet_inferno.png",
+  "file2x": "ebullet_inferno@2x.png",
+  "group": "敌人",
+  "cn": "炼狱怪·火球",
+  "old": "红圆（代码）",
+  "use": "inferno，3 连扇形，r=7.5，速度 265",
+  "canvas_1x": [
+   34,
+   34
+  ],
+  "canvas_2x": [
+   68,
+   68
+  ],
+  "visible_1x": [
+   24.0,
+   22.7
+  ],
+  "anchor_px_1x": [
+   17.0,
+   17.0
+  ],
+  "anchor_px_2x": [
+   34.0,
+   34.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   34,
+   34
+  ]
+ },
+ "ebullet_boss": {
+  "file": "ebullet_boss.png",
+  "file2x": "ebullet_boss@2x.png",
+  "group": "Boss",
+  "cn": "Boss·荆棘魔球（刺已收短）",
+  "old": "红圆（代码）",
+  "use": "boss / boss_mid 扇形弹，r=7，速度 240",
+  "canvas_1x": [
+   34,
+   34
+  ],
+  "canvas_2x": [
+   68,
+   68
+  ],
+  "visible_1x": [
+   20.2,
+   20.2
+  ],
+  "anchor_px_1x": [
+   17.0,
+   17.0
+  ],
+  "anchor_px_2x": [
+   34.0,
+   34.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   34,
+   34
+  ]
+ },
+ "ebullet_boss_final": {
+  "file": "ebullet_boss_final.png",
+  "file2x": "ebullet_boss_final@2x.png",
+  "group": "Boss",
+  "cn": "终极母皇·虚空弹",
+  "old": "红圆（代码）",
+  "use": "boss_final 12 向环形弹，r=7.5，速度 235",
+  "canvas_1x": [
+   36,
+   36
+  ],
+  "canvas_2x": [
+   72,
+   72
+  ],
+  "visible_1x": [
+   25.0,
+   25.3
+  ],
+  "anchor_px_1x": [
+   18.0,
+   18.0
+  ],
+  "anchor_px_2x": [
+   36.0,
+   36.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   36,
+   36
+  ]
+ },
+ "shell_smg": {
+  "file": "shell_smg.png",
+  "file2x": "shell_smg@2x.png",
+  "group": "弹壳",
+  "cn": "弹壳·冲锋枪",
+  "old": "VFX1 SPR.smg（代码预渲染）/ bullet_shell",
+  "use": "SMG 抛壳",
+  "canvas_1x": [
+   20,
+   14
+  ],
+  "canvas_2x": [
+   40,
+   28
+  ],
+  "visible_1x": [
+   11.1,
+   5.6
+  ],
+  "anchor_px_1x": [
+   10.0,
+   7.0
+  ],
+  "anchor_px_2x": [
+   20.0,
+   14.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   20,
+   14
+  ],
+  "shell": true
+ },
+ "shell_pistol": {
+  "file": "shell_pistol.png",
+  "file2x": "shell_pistol@2x.png",
+  "group": "弹壳",
+  "cn": "弹壳·左轮",
+  "old": "VFX1 SPR.pistol / bullet_shell",
+  "use": "左轮抛壳（一次倒 6 个）",
+  "canvas_1x": [
+   20,
+   14
+  ],
+  "canvas_2x": [
+   40,
+   28
+  ],
+  "visible_1x": [
+   12.1,
+   7.4
+  ],
+  "anchor_px_1x": [
+   10.0,
+   7.0
+  ],
+  "anchor_px_2x": [
+   20.0,
+   14.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   20,
+   14
+  ],
+  "shell": true
+ },
+ "shell_shotgun": {
+  "file": "shell_shotgun.png",
+  "file2x": "shell_shotgun@2x.png",
+  "group": "弹壳",
+  "cn": "弹壳·霰弹",
+  "old": "VFX1 SPR.shotgun / bullet_shell",
+  "use": "霰弹抛壳",
+  "canvas_1x": [
+   20,
+   14
+  ],
+  "canvas_2x": [
+   40,
+   28
+  ],
+  "visible_1x": [
+   11.3,
+   8.6
+  ],
+  "anchor_px_1x": [
+   10.0,
+   7.0
+  ],
+  "anchor_px_2x": [
+   20.0,
+   14.0
+  ],
+  "anchor_norm": [
+   0.5,
+   0.5
+  ],
+  "display_css_px": [
+   20,
+   14
+  ],
+  "shell": true
+ }
+}

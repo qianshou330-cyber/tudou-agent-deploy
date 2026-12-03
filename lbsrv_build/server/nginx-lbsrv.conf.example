@@ -1,0 +1,11 @@
+# 片段示例。现有自有服务器用的 web 服务、证书、根路径「待德邦总管按现有配置填」，此处不臆造。
+# 只要求：浏览器访问前端时 /api/lb/ 与页面同源。
+
+# location /api/lb/ {
+#     proxy_pass http://127.0.0.1:LB_PORT;   # 端口与 /etc/tudou-lbsrv.env 中 LB_PORT 一致
+#     proxy_http_version 1.1;
+#     proxy_set_header Host $host;
+#     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+#     proxy_set_header X-Forwarded-Proto $scheme;
+#     # 启用反代头之后，把 LB_TRUST_PROXY=1
+# }

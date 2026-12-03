@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "note": "角色序列帧清单。placeholder=true 的条目默认不启用，只有 ?animfw=1 才启用；Godot 正式素材放 anim/<角色id>/ 并把 placeholder 设为 false（或删掉该字段）。",
+ "chars": {
+  "balanced": {
+   "json": "placeholder/balanced.json",
+   "placeholder": true
+  },
+  "brawler": {
+   "json": "placeholder/brawler.json",
+   "placeholder": true
+  }
+ }
+}

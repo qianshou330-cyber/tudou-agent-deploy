@@ -1,0 +1,36 @@
+{
+  "_note": "新增型：装备 hat4_vampire 时新增 bone \"hat4\"（parent face）+ part hat4，z=72；帽子下沿 y≤116，披风 cape_l/cape_r 从 y≥130 开始，不相交。",
+  "equip": {
+    "add_bones": [
+      {
+        "name": "hat4",
+        "parent": "face",
+        "pivot": [
+          190.0,
+          108.0
+        ],
+        "part": "hat4"
+      }
+    ],
+    "points_override": {
+      "headTop": [
+        208.0,
+        8.0
+      ]
+    }
+  },
+  "parts": {
+    "hat4": {
+      "file": "hat4.webp",
+      "x": 88,
+      "y": 7,
+      "w": 204,
+      "h": 109,
+      "pivot": [
+        190.0,
+        108.0
+      ],
+      "z": 72
+    }
+  }
+}

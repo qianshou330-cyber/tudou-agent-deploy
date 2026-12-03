@@ -1,0 +1,619 @@
+{
+ "format": "tudou-animfw",
+ "version": 1,
+ "char": "brawler",
+ "placeholder": true,
+ "note": "占位素材：Aseprite/TexturePacker 风格 frames 哈希 + meta.frameTags，裁边帧（trimmed）。故意不给 hit / stand：受击回退原版骨骼画法，站立用 walk 第 0 帧。",
+ "scale": 1,
+ "facing": "right",
+ "anchor": {
+  "x": 0.5,
+  "y": 0.7307692307692307,
+  "unit": "norm"
+ },
+ "atlas": {
+  "1x": "brawler.png",
+  "2x": "brawler_2x.png"
+ },
+ "frames": {
+  "brawler 0.aseprite": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 140
+  },
+  "brawler 1.aseprite": {
+   "frame": {
+    "x": 68,
+    "y": 0,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 140
+  },
+  "brawler 2.aseprite": {
+   "frame": {
+    "x": 136,
+    "y": 0,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 140
+  },
+  "brawler 3.aseprite": {
+   "frame": {
+    "x": 204,
+    "y": 0,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 140
+  },
+  "brawler 4.aseprite": {
+   "frame": {
+    "x": 272,
+    "y": 0,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 140
+  },
+  "brawler 5.aseprite": {
+   "frame": {
+    "x": 340,
+    "y": 0,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 140
+  },
+  "brawler 6.aseprite": {
+   "frame": {
+    "x": 408,
+    "y": 0,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 80
+  },
+  "brawler 7.aseprite": {
+   "frame": {
+    "x": 0,
+    "y": 88,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 80
+  },
+  "brawler 8.aseprite": {
+   "frame": {
+    "x": 68,
+    "y": 88,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 80
+  },
+  "brawler 9.aseprite": {
+   "frame": {
+    "x": 136,
+    "y": 88,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 80
+  },
+  "brawler 10.aseprite": {
+   "frame": {
+    "x": 204,
+    "y": 88,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 80
+  },
+  "brawler 11.aseprite": {
+   "frame": {
+    "x": 272,
+    "y": 88,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 80
+  },
+  "brawler 12.aseprite": {
+   "frame": {
+    "x": 340,
+    "y": 88,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 80
+  },
+  "brawler 13.aseprite": {
+   "frame": {
+    "x": 408,
+    "y": 88,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 80
+  },
+  "brawler 14.aseprite": {
+   "frame": {
+    "x": 0,
+    "y": 176,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 120
+  },
+  "brawler 15.aseprite": {
+   "frame": {
+    "x": 68,
+    "y": 176,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 120
+  },
+  "brawler 16.aseprite": {
+   "frame": {
+    "x": 136,
+    "y": 176,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 120
+  },
+  "brawler 17.aseprite": {
+   "frame": {
+    "x": 204,
+    "y": 176,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 120
+  },
+  "brawler 18.aseprite": {
+   "frame": {
+    "x": 272,
+    "y": 176,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 120
+  },
+  "brawler 19.aseprite": {
+   "frame": {
+    "x": 340,
+    "y": 176,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 120
+  },
+  "brawler 20.aseprite": {
+   "frame": {
+    "x": 408,
+    "y": 176,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 110
+  },
+  "brawler 21.aseprite": {
+   "frame": {
+    "x": 0,
+    "y": 264,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 110
+  },
+  "brawler 22.aseprite": {
+   "frame": {
+    "x": 68,
+    "y": 264,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 110
+  },
+  "brawler 23.aseprite": {
+   "frame": {
+    "x": 136,
+    "y": 264,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 110
+  },
+  "brawler 24.aseprite": {
+   "frame": {
+    "x": 204,
+    "y": 264,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 110
+  },
+  "brawler 25.aseprite": {
+   "frame": {
+    "x": 272,
+    "y": 264,
+    "w": 67,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 3,
+    "y": 17,
+    "w": 67,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 104
+   },
+   "duration": 110
+  }
+ },
+ "meta": {
+  "app": "placeholder (Aseprite-like)",
+  "image": "brawler.png",
+  "size": {
+   "w": 512,
+   "h": 351
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "idle",
+    "from": 0,
+    "to": 5,
+    "direction": "forward"
+   },
+   {
+    "name": "walk",
+    "from": 6,
+    "to": 13,
+    "direction": "forward"
+   },
+   {
+    "name": "death",
+    "from": 14,
+    "to": 19,
+    "direction": "forward"
+   },
+   {
+    "name": "victory",
+    "from": 20,
+    "to": 25,
+    "direction": "forward"
+   }
+  ]
+ },
+ "states": {
+  "idle": {
+   "tag": "idle",
+   "loop": true
+  },
+  "walk": {
+   "tag": "walk",
+   "loop": true
+  },
+  "death": {
+   "tag": "death",
+   "loop": false
+  },
+  "victory": {
+   "tag": "victory",
+   "loop": true
+  }
+ }
+}

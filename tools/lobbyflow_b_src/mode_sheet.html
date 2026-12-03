@@ -1,0 +1,19 @@
+    <div class="lf-sheet" id="lfSheetMode" role="dialog" aria-modal="true" aria-label="建房联机"><!-- [LOBBYFLOW-B] 联机半屏：只记意图 ui.intent（host / join），不连网；线路显示 / 切换复用 #regionBadge / #switchRegionBtn -->
+      <div class="lf-sheet-mask" data-lf-close="1"></div>
+      <div class="lf-sheet-card">
+        <div class="lf-sheet-grip"></div>
+        <h2 class="lf-sheet-title">建房联机</h2>
+        <p class="lf-sheet-note">2–4 人同屏合作，先选好土豆再进房间</p>
+        <button id="lfCreateBtn" class="btn-primary lf-row lf-create" type="button">创建房间</button>
+        <div class="lf-join-row">
+          <input id="lfJoinInput" class="room-input lf-join-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4 位房号" autocomplete="off" aria-label="输入 4 位房间号">
+          <button id="lfJoinBtn" class="btn-secondary lf-join-btn" type="button">加入</button>
+        </div>
+        <div class="lf-region-row">
+          <span class="lf-region-label">线路</span>
+          <span id="lfRegionText" class="lf-region-text">正在检测最优线路...</span>
+          <button id="lfRegionBtn" class="btn-secondary lf-region-btn" type="button">切换线路</button>
+        </div>
+        <button id="lfModeCloseBtn" class="btn-secondary lf-sheet-close" type="button">取消</button>
+      </div>
+    </div>

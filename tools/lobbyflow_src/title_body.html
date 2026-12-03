@@ -1,0 +1,47 @@
+      </div><!-- /.lf-home-brand [LOBBYFLOW] -->
+      <button type="button" id="lbEntry">城市榜</button>
+      <div class="title-actions">
+        <button id="singleBtn" class="btn-primary lf-single" type="button">单人游玩<span class="lf-key">[1]</span><span id="lfTutBadge" class="lf-badge" hidden>含新手教学</span></button>
+        <button id="openLobbyBtn" class="btn-coop" type="button">建房联机<span class="lf-key">[2]</span></button>
+        <button id="lfSettingsBtn" class="btn-secondary lf-settings-btn" type="button">设置<span class="lf-key">[Esc]</span></button>
+      </div>
+      </div><!-- /.lf-home -->
+      <div class="lf-select" id="lfSelect">
+        <div class="lf-sel-top">
+          <div id="lfModeLabel" class="lf-mode-label">单人游玩</div>
+          <div id="lfModeTag" class="lf-mode-tag" hidden><span id="lfModeTagText"></span><button id="lfTagClearBtn" class="lf-tag-x" type="button" aria-label="取消本局重玩教学" hidden>✕</button></div>
+        </div>
+        <div class="lf-sel-detail">
+          <div id="lfSelHead" class="lf-sel-head"></div>
+          <p id="charDescBar" class="char-desc-bar"></p>
+        </div>
+        <div id="charGrid" class="char-grid"></div>
+        <div id="diffRow" class="diff-row">
+          <button class="diff-btn active" data-diff="0" type="button">普通</button>
+          <button class="diff-btn" data-diff="1" type="button">困难</button>
+          <button class="diff-btn" data-diff="2" type="button">噩梦</button>
+        </div>
+        <button id="lfBackBtn" class="btn-secondary lf-back-btn" type="button">‹ 返回</button>
+        <button id="startBtn" class="btn-primary" type="button"></button>
+      </div><!-- /.lf-select -->
+    </div>
+    <div class="lf-sheet" id="lfSheetSettings" role="dialog" aria-modal="true" aria-label="设置">
+      <div class="lf-sheet-mask" data-lf-close="1"></div>
+      <div class="lf-sheet-card">
+        <div class="lf-sheet-grip"></div>
+        <h2 class="lf-sheet-title">设置</h2>
+        <button id="paTitleSoundBtn" class="pa-title-sound lf-row" type="button" aria-label="声音设置">声音</button>
+        <button id="fullScreenBtn" class="lf-row" type="button">全屏游玩</button>
+        <button id="guideBtn" class="lf-row lf-more" type="button">玩法说明</button>
+        <button id="tutReplayBtn" class="lf-row lf-more" type="button">重玩教学</button>
+        <button id="lfReduceBtn" class="lf-row" type="button">减少动态：已关闭</button>
+        <button id="lfSheetCloseBtn" class="btn-secondary lf-sheet-close" type="button">关闭</button>
+      </div>
+    </div>
+    <div class="lf-sheet" id="lfSheetMode" role="dialog" aria-modal="true" aria-label="建房联机"><!-- [LOBBYFLOW] B 步：联机半屏（创建房间 / 输房号加入 / 线路）。A 步留空壳，「建房联机」仍走原 #openLobbyBtn → #lobbyOverlay -->
+      <div class="lf-sheet-mask" data-lf-close="1"></div>
+      <div class="lf-sheet-card"><div class="lf-sheet-grip"></div><h2 class="lf-sheet-title">建房联机</h2><p class="lf-sheet-note">（B 步实现）</p></div>
+    </div>
+  </div>
+
+  <!-- Level Up Modal -->

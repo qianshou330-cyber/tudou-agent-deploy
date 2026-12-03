@@ -1,0 +1,1040 @@
+{
+  "version": "1.0",
+  "date": "2026-12-03",
+  "based_on": {
+    "md5_prefix": "3f05d9cc",
+    "path": "/workspace/share/uploaded_game/release_animfw4e_titlefx2/index.html",
+    "readonly": true
+  },
+  "flow": "HOME -> (单人游玩 | 建房联机[MODE: 创建/输房号]) -> SELECT -> 开始/创建/加入 -> (GAME | ROOM)",
+  "pages": [
+    {
+      "id": "HOME",
+      "name": "大厅",
+      "dom": "#titleOverlay[data-view=home]",
+      "state": "title",
+      "entries": [
+        "最高纪录(E05)",
+        "品牌区(E06)",
+        "城市榜横幅 #lbEntry(E13)",
+        "单人游玩 #singleBtn(新)",
+        "建房联机 #openLobbyBtn(E15)",
+        "特工任务 #cb1TaskBtn(E16)",
+        "设置(收E01-E04)"
+      ],
+      "wireframe": [
+        "w1_lobby_home_mobile",
+        "w1_lobby_home_pc"
+      ]
+    },
+    {
+      "id": "MODE",
+      "name": "联机半屏",
+      "dom": "#titleOverlay[data-sheet=mode] 或 #lobbyOverlay 入口视图改半屏样式",
+      "state": "title",
+      "entries": [
+        "创建房间 #createRoomBtn(E17)",
+        "房号输入 #joinCodeInput(E18)",
+        "加入 #joinRoomBtn(E19)",
+        "线路 #regionBadge(E20)",
+        "切换线路 #switchRegionBtn(E21)",
+        "取消 #lobbyBackBtn(E22)"
+      ],
+      "note": "只记意图 host/join，不连网",
+      "wireframe": [
+        "w2_mode_sheet_mobile"
+      ]
+    },
+    {
+      "id": "SETTINGS",
+      "name": "设置半屏",
+      "dom": "#titleOverlay[data-sheet=settings]",
+      "state": "title",
+      "entries": [
+        "声音与画面(E04→E32面板)",
+        "全屏游玩 #fullScreenBtn(E03)",
+        "玩法说明 #guideBtn(E01→E33面板)",
+        "重玩教学 #tutReplayBtn(E02)"
+      ],
+      "wireframe": [
+        "w6_settings_sheet_mobile"
+      ]
+    },
+    {
+      "id": "SELECT",
+      "name": "选角页",
+      "dom": "#titleOverlay[data-view=select]",
+      "state": "title",
+      "modes": [
+        "single",
+        "host",
+        "join",
+        "edit"
+      ],
+      "entries": [
+        "角色条/网格 #charGrid(E07)",
+        "详情 #charDescBar(E08)",
+        "规则/开局武器/天赋 #cb1Picks(E09)",
+        "帽子(E10)",
+        "难度 #diffRow(E11, join时隐藏)",
+        "推荐(E12)",
+        "主按钮 #startBtn(E14)",
+        "返回"
+      ],
+      "primaryButton": {
+        "single": "开始战斗",
+        "host": "创建房间",
+        "join": "加入房间 {code}",
+        "edit": "确定，回房间"
+      },
+      "wireframe": [
+        "w3_select_mobile",
+        "w3_select_pc",
+        "w4_select_coop_variants_mobile"
+      ]
+    },
+    {
+      "id": "ROOM",
+      "name": "房间页",
+      "dom": "#lobbyOverlay #lobbyRoomView",
+      "state": "title",
+      "entries": [
+        "房号 #roomCodeDisplay(E23)",
+        "复制 #copyRoomBtn(E24)",
+        "添加AI队友 #addBotBtn(E25,仅房主)",
+        "状态行 #netStatusText(E26)",
+        "排队框(E27)",
+        "头像换角色 #lobbyCharPicker(E28)",
+        "席位 #lobbySlots(E29)",
+        "退出房间 #leaveRoomBtn(E30)",
+        "全员出击 #startCoopBtn(E31,仅房主)",
+        "详细选角(新)"
+      ],
+      "wireframe": [
+        "w5_room_mobile",
+        "w5_room_pc"
+      ]
+    },
+    {
+      "id": "CONFIRM",
+      "name": "确认框",
+      "dom": "新增",
+      "entries": [
+        "退出房间(房主/客机)",
+        "退出联机局"
+      ],
+      "wireframe": [
+        "w7_back_dialogs_mobile"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "E01",
+      "name": "玩法说明",
+      "old_position": "标题页顶栏（左 1）",
+      "old_function": "打开 #guideOverlay「3 秒上手指南」",
+      "code": "HTML L3686；点击 L18071",
+      "new_page": "设置半屏",
+      "new_position": "第 3 行「玩法说明 ›」；关闭按钮改名「明白了」并回设置",
+      "bucket": "收进二级"
+    },
+    {
+      "id": "E02",
+      "name": "重玩教学",
+      "old_position": "标题页顶栏（左 2）",
+      "old_function": "写 sessionStorage.forceTutorialOnce=1，弹提示条「下一局将重玩教学」，没有任何可见状态",
+      "code": "HTML L3687；点击 L19135（tutlbInit）",
+      "new_page": "设置半屏",
+      "new_position": "第 4 行「重玩教学 ›」；点后跳到「选角页·单人」，模式条显示「本局重玩教学 ✕」，点 ✕ 取消",
+      "bucket": "收进二级"
+    },
+    {
+      "id": "E03",
+      "name": "全屏游玩",
+      "old_position": "标题页顶栏（左 3）",
+      "old_function": "requestFullscreen / 退出全屏；不支持则提示「添加到主屏幕」",
+      "code": "HTML L3688；点击 L18077",
+      "new_page": "设置半屏",
+      "new_position": "第 2 行",
+      "bucket": "收进二级"
+    },
+    {
+      "id": "E04",
+      "name": "声音",
+      "old_position": "标题页顶栏（右）",
+      "old_function": "打开「声音设置」面板 #paSettingsOverlay；按钮文字随静音变「静音中」",
+      "code": "HTML L3689；L4028 / L4048；面板 HTML L19437",
+      "new_page": "设置半屏",
+      "new_position": "第 1 行「声音与画面 ›」，面板本身不改",
+      "bucket": "收进二级"
+    },
+    {
+      "id": "E05",
+      "name": "最高纪录条",
+      "old_position": "标题页（徽章下）",
+      "old_function": "显示最高波次 / 最高击杀，不可点",
+      "code": "HTML L3700–3703；updateBestRecordUI L12931",
+      "new_page": "大厅",
+      "new_position": "顶部 chip，不可点",
+      "bucket": "留大厅"
+    },
+    {
+      "id": "E06",
+      "name": "品牌区（徽章 / 标题「土豆特工」/ 副标题 / 徽标条）",
+      "old_position": "标题页顶部",
+      "old_function": "展示；开屏动画的 logo 会飞到 #titleOverlay .hero-title 的位置",
+      "code": "HTML L3691–3698；开屏 L3536",
+      "new_page": "大厅",
+      "new_position": "主视觉区，.hero-title 保持原选择器",
+      "bucket": "留大厅"
+    },
+    {
+      "id": "E07",
+      "name": "角色卡 ×9",
+      "old_position": "标题页中部横滑条",
+      "old_function": "点选角色（锁定 / 解锁进度 / ★ / 熟练度 / 待领奖红点）",
+      "code": "#charGrid L3703；renderCharacterSelect L12889；cb1CardExtra L5109",
+      "new_page": "选角页",
+      "new_position": "手机：下半屏角色条；PC：3×3 网格。沿用同一套 .char-card 标记，只改样式",
+      "bucket": "放选角页"
+    },
+    {
+      "id": "E08",
+      "name": "角色说明条",
+      "old_position": "角色条下方",
+      "old_function": "选中角色的属性与技能一句话",
+      "code": "#charDescBar L3704",
+      "new_page": "选角页",
+      "new_position": "详情卡",
+      "bucket": "放选角页"
+    },
+    {
+      "id": "E09",
+      "name": "规则 / 开局武器（Lv2）/ 天赋（Lv3）",
+      "old_position": "说明条下方",
+      "old_function": "规则文字；开局武器二选一；天赋选择",
+      "code": "#cb1Picks，cb1RenderPicks L5121",
+      "new_page": "选角页",
+      "new_position": "中段（可滚动）",
+      "bucket": "放选角页"
+    },
+    {
+      "id": "E10",
+      "name": "4 级帽子 戴上 / 不戴",
+      "old_position": "同上一行",
+      "old_function": "切换帽子外观，存 mastery.<cid>.hatOff",
+      "code": "L5455–5462；L5417",
+      "new_page": "选角页",
+      "new_position": "中段",
+      "bucket": "放选角页"
+    },
+    {
+      "id": "E11",
+      "name": "难度 普通 / 困难 / 噩梦",
+      "old_position": "说明条下方",
+      "old_function": "设置 selectedDiff（只对单人和房主有意义）",
+      "code": "#diffRow HTML L3706–3710；点击 L18097",
+      "new_page": "选角页",
+      "new_position": "拇指区分段（44px）；联机「加入」时隐藏",
+      "bucket": "放选角页"
+    },
+    {
+      "id": "E12",
+      "name": "「推荐」标记（全能土豆）",
+      "old_position": "角色卡名字后",
+      "old_function": "新手才显示",
+      "code": "L19131",
+      "new_page": "选角页",
+      "new_position": "角色条 / 网格同位置",
+      "bucket": "放选角页"
+    },
+    {
+      "id": "E13",
+      "name": "城市榜入口",
+      "old_position": "标题页，难度行下方",
+      "old_function": "整条可点：未同意→同意页；已同意未定城→确认城市；否则→附近榜；显示本城名次/总分/倒计时",
+      "code": "#lbEntry HTML L3711；lbPaintEntry L18935；点击 L19141",
+      "new_page": "大厅",
+      "new_position": "城市榜横幅（72px），保持 #lbEntry",
+      "bucket": "留大厅"
+    },
+    {
+      "id": "E14",
+      "name": "开始战斗",
+      "old_position": "标题页底部左",
+      "old_function": "单人开局：resetNet → createFreshGame → startWave(1)；第 1 波可能是教学",
+      "code": "#startBtn HTML L3713；点击 L15677；教学接管 L19003",
+      "new_page": "选角页",
+      "new_position": "主按钮（单人模式下）。大厅的「单人游玩」只是进入选角页的入口",
+      "bucket": "放选角页"
+    },
+    {
+      "id": "E15",
+      "name": "联机开房",
+      "old_position": "标题页底部中",
+      "old_function": "detectServerRegion → 显示创建/加入视图 → setOverlay('lobbyOverlay')",
+      "code": "#openLobbyBtn HTML L3714；点击 L18014",
+      "new_page": "大厅",
+      "new_position": "按钮改名「建房联机」，打开联机半屏",
+      "bucket": "留大厅"
+    },
+    {
+      "id": "E16",
+      "name": "特工任务",
+      "old_position": "标题页底部右（JS 注入）",
+      "old_function": "打开任务面板；红点 = 可领取奖励数",
+      "code": "cb1InitUI L5341–5350；uipBadge L5280；cb1OpenTasks L5319",
+      "new_page": "大厅",
+      "new_position": "主按钮第三行，红点规则不变",
+      "bucket": "留大厅"
+    },
+    {
+      "id": "E17",
+      "name": "创建房间",
+      "old_position": "联机层·入口视图",
+      "old_function": "startHostRoom()：resetNet → 房主 → 随机 4 位房号 → /ws",
+      "code": "#createRoomBtn HTML L3790；点击 L18023；startHostRoom L17757",
+      "new_page": "联机半屏 → 选角页（建房）",
+      "new_position": "半屏里只记「建房」意图并去选角页；选角页主按钮才调用 startHostRoom()",
+      "bucket": "收进二级"
+    },
+    {
+      "id": "E18",
+      "name": "房号输入框",
+      "old_position": "联机层·入口视图",
+      "old_function": "4 位数字，maxlength=4",
+      "code": "#joinCodeInput HTML L3794",
+      "new_page": "联机半屏",
+      "new_position": "沿用",
+      "bucket": "收进二级"
+    },
+    {
+      "id": "E19",
+      "name": "加入房间",
+      "old_position": "联机层·入口视图",
+      "old_function": "joinFriendRoom(code)：校验 4 位 → resetNet → 客机 → 最多 12 次重试",
+      "code": "#joinRoomBtn HTML L3795；点击 L18024；joinFriendRoom L17862",
+      "new_page": "联机半屏 → 选角页（加入）",
+      "new_position": "半屏里校验 4 位后记「加入 + 房号」意图；选角页主按钮才调用 joinFriendRoom()",
+      "bucket": "收进二级"
+    },
+    {
+      "id": "E20",
+      "name": "线路徽章",
+      "old_position": "联机层顶部",
+      "old_function": "显示自动就近 / 已选线路 / 延迟",
+      "code": "#regionBadge HTML L3783；updateRegionBadge L16342",
+      "new_page": "联机半屏（房间页顶部保留只读）",
+      "new_position": "沿用",
+      "bucket": "收进二级"
+    },
+    {
+      "id": "E21",
+      "name": "切换线路",
+      "old_position": "联机层顶部",
+      "old_function": "在 10 个线路中轮换；房间已建好后不允许切换",
+      "code": "#switchRegionBtn HTML L3785；点击 L18001",
+      "new_page": "联机半屏",
+      "new_position": "沿用，限制逻辑不变",
+      "bucket": "收进二级"
+    },
+    {
+      "id": "E22",
+      "name": "返回单人选角",
+      "old_position": "联机层·入口视图底部",
+      "old_function": "resetNet → setOverlay('titleOverlay')",
+      "code": "#lobbyBackBtn HTML L3797；点击 L18022",
+      "new_page": "联机半屏",
+      "new_position": "改名「取消」，关闭半屏回大厅，仍调用 resetNet",
+      "bucket": "收进二级"
+    },
+    {
+      "id": "E23",
+      "name": "房号显示",
+      "old_position": "联机层·房间视图",
+      "old_function": "大字显示 4 位房号；排队时显示 ----",
+      "code": "#roomCodeDisplay HTML L3803",
+      "new_page": "房间页",
+      "new_position": "沿用",
+      "bucket": "房间页"
+    },
+    {
+      "id": "E24",
+      "name": "复制房号与链接",
+      "old_position": "房间视图",
+      "old_function": "复制「房间号 + ?room= 链接」",
+      "code": "#copyRoomBtn HTML L3805；点击 L18042",
+      "new_page": "房间页",
+      "new_position": "沿用",
+      "bucket": "房间页"
+    },
+    {
+      "id": "E25",
+      "name": "添加AI队友测试",
+      "old_position": "房间视图（仅房主）",
+      "old_function": "往 roster 加 AI 队友（最多 4 人）",
+      "code": "#addBotBtn HTML L3806；点击 L18034",
+      "new_page": "房间页",
+      "new_position": "沿用，建议改名「添加 AI 队友」（Q11）",
+      "bucket": "房间页"
+    },
+    {
+      "id": "E26",
+      "name": "联机状态行",
+      "old_position": "房间视图",
+      "old_function": "所有连接 / 排队 / 断线 / 房主离开文案",
+      "code": "#netStatusText HTML L3809",
+      "new_page": "房间页",
+      "new_position": "沿用，文案一个字不改",
+      "bucket": "房间页"
+    },
+    {
+      "id": "E27",
+      "name": "排队框 + 取消排队",
+      "old_position": "房间视图",
+      "old_function": "房间繁忙时显示排队人数；取消排队",
+      "code": "#roomQueueBox HTML L3810–3815；roomcapCancelQueue L16166；点击 L16118",
+      "new_page": "房间页",
+      "new_position": "沿用",
+      "bucket": "房间页"
+    },
+    {
+      "id": "E28",
+      "name": "头像换角色条",
+      "old_position": "房间视图",
+      "old_function": "点头像切换自己的出战角色；未解锁角色隐藏",
+      "code": "#lobbyCharPicker HTML L3816；renderLobbyCharPicker L17552；cb1LobbyPickerPost L5889",
+      "new_page": "房间页",
+      "new_position": "沿用；其上新增「详细选角」按钮",
+      "bucket": "房间页"
+    },
+    {
+      "id": "E29",
+      "name": "四个席位",
+      "old_position": "房间视图",
+      "old_function": "显示 P1–P4、角色、房主/就绪/结算中/AI",
+      "code": "#lobbySlots；renderLobbySlots L17579；roomcapSlotTag L16219",
+      "new_page": "房间页",
+      "new_position": "沿用",
+      "bucket": "房间页"
+    },
+    {
+      "id": "E30",
+      "name": "退出房间",
+      "old_position": "房间视图底部左",
+      "old_function": "roomcapLeaveRoom（结算后）→ resetNet → 回入口视图",
+      "code": "#leaveRoomBtn HTML L3819；点击 L18028",
+      "new_page": "房间页",
+      "new_position": "沿用，新增确认框（有其他真人时）",
+      "bucket": "房间页"
+    },
+    {
+      "id": "E31",
+      "name": "全员出击",
+      "old_position": "房间视图底部右（仅房主）",
+      "old_function": "不足 2 人自动补 1 个 AI；createFreshGame；发 start；startWave(1)",
+      "code": "#startCoopBtn HTML L3820；点击 L18055",
+      "new_page": "房间页",
+      "new_position": "沿用；客机位置显示灰色「等待房主开局…」",
+      "bucket": "房间页"
+    },
+    {
+      "id": "E32",
+      "name": "声音设置面板（7 项）",
+      "old_position": "点「声音」后",
+      "old_function": "音乐音量、音效音量、声音、背景音乐、震屏、特效、完成",
+      "code": "HTML L19437–19451；绑定 L4036–4060",
+      "new_page": "设置半屏子面板",
+      "new_position": "面板不改，入口变了",
+      "bucket": "弹层保持"
+    },
+    {
+      "id": "E33",
+      "name": "玩法说明面板 +「明白了，开始战斗！」",
+      "old_position": "点「玩法说明」后",
+      "old_function": "3 条说明；关闭只写 guide_seen 并回标题（并不会开始战斗）",
+      "code": "#guideOverlay HTML L3850–3859；#guideCloseBtn 点击 L18072",
+      "new_page": "设置半屏子面板",
+      "new_position": "面板不改；按钮改名「明白了」，返回设置半屏",
+      "bucket": "弹层保持"
+    },
+    {
+      "id": "E34",
+      "name": "特工任务面板",
+      "old_position": "点「特工任务」后",
+      "old_function": "任务列表、领取、全部领取、旧存档迁移提示、关闭",
+      "code": "#cb1TaskOv；cb1OpenTasks L5319",
+      "new_page": "大厅弹层",
+      "new_position": "面板不改；返回键关闭",
+      "bucket": "弹层保持"
+    },
+    {
+      "id": "E35",
+      "name": "城市榜面板",
+      "old_position": "点城市榜后",
+      "old_function": "同意 / 选城 / 榜单 / 上周结算（lbOpen 各视图）",
+      "code": "#lbOverlay HTML L3909；lbOpen L18797",
+      "new_page": "大厅弹层",
+      "new_position": "面板不改；返回键逐层退",
+      "bucket": "弹层保持"
+    },
+    {
+      "id": "E36",
+      "name": "邀请链接 ?room=NNNN",
+      "old_position": "打开页面时",
+      "old_function": "自动填房号、进联机层并 joinFriendRoom（用默认角色 balanced，因为选角没存档）",
+      "code": "window.onload L18132–18158",
+      "new_page": "选角页（加入）",
+      "new_position": "直达选角页，顶部邀请横幅，一键「加入房间」（Q2）",
+      "bucket": "回流 / 隐式入口"
+    },
+    {
+      "id": "E37",
+      "name": "暂停菜单「返回选角界面」",
+      "old_position": "局内暂停菜单",
+      "old_function": "state='title' → 选角页。联机时不会离开房间（实测）",
+      "code": "#quitBtn HTML L3844；点击 L15691",
+      "new_page": "回流",
+      "new_position": "单人 → 选角页（单人）；联机 → 文案改「退出并离开房间」，带确认，并真正离房",
+      "bucket": "回流 / 隐式入口"
+    },
+    {
+      "id": "E38",
+      "name": "结算「更换土豆特工」",
+      "old_position": "结算页",
+      "old_function": "联机时先 roomcapLeaveRoom；然后回标题选角",
+      "code": "#backTitleBtn；点击 L16119",
+      "new_page": "回流",
+      "new_position": "单人 → 选角页（单人）；联机 → 文案「离开房间」，回大厅",
+      "bucket": "回流 / 隐式入口"
+    },
+    {
+      "id": "E39",
+      "name": "结算「再来一局」",
+      "old_position": "结算页（单人）",
+      "old_function": "同角色重开第 1 波",
+      "code": "#restartBtn；点击 L15782",
+      "new_page": "回流",
+      "new_position": "不变",
+      "bucket": "回流 / 隐式入口"
+    },
+    {
+      "id": "E40",
+      "name": "结算「返回房间」",
+      "old_position": "结算页（联机）",
+      "old_function": "roomcapBackToRoom → 房间视图",
+      "code": "#backRoomBtn；点击 L16117",
+      "new_page": "回流",
+      "new_position": "不变",
+      "bucket": "回流 / 隐式入口"
+    },
+    {
+      "id": "E41",
+      "name": "调试参数",
+      "old_position": "URL",
+      "old_function": "?tutorial=0/1、?lbbatch2=1、?rctest=1、?nosplash=1 等",
+      "code": "L57；L18245；L18704；L16304",
+      "new_page": "—",
+      "new_position": "不是玩家入口，全部保持",
+      "bucket": "回流 / 隐式入口"
+    }
+  ],
+  "entry_counts": {
+    "total": 41,
+    "title_page": 16,
+    "lobby_layer": 15,
+    "panels": 4,
+    "back_flow_implicit": 6
+  },
+  "transitions": [
+    {
+      "event": "开屏结束",
+      "from": "SPLASH",
+      "to": "HOME",
+      "guard": "无 ?room=",
+      "action": "—"
+    },
+    {
+      "event": "开屏结束",
+      "from": "SPLASH",
+      "to": "SELECT(join,code)",
+      "guard": "URL 带 ?room=NNNN 且 4 位数字",
+      "action": "邀请直达，不再自动 joinFriendRoom"
+    },
+    {
+      "event": "点 单人游玩",
+      "from": "HOME",
+      "to": "SELECT(single)",
+      "guard": "",
+      "action": "push #select"
+    },
+    {
+      "event": "点 建房联机",
+      "from": "HOME",
+      "to": "MODE",
+      "guard": "",
+      "action": "push #mode；调用 detectServerRegion/updateRegionBadge(原 L18014 内容)"
+    },
+    {
+      "event": "点 创建房间",
+      "from": "MODE",
+      "to": "SELECT(host)",
+      "guard": "",
+      "action": "push #select"
+    },
+    {
+      "event": "点 加入",
+      "from": "MODE",
+      "to": "SELECT(join,code)",
+      "guard": "房号满 4 位",
+      "action": "否则 toast 请输入完整的 4 位数字房间号"
+    },
+    {
+      "event": "点 开始战斗",
+      "from": "SELECT(single)",
+      "to": "GAME",
+      "guard": "",
+      "action": "startSolo(): resetNet→createFreshGame→startWave(1)；push #game"
+    },
+    {
+      "event": "点 创建房间",
+      "from": "SELECT(host)",
+      "to": "ROOM(host)",
+      "guard": "",
+      "action": "setOverlay('lobbyOverlay'); startHostRoom(); push #room"
+    },
+    {
+      "event": "点 加入房间",
+      "from": "SELECT(join)",
+      "to": "ROOM(guest)",
+      "guard": "",
+      "action": "setOverlay('lobbyOverlay'); joinFriendRoom(code); push #room"
+    },
+    {
+      "event": "点 详细选角",
+      "from": "ROOM",
+      "to": "SELECT(edit)",
+      "guard": "",
+      "action": "push #select"
+    },
+    {
+      "event": "点 确定/返回",
+      "from": "SELECT(edit)",
+      "to": "ROOM",
+      "guard": "",
+      "action": "sendMyCharMsg()（字段不变）"
+    },
+    {
+      "event": "点 全员出击",
+      "from": "ROOM(host)",
+      "to": "GAME",
+      "guard": "",
+      "action": "原 L18055 逻辑不变"
+    },
+    {
+      "event": "房主 start",
+      "from": "ROOM(guest)",
+      "to": "GAME",
+      "guard": "",
+      "action": "原 handleGuestHostData 'start' 不变"
+    },
+    {
+      "event": "点 退出房间",
+      "from": "ROOM",
+      "to": "MODE",
+      "guard": "有其他真人时先 CONFIRM",
+      "action": "resetNet / roomcapLeaveRoom；整理历史栈为 [HOME,#mode]"
+    },
+    {
+      "event": "点 返回",
+      "from": "SELECT(single)",
+      "to": "HOME",
+      "guard": "",
+      "action": ""
+    },
+    {
+      "event": "点 返回",
+      "from": "SELECT(host|join)",
+      "to": "MODE",
+      "guard": "",
+      "action": "房号保留"
+    },
+    {
+      "event": "暂停→返回选角",
+      "from": "GAME(单人)",
+      "to": "SELECT(single)",
+      "guard": "",
+      "action": "state='title'"
+    },
+    {
+      "event": "暂停→退出并离开房间",
+      "from": "GAME(联机)",
+      "to": "HOME",
+      "guard": "CONFIRM 确认后",
+      "action": "roomcapLeaveRoom()+resetNet()（修复现状不离房）"
+    },
+    {
+      "event": "结算→更换土豆特工",
+      "from": "END(单人)",
+      "to": "SELECT(single)",
+      "guard": "",
+      "action": ""
+    },
+    {
+      "event": "结算→返回房间",
+      "from": "END(联机)",
+      "to": "ROOM",
+      "guard": "",
+      "action": "roomcapBackToRoom 不变"
+    },
+    {
+      "event": "结算→离开房间",
+      "from": "END(联机)",
+      "to": "HOME",
+      "guard": "",
+      "action": "roomcapLeaveRoom 不变"
+    },
+    {
+      "event": "welcome.waitNextWave",
+      "from": "任意",
+      "to": "ROOM(guest,等待下一波)",
+      "guard": "",
+      "action": "原 L16666 setOverlay('lobbyOverlay') 不变"
+    },
+    {
+      "event": "host_migrated/promoted/host_left",
+      "from": "任意",
+      "to": "ROOM 或 MODE",
+      "guard": "",
+      "action": "沿用 returnToCoopLobby / 原文案"
+    }
+  ],
+  "back_rules": [
+    {
+      "scene": "HOME",
+      "system_back": "不拦截(浏览器默认)",
+      "in_ui": "—",
+      "pc_esc": "Esc=打开设置"
+    },
+    {
+      "scene": "SETTINGS/任务/城市榜",
+      "system_back": "关闭最上层",
+      "in_ui": "关闭",
+      "pc_esc": "Esc 同"
+    },
+    {
+      "scene": "MODE",
+      "system_back": "关闭回 HOME(resetNet)",
+      "in_ui": "取消",
+      "pc_esc": "Esc 同"
+    },
+    {
+      "scene": "SELECT(single)",
+      "system_back": "回 HOME",
+      "in_ui": "返回",
+      "pc_esc": "Esc 同"
+    },
+    {
+      "scene": "SELECT(host|join)",
+      "system_back": "回 MODE，房号保留",
+      "in_ui": "返回",
+      "pc_esc": "Esc 同"
+    },
+    {
+      "scene": "SELECT(edit)",
+      "system_back": "回 ROOM，等同确定(重发 char)",
+      "in_ui": "返回/确定",
+      "pc_esc": "Esc 同"
+    },
+    {
+      "scene": "ROOM(只有自己/AI或未连上)",
+      "system_back": "直接退出回 MODE",
+      "in_ui": "退出房间",
+      "pc_esc": "Esc 同"
+    },
+    {
+      "scene": "ROOM(有其他真人)",
+      "system_back": "弹确认",
+      "in_ui": "退出房间",
+      "pc_esc": "Esc 同"
+    },
+    {
+      "scene": "GAME/教学",
+      "system_back": "打开暂停菜单并补一条历史",
+      "in_ui": "暂停",
+      "pc_esc": "Esc 暂停(现有)"
+    },
+    {
+      "scene": "暂停菜单",
+      "system_back": "继续",
+      "in_ui": "继续战斗",
+      "pc_esc": "Esc 继续(现有)"
+    },
+    {
+      "scene": "商店/升级/宝箱",
+      "system_back": "忽略+提示一次",
+      "in_ui": "—",
+      "pc_esc": "按现有"
+    },
+    {
+      "scene": "END(单人)",
+      "system_back": "回 SELECT(single)",
+      "in_ui": "更换土豆特工",
+      "pc_esc": "Esc 同"
+    },
+    {
+      "scene": "END(联机)",
+      "system_back": "回 ROOM",
+      "in_ui": "返回房间",
+      "pc_esc": "Esc 同"
+    }
+  ],
+  "ui_state": {
+    "view": [
+      "home",
+      "select"
+    ],
+    "sheet": [
+      "",
+      "mode",
+      "settings"
+    ],
+    "intent": {
+      "kind": [
+        "single",
+        "host",
+        "join",
+        "edit"
+      ],
+      "code": "4 digits"
+    }
+  },
+  "invariants": {
+    "state_value": "state 在大厅/选角/房间全程为 'title'",
+    "functions": [
+      "setOverlay(id) id 列表不变",
+      "resetNet",
+      "startHostRoom",
+      "joinFriendRoom(code)",
+      "roomcapBackToRoom",
+      "roomcapLeaveRoom",
+      "returnToCoopLobby",
+      "renderLobbySlots",
+      "renderLobbyCharPicker",
+      "broadcastLobby",
+      "createFreshGame",
+      "startWave"
+    ],
+    "messages": [
+      "welcome",
+      "lobby",
+      "char{charId,ld,ttl,ttNeed}",
+      "start",
+      "start_wave",
+      "room_state",
+      "_room_back",
+      "_resign",
+      "_queue_cancel",
+      "s(含tt)"
+    ],
+    "dom_ids": [
+      "titleOverlay",
+      "charGrid",
+      "charDescBar",
+      "cb1Picks",
+      "diffRow",
+      "startBtn",
+      "openLobbyBtn",
+      "lbEntry",
+      "cb1TaskBtn",
+      "guideBtn",
+      "tutReplayBtn",
+      "fullScreenBtn",
+      "paTitleSoundBtn",
+      "lobbyOverlay",
+      "lobbyEntryView",
+      "lobbyRoomView",
+      "roomCodeDisplay",
+      "netStatusText",
+      "lobbySlots",
+      "lobbyCharPicker",
+      "startCoopBtn",
+      "leaveRoomBtn",
+      "addBotBtn",
+      "copyRoomBtn",
+      "regionBadge",
+      "switchRegionBtn",
+      "joinCodeInput",
+      "createRoomBtn",
+      "joinRoomBtn",
+      "lobbyBackBtn",
+      "roomQueueBox",
+      "roomQueueCancelBtn"
+    ],
+    "selectors": [
+      "#titleOverlay .hero-title (开屏落点)",
+      ".char-card .char-avatar img (角色动画)",
+      "#titleOverlay .title-actions (cb1InitUI 追加任务按钮)"
+    ],
+    "storage_untouched": [
+      "tudou_agent_profile_v1",
+      "tudou_agent_tutorial_v1",
+      "tudou_agent_guide_seen_v1",
+      "tudou_agent_lb_v1",
+      "tudou_agent_reduce_motion",
+      "sessionStorage.forceTutorialOnce"
+    ]
+  },
+  "storage_new": {
+    "key": "tudou_agent_lastsel_v1",
+    "value": {
+      "v": 1,
+      "cid": "balanced",
+      "diff": 0
+    },
+    "optional": true,
+    "read": "cid 须在 CHARACTERS 且 cb1Unlocked，否则 balanced；diff ∈ 0/1/2",
+    "write": "选角页确认时"
+  },
+  "touch_rules": {
+    "min_target_px": 44,
+    "main_button_min_px": 52,
+    "lobby_main_buttons_px": {
+      "single": 64,
+      "mode": 64,
+      "task": 52,
+      "settings": 52,
+      "city_banner": 72
+    },
+    "select_footer_px": {
+      "difficulty": 44,
+      "cta": 56,
+      "back": [
+        88,
+        56
+      ]
+    },
+    "pc_button_min_px": 72,
+    "safe_area": {
+      "top": 44,
+      "bottom": 34
+    }
+  },
+  "keyboard": {
+    "home": {
+      "1": "单人",
+      "2": "联机",
+      "T": "任务",
+      "C": "城市榜",
+      "Esc": "设置"
+    },
+    "select": {
+      "arrows/WASD": "切角色",
+      "1/2/3": "难度",
+      "Enter": "主按钮",
+      "Esc": "返回"
+    },
+    "mask_when": "#joinCodeInput 有焦点 / 有弹层 / 非 titleOverlay"
+  },
+  "known_issues_fixed": [
+    "P1 PC 首屏看不到开始战斗",
+    "P2 触控<44px",
+    "P4 房间里不能换武器/天赋/帽子/难度",
+    "P5 联机暂停→返回选角不离房",
+    "P6 邀请链接默认角色",
+    "P7 重玩教学无可见状态",
+    "P8 明白了，开始战斗！文案",
+    "P9 无返回键处理"
+  ],
+  "decisions_needed": [
+    {
+      "id": "Q1",
+      "q": "联机选角放进房前还是进房后",
+      "recommend": "进房前"
+    },
+    {
+      "id": "Q2",
+      "q": "邀请链接自动加入还是落选角页",
+      "recommend": "落选角页一键加入"
+    },
+    {
+      "id": "Q3",
+      "q": "是否用 History API 接管返回键",
+      "recommend": "是，大厅不拦截"
+    },
+    {
+      "id": "Q4",
+      "q": "联机退出是否确认",
+      "recommend": "有其他真人时确认"
+    },
+    {
+      "id": "Q5",
+      "q": "重玩教学放哪",
+      "recommend": "设置半屏，点后跳选角页并显示可取消标记"
+    },
+    {
+      "id": "Q6",
+      "q": "是否记住上次角色/难度",
+      "recommend": "记(tudou_agent_lastsel_v1)"
+    },
+    {
+      "id": "Q7",
+      "q": "加入房间位置",
+      "recommend": "建房联机半屏内"
+    },
+    {
+      "id": "Q8",
+      "q": "电脑快捷键",
+      "recommend": "要"
+    },
+    {
+      "id": "Q9",
+      "q": "减少动态放设置",
+      "recommend": "放"
+    },
+    {
+      "id": "Q10",
+      "q": "客机是否看到房主难度",
+      "recommend": "本批不做"
+    },
+    {
+      "id": "Q11",
+      "q": "添加AI队友测试改名",
+      "recommend": "改名「添加 AI 队友」"
+    },
+    {
+      "id": "Q12",
+      "q": "单人中途退出是否确认",
+      "recommend": "本批不加"
+    }
+  ],
+  "effort": {
+    "program_days": 12.0,
+    "range": [
+      10,
+      14
+    ],
+    "phases": {
+      "A_single_and_back_stack": 6,
+      "B_coop": 4,
+      "C_qa": 2
+    },
+    "art_days": 0,
+    "art_optional": 0.5,
+    "simulations_run": 0
+  },
+  "wireframes": [
+    "w1_lobby_home_mobile",
+    "w1_lobby_home_pc",
+    "w2_mode_sheet_mobile",
+    "w3_select_mobile",
+    "w3_select_pc",
+    "w4_select_coop_variants_mobile",
+    "w5_room_mobile",
+    "w5_room_pc",
+    "w6_settings_sheet_mobile",
+    "w7_back_dialogs_mobile",
+    "flow_map"
+  ]
+}

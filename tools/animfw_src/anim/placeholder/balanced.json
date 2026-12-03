@@ -1,0 +1,119 @@
+{
+ "format": "tudou-animfw",
+ "version": 1,
+ "char": "balanced",
+ "placeholder": true,
+ "note": "占位素材：统一网格写法。每个状态占一行（row），从第 0 列起 count 帧。",
+ "scale": 1,
+ "facing": "right",
+ "anchor": {
+  "x": 36,
+  "y": 76,
+  "unit": "px"
+ },
+ "atlas": {
+  "1x": "balanced.png",
+  "2x": "balanced_2x.png"
+ },
+ "grid": {
+  "frameW": 72,
+  "frameH": 104,
+  "cols": 8
+ },
+ "attach": {
+  "hat": [
+   0,
+   0
+  ],
+  "weapon": [
+   0,
+   0
+  ],
+  "gear": [
+   0,
+   0
+  ]
+ },
+ "states": {
+  "idle": {
+   "row": 0,
+   "count": 6,
+   "fps": 6,
+   "loop": true
+  },
+  "walk": {
+   "row": 1,
+   "count": 8,
+   "fps": 12,
+   "loop": true,
+   "attach": {
+    "hat": [
+     0,
+     0
+    ]
+   }
+  },
+  "stand": {
+   "row": 2,
+   "count": 4,
+   "fps": 4,
+   "loop": true
+  },
+  "hit": {
+   "row": 3,
+   "count": 4,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "row": 4,
+   "count": 6,
+   "fps": 8,
+   "loop": false
+  },
+  "victory": {
+   "row": 5,
+   "count": 6,
+   "fps": 8,
+   "loop": true,
+   "attachFrames": [
+    {
+     "hat": [
+      0,
+      0
+     ]
+    },
+    {
+     "hat": [
+      0,
+      -2
+     ]
+    },
+    {
+     "hat": [
+      0,
+      -4
+     ]
+    },
+    {
+     "hat": [
+      0,
+      -6
+     ]
+    },
+    {
+     "hat": [
+      0,
+      -8
+     ]
+    },
+    {
+     "hat": [
+      0,
+      -10
+     ]
+    }
+   ]
+  }
+ }
+}

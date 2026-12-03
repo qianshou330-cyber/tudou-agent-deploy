@@ -1,0 +1,20 @@
+[Unit]
+Description=Tudou Agent city leaderboard API
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/tudou-lbsrv.env
+WorkingDirectory=/opt/tudou-lbsrv
+ExecStart=/usr/bin/python3 /opt/tudou-lbsrv/lb_server.py
+Restart=always
+RestartSec=2
+# 以专用用户跑；用户名由部署者按现有惯例创建
+User=tudou-lbsrv
+Group=tudou-lbsrv
+NoNewPrivileges=true
+PrivateTmp=true
+# 不要在日志里打印环境里的密钥
+
+[Install]
+WantedBy=multi-user.target

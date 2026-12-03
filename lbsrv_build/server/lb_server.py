@@ -1,0 +1,748 @@
+#!/usr/bin/env python3
+"""土豆特工城市排行榜后端（自有服务器 /api/lb/*）。
+仅用 Python 标准库（sqlite3 + http.server）。不依赖 Cloudflare。
+不在日志里写原始 IP；限频用哈希。可用 LB_NOW_MS / X-Lb-Now（仅 LB_ALLOW_TEST=1）注入时钟。
+"""
+from __future__ import annotations
+import hashlib, json, math, os, sqlite3, threading, time, uuid
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+from urllib.parse import urlparse, parse_qs
+
+HERE = Path(__file__).resolve().parent
+CITIES_PATH = Path(os.environ.get('LB_CITIES', str(HERE / 'cities.json')))
+DB_PATH = Path(os.environ.get('LB_DB', str(HERE / 'data' / 'leaderboard.db')))
+SITE_ROOT = Path(os.environ.get('LB_SITE', ''))  # optional static files
+SECRET = os.environ.get('LB_SECRET', '')
+ALLOW_TEST = os.environ.get('LB_ALLOW_TEST', '0') == '1'
+TRUST_PROXY = os.environ.get('LB_TRUST_PROXY', '0') == '1'
+HOST = os.environ.get('LB_HOST', '127.0.0.1')
+PORT = int(os.environ.get('LB_PORT', '4257'))
+UPSTREAM = os.environ.get('LB_UPSTREAM', '').strip()  # 本地预览：把非 /api/lb 转到 wrangler，如 127.0.0.1:4258
+
+DAILY_WEIGHTS = (1.0, 0.40, 0.25, 0.15, 0.15)
+DAILY_CAP = 120000
+WEEKLY_CAP = 300000
+RUN_CAP = 100000
+N_MIN = 5
+CREDIT_H = 48
+CREDIT_CAP = 40800
+MIN_WAVE = 3
+MAX_WAVE = 200
+SUBMIT_INTERVAL = 45
+MAX_HOUR = 8
+MAX_DAY = 30
+DIFF_MULT = {0: 1.0, 1: 1.2, 2: 1.45}
+SPAWN_MULT = {0: 1.0, 1: 1.22, 2: 1.38}
+COOP_MULT = {1: 1.0, 2: 0.9, 3: 0.82, 4: 0.75}
+
+_lock = threading.RLock()
+_mem = {'sub': [], 'newid': []}  # hashed only
+_cities = []
+_city_by_id = {}
+
+
+def now_ms(headers=None):
+    if ALLOW_TEST:
+        h = (headers or {}).get('X-Lb-Now') if headers else None
+        if h:
+            try:
+                return int(h)
+            except ValueError:
+                pass
+        env = os.environ.get('LB_NOW_MS')
+        if env:
+            try:
+                return int(env)
+            except ValueError:
+                pass
+    return int(time.time() * 1000)
+
+
+def week_id(ts_ms):
+    # 北京时间周一 00:00 = UTC 上日 16:00
+    cst = ts_ms + 8 * 3600 * 1000
+    sec = cst // 1000
+    # weekday Mon=0
+    # Unix 1970-01-01 was Thursday; CST offset already applied
+    days = sec // 86400
+    # 1970-01-01 Thursday → CST Monday index
+    # UTC Thursday 00:00 = CST Thursday 08:00, we already added 8h so days is CST date
+    from datetime import datetime, timezone, timedelta
+    dt = datetime.fromtimestamp(ts_ms / 1000, tz=timezone(timedelta(hours=8)))
+    monday = dt - timedelta(days=dt.weekday())
+    monday = monday.replace(hour=0, minute=0, second=0, microsecond=0)
+    iso = monday.isocalendar()
+    return f'{iso.year}-W{iso.week:02d}', int(monday.timestamp() * 1000), int((monday + timedelta(days=7)).timestamp() * 1000)
+
+
+def hash_ip(ip: str) -> str:
+    salt = SECRET or 'lbsrv-dev-only-not-for-prod'
+    return hashlib.sha256((salt + '|' + (ip or '')).encode()).hexdigest()[:16]
+
+
+def prefix_hash(ip: str) -> str:
+    if not ip:
+        return hash_ip('')
+    if ':' in ip:
+        # IPv6 /48: first 3 hextets
+        parts = ip.split(':')
+        pref = ':'.join(parts[:3])
+    else:
+        a = ip.split('.')
+        pref = '.'.join(a[:3]) if len(a) >= 3 else ip
+    return hash_ip('pref|' + pref)
+
+
+def load_cities():
+    global _cities, _city_by_id
+    _cities = json.loads(CITIES_PATH.read_text(encoding='utf-8'))
+    _city_by_id = {c['id']: c for c in _cities}
+
+
+def db():
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(str(DB_PATH), check_same_thread=False, timeout=10)
+    con.row_factory = sqlite3.Row
+    con.execute('PRAGMA journal_mode=WAL')
+    con.execute('PRAGMA synchronous=NORMAL')
+    con.execute('PRAGMA busy_timeout=5000')
+    return con
+
+
+def init_db():
+    con = db()
+    con.executescript('''
+    CREATE TABLE IF NOT EXISTS players (
+      player_id TEXT PRIMARY KEY,
+      consent INTEGER NOT NULL DEFAULT 0,
+      later INTEGER NOT NULL DEFAULT 0,
+      city_id TEXT,
+      city_locked_week TEXT,
+      free_fix_used INTEGER NOT NULL DEFAULT 0,
+      last_city_change_ms INTEGER NOT NULL DEFAULT 0,
+      first_consent_ms INTEGER NOT NULL DEFAULT 0,
+      display_name TEXT,
+      updated_ms INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS runs (
+      run_id TEXT PRIMARY KEY,
+      player_id TEXT NOT NULL,
+      week_id TEXT NOT NULL,
+      day_key TEXT NOT NULL,
+      score INTEGER NOT NULL,
+      wave INTEGER NOT NULL,
+      kills INTEGER NOT NULL,
+      duration_sec INTEGER NOT NULL,
+      diff INTEGER NOT NULL,
+      human_count INTEGER NOT NULL,
+      mode TEXT NOT NULL,
+      city_id TEXT NOT NULL,
+      ended_ms INTEGER NOT NULL,
+      created_ms INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_runs_player_week ON runs(player_id, week_id);
+    CREATE INDEX IF NOT EXISTS idx_runs_week_city ON runs(week_id, city_id);
+    CREATE TABLE IF NOT EXISTS week_archive (
+      week_id TEXT NOT NULL,
+      city_id TEXT NOT NULL,
+      score INTEGER NOT NULL,
+      contrib_n INTEGER NOT NULL,
+      rank INTEGER,
+      snapshot_json TEXT,
+      PRIMARY KEY (week_id, city_id)
+    );
+    ''')
+    con.commit()
+    con.close()
+
+
+def day_key(ts_ms):
+    wid, mon, _ = week_id(ts_ms)
+    # CST date
+    from datetime import datetime, timezone, timedelta
+    dt = datetime.fromtimestamp(ts_ms / 1000, tz=timezone(timedelta(hours=8)))
+    return dt.strftime('%Y-%m-%d')
+
+
+def recompute_score(wave, kills, cleared20, diff, human_count):
+    d = int(diff)
+    h = max(1, min(4, int(human_count)))
+    raw = (int(wave) * 1000 + int(kills) * 10 + (5000 if cleared20 else 0)) * DIFF_MULT.get(d, 1.0) * COOP_MULT.get(h, 1.0)
+    return min(RUN_CAP, int(math.floor(raw)))
+
+
+def kill_cap(wave, diff, human_count):
+    spawn = SPAWN_MULT.get(int(diff), 1.0)
+    return math.ceil(120 * int(wave) * spawn * max(1, min(4, int(human_count))) * 1.8)
+
+
+def client_ip(handler):
+    # Never log this. For tests, X-Lb-Test-Ip is a stand-in identifier (still hashed).
+    if ALLOW_TEST and handler.headers.get('X-Lb-Test-Ip'):
+        return handler.headers.get('X-Lb-Test-Ip')
+    if TRUST_PROXY:
+        xff = handler.headers.get('X-Forwarded-For', '')
+        if xff:
+            return xff.split(',')[0].strip()
+    return handler.client_address[0] if handler.client_address else ''
+
+
+def rate_ok(h_ip, h_pref, player_id, is_new, ts):
+    # memory only
+    cut10 = ts - 10 * 60 * 1000
+    with _lock:
+        _mem['sub'] = [x for x in _mem['sub'] if x[0] >= cut10]
+        _mem['newid'] = [x for x in _mem['newid'] if x[0] >= cut10]
+        sub_ip = sum(1 for x in _mem['sub'] if x[1] == h_ip)
+        sub_pref = sum(1 for x in _mem['sub'] if x[2] == h_pref)
+        new_ip = sum(1 for x in _mem['newid'] if x[1] == h_ip)
+        if sub_ip >= 8 or sub_pref >= 20:
+            return False, 'rate_ip'
+        if is_new and new_ip >= 2:
+            return False, 'rate_new_id'
+        _mem['sub'].append((ts, h_ip, h_pref, player_id))
+        if is_new:
+            _mem['newid'].append((ts, h_ip, player_id))
+    return True, ''
+
+
+def daily_contrib(scores):
+    top = sorted((int(s) for s in scores), reverse=True)[:5]
+    total = 0
+    for i, s in enumerate(top):
+        total += math.floor(s * DAILY_WEIGHTS[i])
+    return min(DAILY_CAP, int(total))
+
+
+def player_week_stats(con, player_id, week, ts, first_consent_ms, city_id=None):
+    rows = con.execute(
+        'SELECT day_key, score, run_id, ended_ms FROM runs WHERE player_id=? AND week_id=?',
+        (player_id, week)).fetchall()
+    by_day = {}
+    best = 0
+    for r in rows:
+        by_day.setdefault(r['day_key'], []).append(r['score'])
+        if r['score'] > best:
+            best = r['score']
+    in_credit = first_consent_ms and (ts - first_consent_ms) < CREDIT_H * 3600 * 1000
+    if in_credit:
+        city_part = min(CREDIT_CAP, best) if best else 0
+        daily = {k: daily_contrib(v) for k, v in by_day.items()}
+        personal = min(WEEKLY_CAP, sum(daily.values()))
+        return {'contrib': city_part, 'personal': personal, 'best': best, 'credit': True, 'runs': len(rows)}
+    daily = {k: daily_contrib(v) for k, v in by_day.items()}
+    personal = min(WEEKLY_CAP, sum(daily.values()))
+    return {'contrib': personal, 'personal': personal, 'best': best, 'credit': False, 'runs': len(rows)}
+
+
+def city_board(con, week, ts):
+    # all runs this week
+    players = con.execute('SELECT player_id, city_id, first_consent_ms, display_name, consent FROM players WHERE consent=1 AND city_id IS NOT NULL').fetchall()
+    # also include players who have runs even if we need city from runs
+    agg = {}
+    people = {}
+    for p in players:
+        st = player_week_stats(con, p['player_id'], week, ts, p['first_consent_ms'])
+        cid = p['city_id']
+        if not cid:
+            continue
+        rec = agg.setdefault(cid, {'score': 0, 'contrib_n': 0, 'top1': 0, 'reach_ms': None})
+        if st['contrib'] > 0:
+            rec['score'] += st['contrib']
+            rec['contrib_n'] += 1
+            if st['contrib'] > rec['top1']:
+                rec['top1'] = st['contrib']
+            people.setdefault(cid, []).append({
+                'player_id': p['player_id'], 'name': p['display_name'] or '特工',
+                'score': st['personal'], 'contrib': st['contrib'], 'best': st['best']
+            })
+    # first-reach time: earliest created_ms when city score would equal current? approximate min ended of runs
+    for cid in agg:
+        row = con.execute('SELECT MIN(created_ms) AS m FROM runs WHERE week_id=? AND city_id=?', (week, cid)).fetchone()
+        agg[cid]['reach_ms'] = row['m'] if row else 0
+    listed, gathering = [], []
+    for cid, rec in agg.items():
+        meta = _city_by_id.get(cid, {'id': cid, 'name': cid, 'prov': '', 'nation': '中国'})
+        item = dict(meta, score=rec['score'], contrib=rec['contrib_n'], top1=rec['top1'], reach_ms=rec['reach_ms'] or 0)
+        n = rec['contrib_n']
+        if n >= 500:
+            item['tier'] = 'metro'
+        elif n >= 50:
+            item['tier'] = 'city'
+        elif n >= 5:
+            item['tier'] = 'town'
+        else:
+            item['tier'] = None
+        if n >= N_MIN:
+            listed.append(item)
+        else:
+            gathering.append(item)
+    listed.sort(key=lambda x: (-x['score'], -x['top1'], -x['contrib'], x['reach_ms'] or 0))
+    for i, it in enumerate(listed, 1):
+        it['rank'] = i
+    gathering.sort(key=lambda x: (-x['score'], -x['contrib']))
+    return listed, gathering, people
+
+
+def json_ok(handler, obj, code=200):
+    raw = json.dumps(obj, ensure_ascii=False).encode('utf-8')
+    handler.send_response(code)
+    handler.send_header('Content-Type', 'application/json; charset=utf-8')
+    handler.send_header('Cache-Control', 'no-store')
+    handler.send_header('Content-Length', str(len(raw)))
+    handler.end_headers()
+    handler.wfile.write(raw)
+
+
+def read_json(handler):
+    n = int(handler.headers.get('Content-Length') or 0)
+    if n > 1_000_000:
+        return None
+    body = handler.rfile.read(n) if n else b'{}'
+    try:
+        return json.loads(body.decode('utf-8'))
+    except Exception:
+        return None
+
+
+def get_player(con, pid):
+    return con.execute('SELECT * FROM players WHERE player_id=?', (pid,)).fetchone()
+
+
+def handle_get(handler, path, qs, ts):
+    week, mon, end = week_id(ts)
+    if path in ('/api/lb/health', '/api/lb/health/'):
+        con = db()
+        n = con.execute('SELECT COUNT(*) c FROM runs').fetchone()['c']
+        con.close()
+        return json_ok(handler, {'ok': True, 'week': week, 'runs': n})
+    if path.startswith('/api/lb/cities'):
+        q = (qs.get('q') or [''])[0].strip()
+        rows = _cities
+        if q:
+            rows = [c for c in _cities if q in c['name'] or q in c['prov'] or q in c['id']]
+        return json_ok(handler, {'cities': rows, 'n': len(rows)})
+    if path.startswith('/api/lb/suggest-city'):
+        # 无合适的可再分发离线 IP 库（MaxMind / IP2Location 等需许可，本仓库未收录）。
+        # 接口保留；未配置 LB_GEO_DB 时只做手选。
+        geo = os.environ.get('LB_GEO_DB', '')
+        if not geo or not Path(geo).exists():
+            return json_ok(handler, {
+                'available': False,
+                'city': None,
+                'reason': 'no_offline_ip_db',
+                'message': '请手动选择城市'
+            })
+        # hook reserved; no library shipped
+        return json_ok(handler, {'available': False, 'city': None, 'reason': 'geo_db_not_implemented', 'message': '请手动选择城市'})
+    if path.startswith('/api/lb/profile'):
+        pid = (qs.get('playerId') or [''])[0]
+        if not pid:
+            return json_ok(handler, {'error': 'need_player'}, 400)
+        con = db()
+        p = get_player(con, pid)
+        if not p:
+            con.close()
+            return json_ok(handler, {'playerId': pid, 'consent': False, 'later': False, 'cityId': None, 'week': week, 'new': True})
+        st = player_week_stats(con, pid, week, ts, p['first_consent_ms']) if p['consent'] else {'contrib': 0, 'best': 0, 'runs': 0}
+        city = _city_by_id.get(p['city_id'])
+        out = {
+            'playerId': pid, 'consent': bool(p['consent']), 'later': bool(p['later']),
+            'cityId': p['city_id'], 'city': city, 'week': week,
+            'contrib': st.get('contrib', 0), 'bestRun': st.get('best', 0),
+            'freeFixUsed': bool(p['free_fix_used']), 'firstConsentMs': p['first_consent_ms'],
+            'cityLockedWeek': p['city_locked_week']
+        }
+        con.close()
+        return json_ok(handler, out)
+    if path.startswith('/api/lb/board') or path.startswith('/api/lb/week-settle'):
+        want_week = (qs.get('week') or [week])[0]
+        pid = (qs.get('playerId') or [''])[0]
+        tab = (qs.get('tab') or ['global'])[0]
+        con = db()
+        listed, gathering, people = city_board(con, want_week, ts)
+        me = None
+        p = get_player(con, pid) if pid else None
+        if p and p['city_id']:
+            cid = p['city_id']
+            st = player_week_stats(con, pid, want_week, ts, p['first_consent_ms'])
+            # person rank
+            plist = sorted(people.get(cid) or [], key=lambda x: (-x['contrib'], -x['best']))
+            pr = next((i + 1 for i, x in enumerate(plist) if x['player_id'] == pid), None)
+            city_row = next((x for x in listed + gathering if x['id'] == cid), None)
+            gap = 0
+            if pr and pr > 1:
+                gap = max(0, plist[pr - 2]['contrib'] - st['contrib'])
+            me = {
+                'cityId': cid, 'city': _city_by_id.get(cid), 'contrib': st['contrib'],
+                'personal': st['personal'] if 'personal' in st else st['contrib'],
+                'bestRun': st['best'], 'personRank': pr, 'gap': gap,
+                'rank': city_row['rank'] if city_row and 'rank' in city_row else None,
+                'cityScore': city_row['score'] if city_row else 0,
+                'gathering': city_row is not None and 'rank' not in city_row,
+                'credit': st.get('credit', False)
+            }
+        hist = []
+        if pid:
+            weeks = con.execute('SELECT DISTINCT week_id FROM runs WHERE player_id=? ORDER BY week_id DESC LIMIT 16', (pid,)).fetchall()
+            for w in weeks:
+                stw = player_week_stats(con, pid, w['week_id'], ts, p['first_consent_ms'] if p else 0)
+                hist.append({'week': w['week_id'], 'contrib': stw['contrib'], 'best': stw['best']})
+        wends = week_id(ts)[2] if want_week == week else None
+        if wends is None:
+            # approximate
+            _, _, wends = week_id(ts)
+        # last week settle
+        settle = None
+        if path.startswith('/api/lb/week-settle') and me:
+            # previous week
+            from datetime import datetime, timezone, timedelta
+            dt = datetime.fromtimestamp(ts / 1000, tz=timezone(timedelta(hours=8)))
+            prev = dt - timedelta(days=7)
+            prev_w, _, _ = week_id(int(prev.timestamp() * 1000))
+            listed_p, _, people_p = city_board(con, prev_w, int(prev.timestamp() * 1000))
+            st_p = player_week_stats(con, pid, prev_w, int(prev.timestamp() * 1000), p['first_consent_ms'] if p else 0)
+            crow = next((x for x in listed_p if x['id'] == me['cityId']), None)
+            settle = {'week': prev_w, 'city': _city_by_id.get(me['cityId']), 'rank': crow['rank'] if crow else None,
+                      'cityScore': crow['score'] if crow else 0, 'contrib': st_p['contrib'], 'best': st_p['best']}
+        con.close()
+        # hide batch2 unless asked (frontend won't show; API still can compute later)
+        return json_ok(handler, {
+            'mock': False, 'week': want_week, 'endsAt': wends,
+            'global': listed, 'gathering': gathering,
+            'people': people.get(me['cityId'], []) if me else [],
+            'me': me, 'history': hist, 'settle': settle, 'tab': tab
+        })
+    return json_ok(handler, {'error': 'not_found'}, 404)
+
+
+def handle_post(handler, path, ts, ip_raw):
+    body = read_json(handler)
+    if body is None:
+        return json_ok(handler, {'error': 'bad_json'}, 400)
+    week, mon, end = week_id(ts)
+    h_ip = hash_ip(ip_raw)
+    h_pref = prefix_hash(ip_raw)
+    con = db()
+    try:
+        if path.startswith('/api/lb/consent'):
+            pid = body.get('playerId')
+            if not pid or len(str(pid)) > 80:
+                return json_ok(handler, {'error': 'need_player'}, 400)
+            p = get_player(con, pid)
+            consent = 1 if body.get('consent') else 0
+            later = 1 if body.get('later') else 0
+            name = (body.get('displayName') or '')[:16]
+            if p:
+                first = p['first_consent_ms'] or (ts if consent else 0)
+                con.execute('UPDATE players SET consent=?, later=?, display_name=COALESCE(NULLIF(?,""), display_name), first_consent_ms=?, updated_ms=? WHERE player_id=?',
+                            (consent, later, name, first, ts, pid))
+            else:
+                con.execute('INSERT INTO players(player_id, consent, later, display_name, first_consent_ms, updated_ms) VALUES (?,?,?,?,?,?)',
+                            (pid, consent, later, name, ts if consent else 0, ts))
+            con.commit()
+            return json_ok(handler, {'ok': True, 'consent': bool(consent), 'week': week})
+        if path.startswith('/api/lb/city'):
+            pid = body.get('playerId')
+            cid = body.get('cityId')
+            if not pid or cid not in _city_by_id:
+                return json_ok(handler, {'error': 'bad_city'}, 400)
+            p = get_player(con, pid)
+            if not p:
+                return json_ok(handler, {'error': 'need_consent'}, 400)
+            if p['city_locked_week'] == week and p['city_id'] and p['city_id'] != cid:
+                return json_ok(handler, {'error': 'week_locked', 'message': '本周城市已锁定，下周一再生效'}, 400)
+            # 24h free fix once; then 14 day cooldown
+            if p['city_id'] and p['city_id'] != cid:
+                if not p['free_fix_used'] and p['last_city_change_ms'] and ts - p['last_city_change_ms'] <= 24 * 3600 * 1000:
+                    free = 1
+                elif not p['free_fix_used'] and not p['last_city_change_ms']:
+                    free = 1
+                else:
+                    if p['last_city_change_ms'] and ts - p['last_city_change_ms'] < 14 * 86400 * 1000:
+                        return json_ok(handler, {'error': 'cooldown', 'message': '改城冷却 14 天'}, 400)
+                    free = 0
+                con.execute('UPDATE players SET city_id=?, last_city_change_ms=?, free_fix_used=?, updated_ms=? WHERE player_id=?',
+                            (cid, ts, 1 if free or p['free_fix_used'] else p['free_fix_used'], ts, pid))
+            else:
+                con.execute('UPDATE players SET city_id=?, last_city_change_ms=?, updated_ms=? WHERE player_id=?',
+                            (cid, ts, ts, pid))
+            con.commit()
+            return json_ok(handler, {'ok': True, 'city': _city_by_id[cid]})
+        if path.startswith('/api/lb/run'):
+            pid = body.get('playerId')
+            rid = body.get('runId')
+            mode = body.get('mode')
+            if not pid or not rid:
+                return json_ok(handler, {'error': 'need_ids'}, 400)
+            if mode not in ('solo', 'coop_host'):
+                return json_ok(handler, {'accepted': False, 'reason': 'guest_or_bad_mode'}, 403)
+            p = get_player(con, pid)
+            if not p or not p['consent'] or not p['city_id']:
+                return json_ok(handler, {'accepted': False, 'reason': 'need_city_consent'}, 400)
+            wave = int(body.get('wave') or 0)
+            kills = int(body.get('kills') or 0)
+            dur = int(body.get('durationSec') or 0)
+            diff = int(body.get('diff') or 0)
+            humans = int(body.get('humanCount') or 1)
+            cleared = bool(body.get('cleared20'))
+            if wave < MIN_WAVE or wave > MAX_WAVE:
+                return json_ok(handler, {'accepted': False, 'reason': 'wave_range'}, 400)
+            if dur < max(60, 12 * wave):
+                return json_ok(handler, {'accepted': False, 'reason': 'duration'}, 400)
+            if diff not in DIFF_MULT or humans < 1 or humans > 4:
+                return json_ok(handler, {'accepted': False, 'reason': 'enum'}, 400)
+            if kills < 0 or kills > kill_cap(wave, diff, humans):
+                return json_ok(handler, {'accepted': False, 'reason': 'kill_cap'}, 400)
+            # duplicate
+            if con.execute('SELECT 1 FROM runs WHERE run_id=?', (rid,)).fetchone():
+                return json_ok(handler, {'accepted': False, 'reason': 'duplicate', 'runId': rid})
+            # player rate from db
+            last = con.execute('SELECT created_ms FROM runs WHERE player_id=? ORDER BY created_ms DESC LIMIT 1', (pid,)).fetchone()
+            if last and ts - last['created_ms'] < SUBMIT_INTERVAL * 1000:
+                return json_ok(handler, {'accepted': False, 'reason': 'interval'}, 429)
+            hour_n = con.execute('SELECT COUNT(*) c FROM runs WHERE player_id=? AND created_ms>=?', (pid, ts - 3600 * 1000)).fetchone()['c']
+            day_n = con.execute('SELECT COUNT(*) c FROM runs WHERE player_id=? AND created_ms>=?', (pid, ts - 86400 * 1000)).fetchone()['c']
+            if hour_n >= MAX_HOUR or day_n >= MAX_DAY:
+                return json_ok(handler, {'accepted': False, 'reason': 'rate_player'}, 429)
+            is_new = con.execute('SELECT COUNT(*) c FROM runs WHERE player_id=?', (pid,)).fetchone()['c'] == 0
+            ok, why = rate_ok(h_ip, h_pref, pid, is_new, ts)
+            if not ok:
+                return json_ok(handler, {'accepted': False, 'reason': why}, 429)
+            score = recompute_score(wave, kills, cleared, diff, humans)
+            # ignore client score
+            dk = day_key(ts)
+            con.execute(
+                'INSERT INTO runs(run_id, player_id, week_id, day_key, score, wave, kills, duration_sec, diff, human_count, mode, city_id, ended_ms, created_ms) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                (rid, pid, week, dk, score, wave, kills, dur, diff, humans, mode, p['city_id'], int(body.get('endedAt') or ts), ts))
+            # lock city for the week on first valid submit
+            con.execute('UPDATE players SET city_locked_week=?, updated_ms=? WHERE player_id=?', (week, ts, pid))
+            con.commit()
+            st = player_week_stats(con, pid, week, ts, p['first_consent_ms'])
+            return json_ok(handler, {
+                'accepted': True, 'score': score, 'weekScore': st['contrib'],
+                'remainingCap': max(0, WEEKLY_CAP - st['contrib']), 'week': week,
+                'credit': st.get('credit', False)
+            })
+        return json_ok(handler, {'error': 'not_found'}, 404)
+    finally:
+        con.close()
+
+
+
+
+def _read_until(sock, sentinel, already=b'', limit=1024*1024):
+    buf = already
+    while sentinel not in buf:
+        b = sock.recv(65536)
+        if not b:
+            break
+        buf += b
+        if len(buf) > limit:
+            break
+    return buf
+
+
+def proxy_upstream(handler):
+    """把非 API 请求（含 WebSocket 升级）转到 LB_UPSTREAM，仅供本机预览。
+    wrangler 常用 chunked + keep-alive，必须按长度/分块流式转发，不能等到连接关闭。"""
+    import select, socket
+    handler.close_connection = True
+    if not UPSTREAM:
+        return False
+    host, _, port_s = UPSTREAM.partition(':')
+    port = int(port_s or '80')
+    body = b''
+    cl = int(handler.headers.get('Content-Length') or 0)
+    if cl:
+        body = handler.rfile.read(cl)
+    req = f"{handler.command} {handler.path} HTTP/1.1\r\n"
+    for k, v in handler.headers.items():
+        if k.lower() == 'host':
+            v = f'{host}:{port}'
+        if k.lower() == 'connection':
+            continue
+        req += f"{k}: {v}\r\n"
+    upgrade = (handler.headers.get('Upgrade') or '').lower() == 'websocket'
+    req += 'Connection: ' + ('Upgrade' if upgrade else 'close') + '\r\n\r\n'
+    sock = socket.create_connection((host, port), timeout=30)
+    try:
+        sock.sendall(req.encode('iso-8859-1') + body)
+        sock.settimeout(30)
+        handler.connection.settimeout(60)
+        dest = handler.connection
+        if upgrade:
+            buf = _read_until(sock, b'\r\n\r\n')
+            if buf:
+                dest.sendall(buf)
+            con = handler.connection
+            while True:
+                r, _, x = select.select([sock, con], [], [sock, con], 120)
+                if x or not r:
+                    break
+                if sock in r:
+                    b = sock.recv(65536)
+                    if not b:
+                        break
+                    con.sendall(b)
+                if con in r:
+                    b = con.recv(65536)
+                    if not b:
+                        break
+                    sock.sendall(b)
+            return True
+        raw = _read_until(sock, b'\r\n\r\n')
+        if b'\r\n\r\n' not in raw:
+            if raw:
+                dest.sendall(raw)
+            return True
+        header, rest = raw.split(b'\r\n\r\n', 1)
+        dest.sendall(header + b'\r\n\r\n')
+        hmap = {}
+        for line in header.split(b'\r\n')[1:]:
+            if b':' in line:
+                k, v = line.split(b':', 1)
+                hmap[k.decode('iso-8859-1').lower()] = v.strip().decode('iso-8859-1')
+        te = (hmap.get('transfer-encoding') or '').lower()
+        if 'chunked' in te:
+            buf = rest
+            while True:
+                while b'\r\n' not in buf:
+                    more = sock.recv(65536)
+                    if not more:
+                        if buf:
+                            dest.sendall(buf)
+                        return True
+                    buf += more
+                line, buf = buf.split(b'\r\n', 1)
+                dest.sendall(line + b'\r\n')
+                try:
+                    size = int(line.split(b';')[0].strip() or b'0', 16)
+                except ValueError:
+                    size = 0
+                need = size + 2  # data + CRLF
+                while len(buf) < need:
+                    more = sock.recv(65536)
+                    if not more:
+                        dest.sendall(buf)
+                        return True
+                    buf += more
+                dest.sendall(buf[:need])
+                buf = buf[need:]
+                if size == 0:
+                    # optional trailers already included if present in last recv; stop
+                    if buf:
+                        dest.sendall(buf)
+                    return True
+        if hmap.get('content-length'):
+            need = int(hmap['content-length']) - len(rest)
+            dest.sendall(rest)
+            while need > 0:
+                b = sock.recv(min(65536, need))
+                if not b:
+                    break
+                dest.sendall(b)
+                need -= len(b)
+            return True
+        # 无长度：读到关闭或短空闲
+        dest.sendall(rest)
+        sock.settimeout(2)
+        while True:
+            try:
+                b = sock.recv(65536)
+            except socket.timeout:
+                break
+            if not b:
+                break
+            dest.sendall(b)
+        return True
+    finally:
+        try:
+            sock.close()
+        except Exception:
+            pass
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self, *a, **k):
+        super().__init__(*a, directory=str(SITE_ROOT) if SITE_ROOT else None, **k)
+
+    def log_message(self, fmt, *args):
+        # 不写客户端地址 / IP
+        msg = fmt % args
+        if self.address_string():
+            msg = msg.replace(self.address_string(), '-')
+        # 再滤一遍常见 IP 形态（但不把哈希打出来）
+        sys_stderr_write = __import__('sys').stderr.write
+        sys_stderr_write("%s - %s\n" % (self.log_date_time_string(), msg))
+
+    def address_string(self):
+        return ''
+
+    def _api_path(self):
+        u = urlparse(self.path)
+        return u.path, parse_qs(u.query)
+
+    def do_GET(self):
+        path, qs = self._api_path()
+        if path.startswith('/api/lb'):
+            ts = now_ms(self.headers)
+            try:
+                return handle_get(self, path, qs, ts)
+            except Exception as e:
+                return json_ok(self, {'error': 'server', 'detail': type(e).__name__}, 500)
+        if UPSTREAM:
+            return proxy_upstream(self)
+        if not SITE_ROOT:
+            return json_ok(self, {'error': 'no_site'}, 404)
+        return SimpleHTTPRequestHandler.do_GET(self)
+
+    def do_POST(self):
+        path, qs = self._api_path()
+        if not path.startswith('/api/lb'):
+            if UPSTREAM:
+                return proxy_upstream(self)
+            self.send_error(404)
+            return
+        ts = now_ms(self.headers)
+        ip = client_ip(self)
+        try:
+            return handle_post(self, path, ts, ip)
+        except Exception as e:
+            return json_ok(self, {'error': 'server', 'detail': type(e).__name__}, 500)
+
+    def do_HEAD(self):
+        path, qs = self._api_path()
+        if path.startswith('/api/lb'):
+            self.send_response(405)
+            self.end_headers()
+            return
+        if UPSTREAM:
+            return proxy_upstream(self)
+        return SimpleHTTPRequestHandler.do_HEAD(self)
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Access-Control-Allow-Headers', 'Content-Type, X-Lb-Now, X-Lb-Test-Ip')
+        self.end_headers()
+
+
+def main():
+    if not SECRET and not ALLOW_TEST:
+        print('警告：未设置 LB_SECRET，限频哈希使用开发默认值。生产必须设置。', file=__import__('sys').stderr)
+    load_cities()
+    init_db()
+    httpd = ThreadingHTTPServer((HOST, PORT), Handler)
+    print(f'lbsrv listening on {HOST}:{PORT} db={DB_PATH} site={SITE_ROOT or "-"} test={int(ALLOW_TEST)}', flush=True)
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        httpd.server_close()
+
+
+if __name__ == '__main__':
+    main()

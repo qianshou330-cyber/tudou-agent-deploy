@@ -1,0 +1,279 @@
+{
+ "rep": [
+  {
+   "n": "bullet_smg",
+   "dim": true,
+   "diff": 0.031,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 212,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "bullet_smg_t3",
+   "dim": true,
+   "diff": 0.077,
+   "outer_ink": 0.0,
+   "green": 0.0,
+   "ink": 250,
+   "border": 0,
+   "t3": true
+  },
+  {
+   "n": "bullet_pistol",
+   "dim": true,
+   "diff": 0.037,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 313,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "bullet_pistol_t3",
+   "dim": true,
+   "diff": 0.089,
+   "outer_ink": 0.0,
+   "green": 0.0,
+   "ink": 371,
+   "border": 0,
+   "t3": true
+  },
+  {
+   "n": "bullet_shotgun",
+   "dim": true,
+   "diff": 0.032,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 211,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "bullet_shotgun_t3",
+   "dim": true,
+   "diff": 0.087,
+   "outer_ink": 0.0,
+   "green": 0.0,
+   "ink": 253,
+   "border": 0,
+   "t3": true
+  },
+  {
+   "n": "bullet_watch",
+   "dim": true,
+   "diff": 0.032,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 312,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "bullet_watch_t3",
+   "dim": true,
+   "diff": 0.083,
+   "outer_ink": 0.0,
+   "green": 0.0,
+   "ink": 375,
+   "border": 0,
+   "t3": true
+  },
+  {
+   "n": "bullet_rocket_f1",
+   "dim": true,
+   "diff": 0.036,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 371,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "bullet_rocket_f2",
+   "dim": true,
+   "diff": 0.036,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 355,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "bullet_rocket_t3_f1",
+   "dim": true,
+   "diff": 0.077,
+   "outer_ink": 0.0,
+   "green": 0.0,
+   "ink": 404,
+   "border": 0,
+   "t3": true
+  },
+  {
+   "n": "bullet_rocket_t3_f2",
+   "dim": true,
+   "diff": 0.076,
+   "outer_ink": 0.0,
+   "green": 0.0,
+   "ink": 392,
+   "border": 0,
+   "t3": true
+  },
+  {
+   "n": "bullet_laser_t1",
+   "dim": true,
+   "diff": 0.068,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 483,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "bullet_laser_t2",
+   "dim": true,
+   "diff": 0.071,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 484,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "bullet_laser_t3",
+   "dim": true,
+   "diff": 0.065,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 484,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "bullet_turret",
+   "dim": true,
+   "diff": 0.064,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 197,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "bullet_turret_cyan",
+   "dim": true,
+   "diff": 0.069,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 197,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "ebullet_spitter",
+   "dim": true,
+   "diff": 0.051,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 321,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "ebullet_sniper",
+   "dim": true,
+   "diff": 0.044,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 419,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "ebullet_inferno",
+   "dim": true,
+   "diff": 0.037,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 455,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "ebullet_boss",
+   "dim": true,
+   "diff": 0.04,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 374,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "ebullet_boss_final",
+   "dim": true,
+   "diff": 0.05,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 439,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "shell_smg",
+   "dim": true,
+   "diff": 0.033,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 92,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "shell_pistol",
+   "dim": true,
+   "diff": 0.043,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 116,
+   "border": 0,
+   "t3": false
+  },
+  {
+   "n": "shell_shotgun",
+   "dim": true,
+   "diff": 0.045,
+   "outer_ink": 1.0,
+   "green": 0.0,
+   "ink": 111,
+   "border": 0,
+   "t3": false
+  }
+ ],
+ "same": {
+  "bullet_smg": true,
+  "bullet_smg_t3": true,
+  "bullet_pistol": true,
+  "bullet_pistol_t3": true,
+  "bullet_shotgun": true,
+  "bullet_shotgun_t3": true,
+  "bullet_watch": true,
+  "bullet_watch_t3": true,
+  "bullet_rocket_f1": false,
+  "bullet_rocket_t3_f1": false,
+  "bullet_laser_t1": true,
+  "bullet_laser_t2": true,
+  "bullet_laser_t3": true,
+  "bullet_turret": true,
+  "bullet_turret_cyan": true,
+  "ebullet_spitter": true,
+  "ebullet_sniper": true,
+  "ebullet_inferno": true,
+  "ebullet_boss": false,
+  "ebullet_boss_final": true,
+  "shell_smg": true,
+  "shell_pistol": true,
+  "shell_shotgun": true
+ }
+}

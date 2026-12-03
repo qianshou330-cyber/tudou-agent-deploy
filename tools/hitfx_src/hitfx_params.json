@@ -1,0 +1,132 @@
+{
+ "base": "vfx_hit/",
+ "delayMs": 1200,
+ "life": {
+  "bullet": 0.16,
+  "shotgun": 0.22,
+  "laser": 0.22,
+  "needle": 0.2,
+  "slash": 0.2,
+  "blood": 0.2,
+  "blunt": 0.22,
+  "crit": 0.3,
+  "kill": 0.32
+ },
+ "size": {
+  "bullet": 60,
+  "shotgun": 64,
+  "laser": 78,
+  "needle": 58,
+  "slash": 90,
+  "blood": 90,
+  "blunt": 72,
+  "crit": 96
+ },
+ "capHigh": 28,
+ "capLow": 12,
+ "lowScale": 0.85,
+ "hitstopMs": 50,
+ "hitstopLowMs": 35,
+ "hitstopCd": 0.25,
+ "chestLife": 0.9,
+ "chestWorld": 110,
+ "pillarW": 72,
+ "wavesPerScene": 5,
+ "sceneFade": 1.6,
+ "parFar": 0.35,
+ "parMid": 0.65,
+ "cliffShade": 140,
+ "grassN": 40,
+ "grassSize": 44,
+ "motesHigh": 26,
+ "motesLow": 10,
+ "scenes": [
+  {
+   "name": "荒漠黄昏",
+   "grade": null,
+   "far": "far_s0",
+   "mid": "mid_s0",
+   "grass": 0,
+   "mote": 0,
+   "moteV": [
+    14,
+    -4
+   ],
+   "moteS": 1,
+   "shadowA": 0.16,
+   "shaftA": 0.13,
+   "shaft": 0,
+   "wisp": null
+  },
+  {
+   "name": "毒雾丛林",
+   "grade": [
+    "#9fdca8",
+    "#1f5a2c",
+    0.1
+   ],
+   "far": "far_s1",
+   "mid": "mid_s1",
+   "grass": 1,
+   "mote": 1,
+   "moteV": [
+    4,
+    -14
+   ],
+   "moteS": 1,
+   "shadowA": 0.2,
+   "shaftA": 0.12,
+   "shaft": 1,
+   "wisp": 1,
+   "wispA": 0.5
+  },
+  {
+   "name": "冰原之夜",
+   "grade": [
+    "#a8bfe6",
+    "#16264a",
+    0.12
+   ],
+   "far": "far_s2",
+   "mid": "mid_s2",
+   "grass": 2,
+   "mote": 2,
+   "moteV": [
+    10,
+    22
+   ],
+   "moteS": 1.1,
+   "shadowA": 0.14,
+   "shaftA": 0.15,
+   "shaft": 2,
+   "wisp": null
+  },
+  {
+   "name": "熔岩炼狱",
+   "grade": [
+    "#e8c0ae",
+    "#2a0a05",
+    0.14
+   ],
+   "far": "far_s3",
+   "mid": "mid_s3",
+   "grass": 3,
+   "mote": 3,
+   "moteV": [
+    6,
+    -20
+   ],
+   "moteS": 1,
+   "shadowA": 0.18,
+   "shaftA": 0.12,
+   "shaft": 3,
+   "wisp": 0,
+   "wispA": 0.45
+  }
+ ],
+ "pillarGlow": 0.55,
+ "grassAnimEvery": 3,
+ "trimMs": 24,
+ "untrimMs": 19,
+ "capTrim": 18
+}

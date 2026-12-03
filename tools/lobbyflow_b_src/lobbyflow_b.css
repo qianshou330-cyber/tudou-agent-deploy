@@ -1,0 +1,28 @@
+  /* [LOBBYFLOW-B] 联机半屏 / 选角页意图 / 房间页「详细选角」/ 退出确认；按钮 ≥ 44px */
+  #titleOverlay .lf-create { min-height: 54px; width: 100%; font-size: 18px; justify-content: center; }
+  .lf-join-row { display: flex; gap: 8px; width: 100%; }
+  #titleOverlay .lf-join-input { flex: 1 1 auto; min-width: 0; min-height: 52px; font-size: 22px; letter-spacing: 6px; text-align: center; }
+  #titleOverlay .lf-join-btn { flex: 0 0 auto; min-width: 96px; min-height: 52px; font-size: 17px; }
+  .lf-region-row { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; }
+  .lf-region-label { flex: 0 0 auto; font-size: 12px; font-weight: 900; color: #a8a29e; }
+  .lf-region-text { flex: 1 1 auto; min-width: 0; font-size: 12px; font-weight: 800; color: #4ade80; overflow-wrap: anywhere; }
+  #titleOverlay .lf-region-btn { flex: 0 0 auto; min-height: 44px; padding: 0 12px; font-size: 13px; }
+  .lf-diff-note { display: none; margin: 4px 0; padding: 0 10px; min-height: 44px; align-items: center; justify-content: center; border-radius: 10px; background: rgba(0,0,0,0.25); color: #a8a29e; font-size: 13px; font-weight: 800; }
+  #titleOverlay[data-diff-host="0"] #diffRow { display: none !important; }
+  #titleOverlay[data-diff-host="0"] .lf-diff-note { display: flex; grid-area: diff; }
+  .lf-mode-label.lf-invite { color: #7dd3fc; border-color: #0369a1; }
+  #lobbyOverlay button { min-height: 44px; }
+  #lobbyOverlay .lcp-btn { min-width: 44px; min-height: 44px; }
+  #lobbyOverlay .lf-edit-btn { width: 100%; margin: 6px 0 4px; font-size: 14px; }
+  #lobbyOverlay #switchRegionBtn { padding: 0 12px; }
+  #lfConfirm { position: fixed; inset: 0; z-index: 99990; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(8,6,5,0.66); }
+  #lfConfirm.on { display: flex; }
+  #lfConfirm .lfc-card { width: 100%; max-width: 380px; padding: 18px 16px 14px; border: 3px solid #0e0b0a; border-radius: 16px; background: #2a211c; color: #f7efe2; box-shadow: 0 6px 0 #0e0b0a; animation: lfFade 0.15s ease-out; }
+  #lfConfirm h3 { margin: 0 0 8px; color: #fde047; font-size: 18px; font-weight: 900; text-align: center; }
+  #lfConfirm p { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: #e7e5e4; text-align: center; }
+  #lfConfirm .lfc-row { display: flex; gap: 10px; }
+  #lfConfirm .lfc-row button { flex: 1 1 0; min-height: 52px; font-size: 16px; }
+  @media (max-height: 500px) {
+    #titleOverlay .lf-create, #titleOverlay .lf-join-input, #titleOverlay .lf-join-btn { min-height: 46px; }
+    #lobbyOverlay .screen-card { max-height: 96vh; overflow-y: auto; }
+  }
