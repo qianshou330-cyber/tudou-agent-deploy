@@ -3,11 +3,11 @@
 > 新会话或上下文被压缩后，**先 `git pull`，再完整读完本文件和 [AGENTS.md](AGENTS.md)**，然后再动手。
 > 有新结论、踩到新坑、出了新版本、上线或回滚之后，**马上更新本文件**，提交并推送到 main。
 > 本文件公开：**不写**服务器地址、域名、密码、私钥、token、LB 密钥，也不写同机其他服务的名称。
-> 最后更新：2026-12-03 20:55 北京时间
+> 最后更新：2026-12-03 21:11 北京时间
 
 ## 1. 项目一句话
 - **是什么**：ALLIN 科技的 H5 生存射击游戏，手机竖屏为主，电脑也能玩。
-- **结构**：单文件 `index.html`（约 1.9 万行、3.8MB），外加动画、音效、特效等静态资源。
+- **结构**：单文件 `index.html`（约 2.05 万行、3.9MB），外加动画、音效、特效等静态资源。
 - **联机**：最多 4 人。**房主浏览器做权威模拟，服务器只转发 WebSocket**（Node 中继 `potato-relay`，nginx 反代 `/ws`、`/region`）。
 - **排行榜**：城市榜后端 `lbsrv_build/server/lb_server.py`（`tudou-lbsrv`，SQLite，按 `week_id` 分周）。
 - **用户**：牵手。只有牵手能批准上线、确定范围和文案。
@@ -16,24 +16,17 @@
 
 | 项 | 值 |
 |---|---|
-| ★ 线上 | `release_animfw4e_titlefx2`，md5 `3f05d9cca10267349236b0c2c571cc22`（服务器上 `current` → `releases/20261203-110428`） |
-| 回滚目标 | `release_bossanim_live`，md5 `85088e2b0e0934d459bcfe6e2ad58a65`（服务器上 `previous` → `20261202-201933`） |
-| 最近一次只读巡检 | 2026-12-03 18:10 北京时间：md5 四点一致（文件、`.md5`、外网 HTTP、外网 HTTPS）；nginx / relay / lbsrv 都是 active；healthz 为 `ok rooms=0` |
+| ★ 线上 | `release_bugfix1`（M1：lobbyflow A→B→C + bulletart→2 + bugfix F1–F6），md5 `6faa2bd2bcd12c646c6485d6816299a2`（服务器上 `current` → `releases/20261203-130732`） |
+| 回滚目标 | `release_animfw4e_titlefx2`，md5 `3f05d9cca10267349236b0c2c571cc22`（服务器上 `previous` → `releases/20261203-110428`） |
+| 最近一次上线验证 | 2026-12-03 21:11 北京时间：源站 4 点 md5 一致（文件、`.md5`、外网 HTTP、外网 HTTPS 均为 `6faa2bd2…`；域名经 Cloudflare 代理仅末尾多 1 行 367B `cloudflareinsights` 脚本）；nginx / relay / lbsrv / 同机业务服务均为 active 且同机服务 MainPID 部署前后未变；healthz `ok rooms=0`；正式域名 Playwright 冒烟 7/7 通过、0 pageerror |
 
 **未上线候选**：
 
 | 候选 | md5 | 状态 |
 |---|---|---|
-| ★ **bugfix1**（= merged_v1 + F1–F6） | `6faa2bd2bcd12c646c6485d6816299a2` | **M1 主候选**。本机复测 133 项全过（见 `docs/bugfix1_build/README.md`）。不放 `/lab/`（D19），等今晚 23:00 后牵手说「上线」直接部署 |
-| ★ **perf1**（= bugfix1 + M2 性能优化 + `/__perf`） | `6756fb104887d099033db51abeeb20a6` | **M2 主候选**（本机完成，未上线）。复测 161 项全过（见 `docs/perf1_build/README.md`）；第 15 波平均帧间隔降 49.9%（66.22 → 33.16ms）。待 M1 稳定 + `nginx -T` 核对 + 牵手同意后部署 |
-| merged_v1（lobbyflow C + bulletart2 合并） | `d47c4c5fe0f2c5ec8bfd07853ec9fca8` | `tools/apply_merge_ba2_lfc.py` |
-| lobbyflow C（`tudou_agent_lastsel_v1`、「回到大厅」） | `76f8a4c6ba68ab1ecc42e65f651d4f44` | `tools/apply_lobbyflow_c_on_lobbyflow_b.py` |
-| lobbyflow B（联机路径、暂停退房） | `cd58c35cb56bdbbfa1991b4c4cd38ef9` | `tools/apply_lobbyflow_b_on_lobbyflow.py` |
-| lobbyflow A（大厅：单人 / 建房联机，含 cityfix C1） | `6f4bc698d446a906fe52c479e0671416` | `tools/apply_lobbyflow_a_on_titlefx2.py` |
-| bulletart → bulletart2（子弹美术） | `bc311264…` → `7e8657218d4308673f1f6a28002d55f0` | 已并入 merged_v1 |
-| cityfix（城市榜返回） | `dca1ef22dcd8ff65b4d5a6cc18f08d12` | 已并入 lobbyflow A |
+| ★ **perf1**（= bugfix1 + M2 性能优化 + `/__perf`） | `6756fb104887d099033db51abeeb20a6` | **M2 主候选**（本机完成，未上线）。复测 161 项全过（见 `docs/perf1_build/README.md`）；第 15 波平均帧间隔降 49.9%（66.22 → 33.16ms）。待 M1 线上稳定 + `nginx -T` 核对 + 牵手同意后部署 |
 
-中间目录（cityfix … merged_v1）不进仓库（`.gitignore`），按 `docs/bugfix1_build/README.md` 的 md5 链重建。
+已合并并上线链（可按 `docs/bugfix1_build/README.md` 重建）：titlefx2 (`3f05d9cc…`) → cityfix / lobbyflow A→B→C (`76f8a4c6…`) + bulletart→2 (`7e865721…`) → merged_v1 (`d47c4c5f…`) → bugfix1 (`6faa2bd2…`，已上线)。中间目录不进仓库（`.gitignore`）。
 
 美术资源：子弹和弹壳切图在 `art_bullets_shells/final/`，整组 md5 `4813d505c17ccc8cf06fe18fb8c58a8f`。
 
@@ -42,7 +35,7 @@
 | 里程碑 | 内容 | 产出 | 状态 |
 |---|---|---|---|
 | M0 | 记忆 Skill + 本文件 + AGENTS.md + nginx 域名占位符 + `tools/privacy_scan.py` | 文档 | ✅ 2026-12-03 |
-| M1 | 合并候选（lobbyflow A→B→C、bulletart→2）+ bugfix1（F1–F6） | `release_bugfix1` | 🟡 出品 + 133 项复测全过（19:40）；等 23:00 后牵手说「上线」直接部署（D19–D21） |
+| M1 | 合并候选（lobbyflow A→B→C、bulletart→2）+ bugfix1（F1–F6） | `release_bugfix1` | ✅ 2026-12-03 21:08 已上线（`releases/20261203-130732`，外网冒烟 7/7） |
 | M2 | 匿名帧率统计（nginx `/__perf` 返回 204，日志不含 IP）+ 免引擎快赢（perfhud、动态 DPR、贴花烘焙 + 视口裁剪） | `release_perf1` | 🟡 本机出品 + 161 项复测全过（20:55）；待 M1 稳定 + `nginx -T` 核对后上线 |
 | M3 | PixiJS v8 渐进式 WebGL 渲染层（双层画布，默认关闭、`?gl=1` 先真机验证再转默认，保留 `?gl=0` 回退）+ 镜头缩放（保留「经典视野」）+ 可读性 | `release_pixi1` | 待办 |
 | M4 | GL 画质自动档位（低/中/高）+ 怪物序列帧（AI 草稿 → Godot 离线 → 美术精修） | `release_gfx2` | 待办 |
@@ -138,6 +131,7 @@
 - **60Hz 屏 rAF 下限 16.67ms**：动态 DPR 回升门槛不能设 `<15ms`，否则 60Hz 屏永远无法回升；应设 `≤18.5ms`（约 ≥54fps）。
 - **补丁锚点绝不能在行中间加 `//` 注释**：会把同一行后面的代码全部注释掉（M2 `P1` 差点注释掉 `HOLD_MS` / `STALL_MS`，被 F2 独立复测拦下）；务必整行匹配或用 `/* ... */`。
 - **仓库 `nginx-potato.conf` 不含 `/api/lb`**：部署 M2 改 nginx 前必须先只读 `nginx -T` 核对实机实际站点配置，禁止整文件覆盖。
+- **正式域名经 Cloudflare 代理**：CF 会在 `</body>` 前自动注入 1 行 `static.cloudflareinsights.com/beacon.min.js`（367B）；核对 4 点 md5 以源站文件 / `.md5` / 直连 `<HOST>` HTTP / 直连 `<HOST>` HTTPS 为准，同时对域名响应 diff 确认除该行外逐字节一致。
 
 ## 9. 测试与统计工具（M1 / M2）
 - `tools/m1test/serve_m1.sh`：本地中继 8787 + 8091（bugfix1）/ 8092（merged_v1）/ 8093（线上 titlefx2），另可起 8094（perf1）；`roomcap_devserver.mjs` 已支持 `/__perf` 返回 204。
@@ -147,6 +141,7 @@
 - 语法检查：`node tools/syntax_check.mjs <index.html>`。
 
 ## 10. 变更日志
+- 2026-12-03 21:11 北京时间：**M1 正式上线**。`release_bugfix1`（md5 `6faa2bd2…`）部署至 `releases/20261203-130732`，`previous` → `releases/20261203-110428`（titlefx2，可一键回滚）。源站 4 点 md5 一致、同机业务服务 MainPID 未变、`healthz ok rooms=0`、正式域名 Playwright 冒烟 7/7（0 pageerror、静态资源 0 个 4xx/5xx）。
 - 2026-12-03 20:55 北京时间：M2 本机出品。`release_bugfix1`（6faa2bd2）→ `release_perf1`（6756fb10，28 锚点，perfhud / 动态 DPR / 贴花烘焙+视口裁剪 / `/__perf` 匿名上报），新增 `server_deploy/nginx-potato-perf.conf`、`tools/perf_report.py`、`tools/m2test/`、`docs/perf1_build/`。本机复测 161 项 0 失败（M2 专项 28、性能 2、F1–F6 复现 59、回归 52、联机矩阵 20），第 15 波平均帧间隔降 49.9%（66.22 → 33.16ms）。记录决策 D19–D24。**未上线、未碰服务器。**
 - 2026-12-03 19:40 北京时间：M1 出品。`release_merged_v1`（d47c4c5f）→ `release_bugfix1`（6faa2bd2，F1–F6，22 处标记）。本机复测 133 项 0 失败（复现 59、回归 52、联机矩阵 20、性能 2），两种视口 0 pageerror。新增 `.gitignore`、`docs/bugfix1_build/`、`tools/m1test/`。**未上线、未放 /lab/。**
 - 2026-12-03 18:40 北京时间：M0 完成。新增 MEMORY.md、AGENTS.md、`tools/privacy_scan.py`；nginx 配置的域名改为占位符；`deploy.sh` 支持 `SECRETS` 和 `SRV_DOMAIN`。本机 Skill `tudou-agent-memory` 已保存。
