@@ -8,10 +8,12 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 SRC="${SRC:-$HERE/../release_shop}"
-KEY=/home/box/secrets/deploy_server_key
-ENVF=/home/box/secrets/deploy_server.env
+SECRETS="${SECRETS:-/home/box/secrets}"   # 新会话：SECRETS=~/.tudou_secrets ./deploy.sh ...
+KEY="$SECRETS/deploy_server_key"
+ENVF="$SECRETS/deploy_server.env"
 SRV_HOST="$(grep -E '^SRV_HOST=' "$ENVF" | cut -d= -f2- | tr -d "'\"")"
 SRV_PORT="$(grep -E '^SRV_PORT=' "$ENVF" | cut -d= -f2- | tr -d "'\"")"
+SRV_DOMAIN="$(grep -E '^SRV_DOMAIN=' "$ENVF" | cut -d= -f2- | tr -d "'\"" || true)"   # 可选：填入 nginx 的 __SERVER_NAME__
 SRV_USER="${SRV_USER:-root}"
 LISTEN="${LISTEN:-80}"   # 若 80 被占用：LISTEN=8080 ./deploy.sh install
 SSHO=(-o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -p "$SRV_PORT")
@@ -35,7 +37,7 @@ install)
   scp -P "$SRV_PORT" -i "$KEY" -o IdentitiesOnly=yes -q "$HERE/relay-node/server.js" "$HERE/relay-node/package.json" "$SRV_USER@$SRV_HOST:/srv/potato/relay/"
   tar -C "$HERE/relay-node" -czf - node_modules | r 'tar -C /srv/potato/relay -xzf -'
   scp -P "$SRV_PORT" -i "$KEY" -o IdentitiesOnly=yes -q "$HERE/potato-relay.service" "$SRV_USER@$SRV_HOST:/etc/systemd/system/potato-relay.service"
-  sed "s/__LISTEN__/$LISTEN/" "$HERE/nginx-potato.conf" | r 'cat > /etc/nginx/sites-available/potato; ln -sfn /etc/nginx/sites-available/potato /etc/nginx/sites-enabled/potato'
+  sed -e "s/__LISTEN__/$LISTEN/" -e "s/__SERVER_NAME__/${SRV_DOMAIN:+$SRV_DOMAIN www.$SRV_DOMAIN}/" "$HERE/nginx-potato.conf" | r 'cat > /etc/nginx/sites-available/potato; ln -sfn /etc/nginx/sites-available/potato /etc/nginx/sites-enabled/potato'
   r 'set -e; systemctl daemon-reload; systemctl enable --now potato-relay; nginx -t && systemctl reload nginx || systemctl restart nginx; curl -s http://127.0.0.1:8787/healthz; echo' ;;
 release)
   TS="$(date +%Y%m%d-%H%M%S)"; MD5="$(md5sum "$SRC/index.html" | cut -c1-32)"
