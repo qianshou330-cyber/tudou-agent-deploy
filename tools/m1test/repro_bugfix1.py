@@ -8,7 +8,7 @@ import sys, json, pathlib, time
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from m1common import *
 
-OUT = ROOT / 'docs' / 'bugfix1_build' / 'repro'
+OUT = DOC_ROOT / 'repro'
 SH = OUT / 'shots'
 WANT = set(sys.argv[1:]) or {'f1', 'f2', 'f3', 'f4', 'f5', 'f6'}
 

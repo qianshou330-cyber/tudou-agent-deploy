@@ -3,7 +3,7 @@
 > 新会话或上下文被压缩后，**先 `git pull`，再完整读完本文件和 [AGENTS.md](AGENTS.md)**，然后再动手。
 > 有新结论、踩到新坑、出了新版本、上线或回滚之后，**马上更新本文件**，提交并推送到 main。
 > 本文件公开：**不写**服务器地址、域名、密码、私钥、token、LB 密钥，也不写同机其他服务的名称。
-> 最后更新：2026-12-03 19:40 北京时间
+> 最后更新：2026-12-03 20:55 北京时间
 
 ## 1. 项目一句话
 - **是什么**：ALLIN 科技的 H5 生存射击游戏，手机竖屏为主，电脑也能玩。
@@ -24,7 +24,8 @@
 
 | 候选 | md5 | 状态 |
 |---|---|---|
-| ★ **bugfix1**（= merged_v1 + F1–F6） | `6faa2bd2bcd12c646c6485d6816299a2` | **M1 主候选**。本机复测 133 项全过（见 `docs/bugfix1_build/README.md`）；目录 `release_bugfix1/` 已进仓库。等牵手同意放 `/lab/`，再等「上线」 |
+| ★ **bugfix1**（= merged_v1 + F1–F6） | `6faa2bd2bcd12c646c6485d6816299a2` | **M1 主候选**。本机复测 133 项全过（见 `docs/bugfix1_build/README.md`）。不放 `/lab/`（D19），等今晚 23:00 后牵手说「上线」直接部署 |
+| ★ **perf1**（= bugfix1 + M2 性能优化 + `/__perf`） | `6756fb104887d099033db51abeeb20a6` | **M2 主候选**（本机完成，未上线）。复测 161 项全过（见 `docs/perf1_build/README.md`）；第 15 波平均帧间隔降 49.9%（66.22 → 33.16ms）。待 M1 稳定 + `nginx -T` 核对 + 牵手同意后部署 |
 | merged_v1（lobbyflow C + bulletart2 合并） | `d47c4c5fe0f2c5ec8bfd07853ec9fca8` | `tools/apply_merge_ba2_lfc.py` |
 | lobbyflow C（`tudou_agent_lastsel_v1`、「回到大厅」） | `76f8a4c6ba68ab1ecc42e65f651d4f44` | `tools/apply_lobbyflow_c_on_lobbyflow_b.py` |
 | lobbyflow B（联机路径、暂停退房） | `cd58c35cb56bdbbfa1991b4c4cd38ef9` | `tools/apply_lobbyflow_b_on_lobbyflow.py` |
@@ -41,9 +42,9 @@
 | 里程碑 | 内容 | 产出 | 状态 |
 |---|---|---|---|
 | M0 | 记忆 Skill + 本文件 + AGENTS.md + nginx 域名占位符 + `tools/privacy_scan.py` | 文档 | ✅ 2026-12-03 |
-| M1 | 合并候选（lobbyflow A→B→C、bulletart→2）+ bugfix1（F1–F6） | `release_bugfix1` | 🟡 出品 + 本机复测全过（2026-12-03 19:40）；待 `/lab/` 真机 → 待「上线」 |
-| M2 | 匿名帧率统计（nginx `/__perf` 返回 204，日志不含 IP）+ 免引擎快赢（perfhud、动态 DPR、静态层缓存） | `release_perf1` | 待办 |
-| M3 | PixiJS v8 渐进式 WebGL 渲染层（双层画布，`?gl=0` 回退）+ 镜头缩放（保留「经典视野」）+ 可读性 | `release_pixi1` | 待办 |
+| M1 | 合并候选（lobbyflow A→B→C、bulletart→2）+ bugfix1（F1–F6） | `release_bugfix1` | 🟡 出品 + 133 项复测全过（19:40）；等 23:00 后牵手说「上线」直接部署（D19–D21） |
+| M2 | 匿名帧率统计（nginx `/__perf` 返回 204，日志不含 IP）+ 免引擎快赢（perfhud、动态 DPR、贴花烘焙 + 视口裁剪） | `release_perf1` | 🟡 本机出品 + 161 项复测全过（20:55）；待 M1 稳定 + `nginx -T` 核对后上线 |
+| M3 | PixiJS v8 渐进式 WebGL 渲染层（双层画布，默认关闭、`?gl=1` 先真机验证再转默认，保留 `?gl=0` 回退）+ 镜头缩放（保留「经典视野」）+ 可读性 | `release_pixi1` | 待办 |
 | M4 | GL 画质自动档位（低/中/高）+ 怪物序列帧（AI 草稿 → Godot 离线 → 美术精修） | `release_gfx2` | 待办 |
 | M5 | 新赛季玩法：编队、词缀、武器进化、Boss 二阶段、无尽规则；周一 00:00 上线，lbsrv 加 `season` | `release_s2` | 待办 |
 | M6 | 留存：每日挑战、图鉴、成就 | — | 新赛季后再定 |
@@ -58,7 +59,7 @@
 - **F5 新老版本混玩**：分不清的子弹画回旧版圆点；加可选版本戳 `bv`，不一致时提示刷新。
 - **F6 联机灵魂画法**：灵魂改用新美术站立帧 + 半透明蓝色 + 漂浮。
 
-## 4. 已定决策（D1–D18，2026-12-03）
+## 4. 已定决策（D1–D24，2026-12-03）
 - **D1 顺序**：记忆 → 修 BUG 和合并 → PixiJS 底座 → 画质/玩法。
 - **D2–D4 文档和凭据**：
   - 文档直接推 main，推之前必须跑隐私扫描；
@@ -69,19 +70,25 @@
   - lobbyflow C 本版一起做；
   - 大厅 PLAN.md §10 的 Q1–Q12 全部按推荐（Q12：单人中途返回不弹确认）。
 - **D8–D9 联机**：联机暂停只开菜单；灵魂用新美术站立帧。
-- **D10–D13 引擎和测试**：
+- **D10–D12 引擎与底线**：
   - PixiJS v8，Godot 只做离线出图；
   - 玩家入口不明，先加匿名统计；
-  - 性能底线：千元安卓 + 微信，第 15 波 ≥30fps；中端机 ≥50fps；
-  - 真机测试用隐藏路径 `/lab/`，每次放测试版前告诉牵手。
+  - 性能底线：千元安卓 + 微信，第 15 波 ≥30fps；中端机 ≥50fps。
+- **D13（已被 D19/D23 替代）**：原定隐藏路径 `/lab/`，现改为不用 `/lab/`。
 - **D14–D17 画质和玩法**：
   - 镜头两端统一视野，保留「经典视野」开关；
   - 数值改动直接走新赛季；
   - 怪物美术：AI 草稿 + 美术精修；
   - 画质按帧率自动选档，可以手动锁定。
 - **D18 服务器安全加固**：暂不动（不改 sshd、不改密码）。
-- **还没回答**：
-  - `/__perf` 要改 nginx，同意吗？
+- **D19–D24（2026-12-03 19:50 拍板）**：
+  - **D19**：M1 不放 `/lab/`，看截图后直接走上线决策；
+  - **D20**：上线时段选低峰（23:00 后或明早）；
+  - **D21**：上线时若 `rooms>0`，每 2 分钟查一次最多等 30 分钟，等不到也照常部署；
+  - **D22**：同意 M2 给 nginx 加 `/__perf`（返回 204，不记 IP）；部署 M2 时一起上，改前先告知牵手且先只读 `nginx -T` 核对实机配置；
+  - **D23**：后续都不用 `/lab/`，大改动（如 PixiJS）上正式服默认关闭，用 `?gl=1` 试过再转默认；
+  - **D24**：等 M1 上线期间在本机并行开发 M2。
+- **还没回答**（M4/M5 前再问）：
   - 新赛季叫什么？要不要保留 S1 荣誉榜？
   - 美术精修由谁做、怎么交接？
 
@@ -126,13 +133,21 @@
 - Playwright 同步版 `page.route` 处理函数里 sleep 会卡死调度；模拟慢加载改用 init script 延迟 `img.src`。
 - 「96 项 regress」脚本不在本仓库（在旧工作区）；M1 起用 `tools/m1test/regress_m1.py` 等替代。
 - 本机只有 2 核 7GB：浏览器测试套件必须**顺序**跑。
-- 测试截图默认 PNG，进仓库前转 JPG（M1 的 37MB → 6.8MB）。
+- 测试截图默认 PNG，进仓库前转 JPG（M1 的 37MB → 6.8MB，M2 转后 5.5MB）。
+- **静态贴花层勿单独叠全屏透明画布**：Canvas2D 软渲染下会引入每帧整屏透明混合 overdraw（不降 DPR 时反而慢 21%）；应直接烘焙进地表纹理（`gradeTex` / `arenaTex` 副本）+ 9 参数视口子矩形绘制。
+- **60Hz 屏 rAF 下限 16.67ms**：动态 DPR 回升门槛不能设 `<15ms`，否则 60Hz 屏永远无法回升；应设 `≤18.5ms`（约 ≥54fps）。
+- **补丁锚点绝不能在行中间加 `//` 注释**：会把同一行后面的代码全部注释掉（M2 `P1` 差点注释掉 `HOLD_MS` / `STALL_MS`，被 F2 独立复测拦下）；务必整行匹配或用 `/* ... */`。
+- **仓库 `nginx-potato.conf` 不含 `/api/lb`**：部署 M2 改 nginx 前必须先只读 `nginx -T` 核对实机实际站点配置，禁止整文件覆盖。
 
-## 9. 测试工具（M1 起）
-- `tools/m1test/serve_m1.sh`：本地中继 8787 + 8091（bugfix1）/ 8092（merged_v1）/ 8093（线上 titlefx2）。
-- `repro_bugfix1.py f1…f6`（修复前后对照）、`regress_m1.py --site new|before`、`coop_matrix.py`（新/新、新/老、老/新）、`perf_bench.py`。公共函数在 `m1common.py`（含商人营业流程 `npc_open_shop` / `npc_finish`）。
+## 9. 测试与统计工具（M1 / M2）
+- `tools/m1test/serve_m1.sh`：本地中继 8787 + 8091（bugfix1）/ 8092（merged_v1）/ 8093（线上 titlefx2），另可起 8094（perf1）；`roomcap_devserver.mjs` 已支持 `/__perf` 返回 204。
+- `tools/m1test/`：`repro_bugfix1.py`、`regress_m1.py`、`coop_matrix.py`、`perf_bench.py` 均支持环境变量 `M1_DOC_DIR`、`M1_NEW`、`M1_BEFORE`、`M1_OLD` 复用于后续版本。
+- `tools/m2test/`：`test_perf1.py`（28 项专项）、`bench_perf1.py`（第 15 波 + slow15 性能对照）。
+- `tools/perf_report.py`：解析本地或 SSH 只读拉取的 `potato_perf.log` 生成帧率汇总 Markdown。
 - 语法检查：`node tools/syntax_check.mjs <index.html>`。
 
 ## 10. 变更日志
+- 2026-12-03 20:55 北京时间：M2 本机出品。`release_bugfix1`（6faa2bd2）→ `release_perf1`（6756fb10，28 锚点，perfhud / 动态 DPR / 贴花烘焙+视口裁剪 / `/__perf` 匿名上报），新增 `server_deploy/nginx-potato-perf.conf`、`tools/perf_report.py`、`tools/m2test/`、`docs/perf1_build/`。本机复测 161 项 0 失败（M2 专项 28、性能 2、F1–F6 复现 59、回归 52、联机矩阵 20），第 15 波平均帧间隔降 49.9%（66.22 → 33.16ms）。记录决策 D19–D24。**未上线、未碰服务器。**
 - 2026-12-03 19:40 北京时间：M1 出品。`release_merged_v1`（d47c4c5f）→ `release_bugfix1`（6faa2bd2，F1–F6，22 处标记）。本机复测 133 项 0 失败（复现 59、回归 52、联机矩阵 20、性能 2），两种视口 0 pageerror。新增 `.gitignore`、`docs/bugfix1_build/`、`tools/m1test/`。**未上线、未放 /lab/。**
 - 2026-12-03 18:40 北京时间：M0 完成。新增 MEMORY.md、AGENTS.md、`tools/privacy_scan.py`；nginx 配置的域名改为占位符；`deploy.sh` 支持 `SECRETS` 和 `SRV_DOMAIN`。本机 Skill `tudou-agent-memory` 已保存。
+

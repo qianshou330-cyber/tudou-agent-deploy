@@ -10,7 +10,7 @@ import sys, json, pathlib, time
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from m1common import *
 
-OUT = ROOT / 'docs' / 'bugfix1_build' / 'perf'
+OUT = DOC_ROOT / 'perf'
 R = Rec(OUT, 'perf_bench')
 
 

@@ -5,6 +5,7 @@ const [dir, port, relayPort] = [path.resolve(process.argv[2]), +process.argv[3],
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.m4a': 'audio/mp4', '.css': 'text/css', '.mp4': 'video/mp4', '.webm': 'video/webm' };
 const srv = http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
+  if (u.pathname === '/__perf') { res.writeHead(204, { 'cache-control': 'no-store' }); res.end(); return; }
   if (u.pathname === '/region' || u.pathname === '/stats') {
     const p = http.request({ host: '127.0.0.1', port: relayPort, path: req.url, method: req.method }, (r) => { res.writeHead(r.statusCode, r.headers); r.pipe(res); });
     p.on('error', () => { res.writeHead(502); res.end('relay down'); }); p.end(); return;

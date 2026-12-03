@@ -14,7 +14,7 @@ from m1common import *
 
 ap = argparse.ArgumentParser(); ap.add_argument('--site', default='new'); a = ap.parse_args()
 SITE = a.site
-OUT = ROOT / 'docs' / 'bugfix1_build' / 'regress'; SH = OUT / 'shots'
+OUT = DOC_ROOT / 'regress'; SH = OUT / 'shots'
 R = Rec(OUT, f'regress_{SITE}')
 
 

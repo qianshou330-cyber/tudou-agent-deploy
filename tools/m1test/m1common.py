@@ -14,6 +14,7 @@ def bj_now():
     return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime('%Y-%m-%d %H:%M:%S')
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+DOC_ROOT = ROOT / os.environ.get('M1_DOC_DIR', 'docs/bugfix1_build')
 SITES = {
     'new': os.environ.get('M1_NEW', 'http://127.0.0.1:8091'),
     'before': os.environ.get('M1_BEFORE', 'http://127.0.0.1:8092'),

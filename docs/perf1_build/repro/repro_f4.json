@@ -1,0 +1,199 @@
+{
+ "name": "repro_f4",
+ "time_bj": "2026-12-03 20:49:27",
+ "n": 9,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "before/host: 点完后预加载停住（9 秒内不再请求新图，复现）",
+   "pass": true,
+   "info": {
+    "after_click": {
+     "holdN": 1,
+     "req": 4,
+     "ok": 2,
+     "total": 25,
+     "state": "title"
+    },
+    "after_9s": {
+     "holdN": 1,
+     "req": 4,
+     "ok": 4,
+     "total": 25,
+     "state": "title",
+     "hold8s": null
+    }
+   }
+  },
+  {
+   "name": "f4_before_host: 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "before/locked: 点完后预加载停住（9 秒内不再请求新图，复现）",
+   "pass": true,
+   "info": {
+    "after_click": {
+     "holdN": 1,
+     "req": 4,
+     "ok": 2,
+     "total": 25,
+     "state": "title"
+    },
+    "after_9s": {
+     "holdN": 1,
+     "req": 4,
+     "ok": 4,
+     "total": 25,
+     "state": "title",
+     "hold8s": null
+    }
+   }
+  },
+  {
+   "name": "f4_before_locked: 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "new/host: 不挂起，预加载继续（9 秒内新请求 > 0）",
+   "pass": true,
+   "info": {
+    "after_click": {
+     "holdN": 0,
+     "req": 4,
+     "ok": 2,
+     "total": 25,
+     "state": "title"
+    },
+    "after_9s": {
+     "holdN": 0,
+     "req": 20,
+     "ok": 18,
+     "total": 25,
+     "state": "title",
+     "hold8s": 0
+    }
+   }
+  },
+  {
+   "name": "f4_new_host: 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "new/locked: 不挂起，预加载继续（9 秒内新请求 > 0）",
+   "pass": true,
+   "info": {
+    "after_click": {
+     "holdN": 0,
+     "req": 4,
+     "ok": 2,
+     "total": 25,
+     "state": "title"
+    },
+    "after_9s": {
+     "holdN": 0,
+     "req": 18,
+     "ok": 16,
+     "total": 25,
+     "state": "title",
+     "hold8s": 0
+    }
+   }
+  },
+  {
+   "name": "f4_new_locked: 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "new/single: 单人已解锁开局照旧挂起一次（开局后自动释放）",
+   "pass": true,
+   "info": {
+    "holdN": 1,
+    "state": "playing"
+   }
+  }
+ ],
+ "errors": {
+  "f4_before_host": [],
+  "f4_before_locked": [],
+  "f4_new_host": [],
+  "f4_new_locked": [],
+  "f4_new_single": []
+ },
+ "extra": {
+  "f4_before_host": {
+   "after_click": {
+    "holdN": 1,
+    "req": 4,
+    "ok": 2,
+    "total": 25,
+    "state": "title"
+   },
+   "after_9s": {
+    "holdN": 1,
+    "req": 4,
+    "ok": 4,
+    "total": 25,
+    "state": "title",
+    "hold8s": null
+   }
+  },
+  "f4_before_locked": {
+   "after_click": {
+    "holdN": 1,
+    "req": 4,
+    "ok": 2,
+    "total": 25,
+    "state": "title"
+   },
+   "after_9s": {
+    "holdN": 1,
+    "req": 4,
+    "ok": 4,
+    "total": 25,
+    "state": "title",
+    "hold8s": null
+   }
+  },
+  "f4_new_host": {
+   "after_click": {
+    "holdN": 0,
+    "req": 4,
+    "ok": 2,
+    "total": 25,
+    "state": "title"
+   },
+   "after_9s": {
+    "holdN": 0,
+    "req": 20,
+    "ok": 18,
+    "total": 25,
+    "state": "title",
+    "hold8s": 0
+   }
+  },
+  "f4_new_locked": {
+   "after_click": {
+    "holdN": 0,
+    "req": 4,
+    "ok": 2,
+    "total": 25,
+    "state": "title"
+   },
+   "after_9s": {
+    "holdN": 0,
+    "req": 18,
+    "ok": 16,
+    "total": 25,
+    "state": "title",
+    "hold8s": 0
+   }
+  }
+ },
+ "sec": 57.1
+}

@@ -1,0 +1,118 @@
+{
+ "name": "bench_perf1",
+ "time_bj": "2026-12-03 20:46:06",
+ "n": 2,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "第 15 波平均帧间隔：perf1 比 bugfix1 低 ≥10%（两轮平均）",
+   "pass": true,
+   "info": {
+    "bugfix1": 66.22,
+    "perf1": 33.16,
+    "gain_pct": 49.9
+   }
+  },
+  {
+   "name": "slow15 冷启动：perf1 不比 bugfix1 慢 10% 以上",
+   "pass": true,
+   "info": {
+    "bugfix1": 27.1,
+    "perf1": 27.2
+   }
+  }
+ ],
+ "errors": {
+  "w15_bugfix1_0": [],
+  "w15_perf1_fixdpr_0": [],
+  "w15_perf1_0": [],
+  "w15_bugfix1_1": [],
+  "w15_perf1_fixdpr_1": [],
+  "w15_perf1_1": [],
+  "slow15_bugfix1": [],
+  "slow15_perf1": []
+ },
+ "extra": {
+  "w15_bugfix1_0": {
+   "n": 240,
+   "avg": 67.15,
+   "p50": 66.7,
+   "p95": 83.3,
+   "max": 100.1,
+   "enemies": 77,
+   "dpr": 2,
+   "culled": 0,
+   "decHit": 0
+  },
+  "w15_perf1_fixdpr_0": {
+   "n": 240,
+   "avg": 77.43,
+   "p50": 83.3,
+   "p95": 100,
+   "max": 116.7,
+   "enemies": 77,
+   "dpr": 2,
+   "culled": 6025,
+   "decHit": 378
+  },
+  "w15_perf1_0": {
+   "n": 240,
+   "avg": 36.18,
+   "p50": 33.4,
+   "p95": 50,
+   "max": 66.7,
+   "enemies": 76,
+   "dpr": 1,
+   "culled": 8965,
+   "decHit": 596
+  },
+  "w15_bugfix1_1": {
+   "n": 240,
+   "avg": 65.28,
+   "p50": 66.7,
+   "p95": 83.3,
+   "max": 100.1,
+   "enemies": 79,
+   "dpr": 2,
+   "culled": 0,
+   "decHit": 0
+  },
+  "w15_perf1_fixdpr_1": {
+   "n": 240,
+   "avg": 70.62,
+   "p50": 66.7,
+   "p95": 83.4,
+   "max": 133.3,
+   "enemies": 81,
+   "dpr": 2,
+   "culled": 6096,
+   "decHit": 377
+  },
+  "w15_perf1_1": {
+   "n": 240,
+   "avg": 30.14,
+   "p50": 33.3,
+   "p95": 49.9,
+   "max": 50.1,
+   "enemies": 82,
+   "dpr": 1,
+   "culled": 10985,
+   "decHit": 604
+  },
+  "summary_w15": {
+   "bugfix1_avg": 66.22,
+   "perf1_fixdpr_avg": 74.03,
+   "perf1_avg": 33.16,
+   "gain_pct": 49.9,
+   "gain_fixdpr_pct": -11.8
+  },
+  "slow15_bugfix1": {
+   "title_ready_s": 27.1
+  },
+  "slow15_perf1": {
+   "title_ready_s": 27.2
+  }
+ },
+ "sec": 268.8
+}

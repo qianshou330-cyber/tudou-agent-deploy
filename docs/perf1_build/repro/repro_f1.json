@@ -1,0 +1,300 @@
+{
+ "name": "repro_f1",
+ "time_bj": "2026-12-03 20:29:47",
+ "n": 9,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "before: 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "new: 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "12fps（实测 11.9）修复前确实变慢（比例 < 0.9）",
+   "pass": true,
+   "info": {
+    "site": "before",
+    "cap": 12,
+    "fps": 11.9,
+    "ratio": 0.597,
+    "sliced_frames": 0,
+    "state": "playing"
+   }
+  },
+  {
+   "name": "12fps 修复后时间正常（|比例-1| ≤ 3%）",
+   "pass": true,
+   "info": {
+    "site": "new",
+    "cap": 12,
+    "fps": 12.0,
+    "ratio": 0.998,
+    "sliced_frames": 72,
+    "state": "playing"
+   }
+  },
+  {
+   "name": "15fps（实测 15.2）修复前确实变慢（比例 < 0.9）",
+   "pass": true,
+   "info": {
+    "site": "before",
+    "cap": 15,
+    "fps": 15.2,
+    "ratio": 0.758,
+    "sliced_frames": 0,
+    "state": "playing"
+   }
+  },
+  {
+   "name": "15fps 修复后时间正常（|比例-1| ≤ 3%）",
+   "pass": true,
+   "info": {
+    "site": "new",
+    "cap": 15,
+    "fps": 15.0,
+    "ratio": 0.999,
+    "sliced_frames": 90,
+    "state": "playing"
+   }
+  },
+  {
+   "name": "18fps 修复后时间正常（|比例-1| ≤ 3%）",
+   "pass": true,
+   "info": {
+    "site": "new",
+    "cap": 18,
+    "fps": 19.8,
+    "ratio": 0.993,
+    "sliced_frames": 20,
+    "state": "playing"
+   }
+  },
+  {
+   "name": "25fps：修复前后都正常（|比例-1| ≤ 3%）",
+   "pass": true,
+   "info": [
+    {
+     "site": "before",
+     "cap": 25,
+     "fps": 24.6,
+     "ratio": 0.987,
+     "sliced_frames": 0,
+     "state": "playing"
+    },
+    {
+     "site": "new",
+     "cap": 25,
+     "fps": 20.0,
+     "ratio": 0.999,
+     "sliced_frames": 22,
+     "state": "playing"
+    }
+   ]
+  },
+  {
+   "name": "不封顶：修复前后都正常（|比例-1| ≤ 3%）",
+   "pass": true,
+   "info": [
+    {
+     "site": "before",
+     "cap": 0,
+     "fps": 59.2,
+     "ratio": 1.0,
+     "sliced_frames": 0,
+     "state": "playing"
+    },
+    {
+     "site": "new",
+     "cap": 0,
+     "fps": 60.0,
+     "ratio": 1.001,
+     "sliced_frames": 0,
+     "state": "playing"
+    }
+   ]
+  }
+ ],
+ "errors": {
+  "f1_before": [],
+  "f1_new": []
+ },
+ "extra": {
+  "before_cap12": {
+   "site": "before",
+   "cap": 12,
+   "fps": 11.9,
+   "ratio": 0.597,
+   "sliced_frames": 0,
+   "state": "playing"
+  },
+  "before_cap15": {
+   "site": "before",
+   "cap": 15,
+   "fps": 15.2,
+   "ratio": 0.758,
+   "sliced_frames": 0,
+   "state": "playing"
+  },
+  "before_cap18": {
+   "site": "before",
+   "cap": 18,
+   "fps": 20.0,
+   "ratio": 0.934,
+   "sliced_frames": 0,
+   "state": "playing"
+  },
+  "before_cap25": {
+   "site": "before",
+   "cap": 25,
+   "fps": 24.6,
+   "ratio": 0.987,
+   "sliced_frames": 0,
+   "state": "playing"
+  },
+  "before_cap0": {
+   "site": "before",
+   "cap": 0,
+   "fps": 59.2,
+   "ratio": 1.0,
+   "sliced_frames": 0,
+   "state": "playing"
+  },
+  "new_cap12": {
+   "site": "new",
+   "cap": 12,
+   "fps": 12.0,
+   "ratio": 0.998,
+   "sliced_frames": 72,
+   "state": "playing"
+  },
+  "new_cap15": {
+   "site": "new",
+   "cap": 15,
+   "fps": 15.0,
+   "ratio": 0.999,
+   "sliced_frames": 90,
+   "state": "playing"
+  },
+  "new_cap18": {
+   "site": "new",
+   "cap": 18,
+   "fps": 19.8,
+   "ratio": 0.993,
+   "sliced_frames": 20,
+   "state": "playing"
+  },
+  "new_cap25": {
+   "site": "new",
+   "cap": 25,
+   "fps": 20.0,
+   "ratio": 0.999,
+   "sliced_frames": 22,
+   "state": "playing"
+  },
+  "new_cap0": {
+   "site": "new",
+   "cap": 0,
+   "fps": 60.0,
+   "ratio": 1.001,
+   "sliced_frames": 0,
+   "state": "playing"
+  },
+  "18fps_before_not_below_20": {
+   "site": "before",
+   "cap": 18,
+   "fps": 20.0,
+   "ratio": 0.934,
+   "sliced_frames": 0,
+   "state": "playing"
+  },
+  "table": [
+   {
+    "site": "before",
+    "cap": 12,
+    "fps": 11.9,
+    "ratio": 0.597,
+    "sliced_frames": 0,
+    "state": "playing"
+   },
+   {
+    "site": "before",
+    "cap": 15,
+    "fps": 15.2,
+    "ratio": 0.758,
+    "sliced_frames": 0,
+    "state": "playing"
+   },
+   {
+    "site": "before",
+    "cap": 18,
+    "fps": 20.0,
+    "ratio": 0.934,
+    "sliced_frames": 0,
+    "state": "playing"
+   },
+   {
+    "site": "before",
+    "cap": 25,
+    "fps": 24.6,
+    "ratio": 0.987,
+    "sliced_frames": 0,
+    "state": "playing"
+   },
+   {
+    "site": "before",
+    "cap": 0,
+    "fps": 59.2,
+    "ratio": 1.0,
+    "sliced_frames": 0,
+    "state": "playing"
+   },
+   {
+    "site": "new",
+    "cap": 12,
+    "fps": 12.0,
+    "ratio": 0.998,
+    "sliced_frames": 72,
+    "state": "playing"
+   },
+   {
+    "site": "new",
+    "cap": 15,
+    "fps": 15.0,
+    "ratio": 0.999,
+    "sliced_frames": 90,
+    "state": "playing"
+   },
+   {
+    "site": "new",
+    "cap": 18,
+    "fps": 19.8,
+    "ratio": 0.993,
+    "sliced_frames": 20,
+    "state": "playing"
+   },
+   {
+    "site": "new",
+    "cap": 25,
+    "fps": 20.0,
+    "ratio": 0.999,
+    "sliced_frames": 22,
+    "state": "playing"
+   },
+   {
+    "site": "new",
+    "cap": 0,
+    "fps": 60.0,
+    "ratio": 1.001,
+    "sliced_frames": 0,
+    "state": "playing"
+   }
+  ]
+ },
+ "sec": 81.7
+}

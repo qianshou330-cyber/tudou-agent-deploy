@@ -9,7 +9,7 @@ import sys, json, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from m1common import *
 
-OUT = ROOT / 'docs' / 'bugfix1_build' / 'coop'; SH = OUT / 'shots'
+OUT = DOC_ROOT / 'coop'; SH = OUT / 'shots'
 R = Rec(OUT, 'coop_matrix')
 
 
