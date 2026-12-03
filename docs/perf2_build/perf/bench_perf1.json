@@ -1,0 +1,118 @@
+{
+ "name": "bench_perf1",
+ "time_bj": "2026-12-03 23:01:07",
+ "n": 2,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "第 15 波平均帧间隔：perf1 比 bugfix1 低 ≥10%（两轮平均）",
+   "pass": true,
+   "info": {
+    "bugfix1": 72.67,
+    "perf1": 31.25,
+    "gain_pct": 57.0
+   }
+  },
+  {
+   "name": "slow15 冷启动：perf1 不比 bugfix1 慢 10% 以上",
+   "pass": true,
+   "info": {
+    "bugfix1": 27.1,
+    "perf1": 27.3
+   }
+  }
+ ],
+ "errors": {
+  "w15_bugfix1_0": [],
+  "w15_perf1_fixdpr_0": [],
+  "w15_perf1_0": [],
+  "w15_bugfix1_1": [],
+  "w15_perf1_fixdpr_1": [],
+  "w15_perf1_1": [],
+  "slow15_bugfix1": [],
+  "slow15_perf1": []
+ },
+ "extra": {
+  "w15_bugfix1_0": {
+   "n": 240,
+   "avg": 73.4,
+   "p50": 66.7,
+   "p95": 100,
+   "max": 116.7,
+   "enemies": 78,
+   "dpr": 2,
+   "culled": 0,
+   "decHit": 0
+  },
+  "w15_perf1_fixdpr_0": {
+   "n": 240,
+   "avg": 71.46,
+   "p50": 66.7,
+   "p95": 83.4,
+   "max": 100,
+   "enemies": 79,
+   "dpr": 2,
+   "culled": 7518,
+   "decHit": 392
+  },
+  "w15_perf1_0": {
+   "n": 240,
+   "avg": 30.55,
+   "p50": 33.3,
+   "p95": 50,
+   "max": 50.1,
+   "enemies": 80,
+   "dpr": 1,
+   "culled": 14853,
+   "decHit": 695
+  },
+  "w15_bugfix1_1": {
+   "n": 240,
+   "avg": 71.94,
+   "p50": 66.7,
+   "p95": 83.4,
+   "max": 100.1,
+   "enemies": 77,
+   "dpr": 2,
+   "culled": 0,
+   "decHit": 0
+  },
+  "w15_perf1_fixdpr_1": {
+   "n": 240,
+   "avg": 67.77,
+   "p50": 66.7,
+   "p95": 83.4,
+   "max": 83.4,
+   "enemies": 77,
+   "dpr": 2,
+   "culled": 7703,
+   "decHit": 397
+  },
+  "w15_perf1_1": {
+   "n": 240,
+   "avg": 31.94,
+   "p50": 33.3,
+   "p95": 50,
+   "max": 66.7,
+   "enemies": 77,
+   "dpr": 1,
+   "culled": 12262,
+   "decHit": 699
+  },
+  "summary_w15": {
+   "bugfix1_avg": 72.67,
+   "perf1_fixdpr_avg": 69.61,
+   "perf1_avg": 31.25,
+   "gain_pct": 57.0,
+   "gain_fixdpr_pct": 4.2
+  },
+  "slow15_bugfix1": {
+   "title_ready_s": 27.1
+  },
+  "slow15_perf1": {
+   "title_ready_s": 27.3
+  }
+ },
+ "sec": 267.9
+}

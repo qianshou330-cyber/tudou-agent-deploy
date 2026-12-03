@@ -14,7 +14,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'm1test'))
 from m1common import *
 
 NEW_URL = os.environ.get('M2_NEW', 'http://127.0.0.1:8094')
-OUT = ROOT / 'docs' / 'perf1_build' / 'm2'
+EXPECT_VER = os.environ.get('M2_VER', 'pf1-20261203')
+OUT = ROOT / os.environ.get('M1_DOC_DIR', 'docs/perf1_build') / 'm2'
 SH = OUT / 'shots'
 R = Rec(OUT, 'test_perf1')
 ALLOWED_KEYS = {'v', 'w', 'fa', 'f5', 'd', 'ne', 'c', 'm', 'sw', 'ua', 'gl'}
@@ -31,7 +32,7 @@ def test_hud(b):
     boot(pg, u())
     start_single(pg); god(pg); pg.wait_for_timeout(800)
     R.check('默认不开 ?perfhud=1：不创建 #perf1Hud', not has(pg, '#perf1Hud'))
-    R.check('默认 __perf1 已加载且全开', pg.evaluate("() => { const p = window.__perf1; return !!(p && p.on && p.autodpr && p.cache && p.cull && p.beacon && !p.hud && p.VER === 'pf1-20261203'); }"))
+    R.check('默认 __perf1 已加载且全开', pg.evaluate("(ver) => { const p = window.__perf1; return !!(p && p.on && p.autodpr && p.cache && p.cull && p.beacon && !p.hud && p.VER === ver); }", EXPECT_VER))
     R.check('hud_off: 0 pageerror', not pageerrors(R, 'hud_off'))
     ctx.close()
     # ?perfhud=1 在 m390 与 d1280 都正常显示
@@ -193,7 +194,7 @@ def test_beacon(b):
     keys_ok = all(set(p.keys()) == ALLOWED_KEYS for p in parsed) and len(parsed) == 4
     waves = [int(p['w'][0]) for p in parsed] if parsed else []
     vals_ok = all(
-        p['v'][0] == 'pf1-20261203' and p['ua'][0] in ('wechat', 'android', 'ios', 'desktop')
+        p['v'][0] == EXPECT_VER and p['ua'][0] in ('wechat', 'android', 'ios', 'desktop')
         and p['sw'][0] in ('s', 'm', 'l') and p['gl'][0] == '0' and int(p['fa'][0]) > 0
         for p in parsed
     ) and all(r['cookie'] == '' and r['method'] == 'GET' for r in reqs)
@@ -209,7 +210,7 @@ def test_beacon(b):
         log_path = tf.name
     rep = subprocess.run(['python3', str(ROOT / 'tools' / 'perf_report.py'), '--file', log_path, '--days', '0'], capture_output=True, text=True)
     os.unlink(log_path)
-    R.check('perf_report.py：能正确解析上报日志并输出汇总表', rep.returncode == 0 and '有效样本：**4**' in rep.stdout and 'pf1-20261203' in rep.stdout, rep.stdout[:300])
+    R.check('perf_report.py：能正确解析上报日志并输出汇总表', rep.returncode == 0 and '有效样本：**4**' in rep.stdout and EXPECT_VER in rep.stdout, rep.stdout[:300])
 
     # 2) ?perfbeacon=0 不上报
     ctx, pg = mk(b, R, 'beacon_off', 'm390')

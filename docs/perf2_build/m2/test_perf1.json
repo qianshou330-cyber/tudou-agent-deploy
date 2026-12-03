@@ -1,0 +1,230 @@
+{
+ "name": "test_perf1",
+ "time_bj": "2026-12-03 22:49:06",
+ "n": 28,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "默认不开 ?perfhud=1：不创建 #perf1Hud",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "默认 __perf1 已加载且全开",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "hud_off: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "m390: ?perfhud=1 显示帧率面板与关键指标",
+   "pass": true,
+   "info": {
+    "vis": true,
+    "text": "FPS 19  P95 200ms\nDPR 2.00(auto) W1\nE5 B2 P2"
+   }
+  },
+  {
+   "name": "hud_m390: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "d1280: ?perfhud=1 显示帧率面板与关键指标",
+   "pass": true,
+   "info": {
+    "vis": true,
+    "text": "FPS 35  P95 100ms\nDPR 1.00(auto) W1\nE7 B1 P0"
+   }
+  },
+  {
+   "name": "hud_d1280: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "动态 DPR：m390 初始 DPR=2，画布宽 780",
+   "pass": true,
+   "info": {
+    "dpr": 2,
+    "cw": 780
+   }
+  },
+  {
+   "name": "动态 DPR：12fps 连续 ≥3s 自动降档（2 → ≤1.5）且画布同步缩窄",
+   "pass": true,
+   "info": {
+    "dpr": 1.5,
+    "down": 1,
+    "cw": 585,
+    "avg": 83.3
+   }
+  },
+  {
+   "name": "动态 DPR：恢复满帧连续 ≥10s 自动回升",
+   "pass": true,
+   "info": {
+    "dpr": 2,
+    "up": 1,
+    "cw": 780,
+    "avg": 25.4
+   }
+  },
+  {
+   "name": "autodpr: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "?autodpr=0：12fps 下 DPR 保持 2 不变",
+   "pass": true,
+   "info": {
+    "dpr": 2,
+    "down": 0
+   }
+  },
+  {
+   "name": "?dpr=1.25：初始即锁定 1.25，12fps 不变",
+   "pass": true,
+   "info": {
+    "dpr": 1.25,
+    "locked": true,
+    "cw": 487
+   }
+  },
+  {
+   "name": "特效=低：动态 DPR 直接从 1.25 起步",
+   "pass": true,
+   "info": 1.25
+  },
+  {
+   "name": "decal_0: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "静态贴花缓存：已构建并命中绘制",
+   "pass": true,
+   "info": {
+    "built": 1,
+    "hit": 39
+   }
+  },
+  {
+   "name": "decal_1: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "静态贴花缓存：缓存前后像素差异 < 1%",
+   "pass": true,
+   "info": {
+    "diff_pct": 0.797,
+    "mae": 0.155,
+    "size": [
+     780,
+     1688
+    ]
+   }
+  },
+  {
+   "name": "视口裁剪：第 15 波跳过大量屏外绘制对象",
+   "pass": true,
+   "info": {
+    "culled": 2566,
+    "enemies": 43
+   }
+  },
+  {
+   "name": "cull_w15: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "匿名上报：w=5/10/15 + exit 共 4 条且硬上限 ≤4",
+   "pass": true,
+   "info": {
+    "n": 4,
+    "waves": [
+     5,
+     10,
+     15,
+     16
+    ]
+   }
+  },
+  {
+   "name": "匿名上报：严格 11 个白名单字段、无多余字段、无 Cookie",
+   "pass": true,
+   "info": {
+    "sample": [
+     "v=pf2-20261203&w=5&fa=13&f5=200&d=2&ne=4&c=2&m=8&sw=s&ua=desktop&gl=0",
+     "v=pf2-20261203&w=10&fa=25&f5=67&d=2&ne=7&c=2&m=8&sw=s&ua=desktop&gl=0"
+    ]
+   }
+  },
+  {
+   "name": "beacon_on: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "perf_report.py：能正确解析上报日志并输出汇总表",
+   "pass": true,
+   "info": "# 匿名帧率汇总报告（北京时间 2026-12-03 22:48）\n\n- 来源：本地文件 `tmppqetiy11.log`（不含 IP / Cookie / 原始日志）\n- 有效样本：**4** 条（忽略格式异常 0 条）\n\n## 按版本与入口（UA 类）\n| 版本 / 入口 | 样本 | FPS P10 | FPS P50 | FPS 均 | P95帧耗时中位(ms) | 平均DPR | <30fps 占比 | ≥50fps 占比 |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|\n| pf2-20261203 / desktop | 4 | 1"
+  },
+  {
+   "name": "?perfbeacon=0：0 条上报",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "减少动态（tudou_agent_reduce_motion=1）：0 条上报",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "?perf1=0：全部特性关闭，行为退回 bugfix1",
+   "pass": true,
+   "info": {
+    "on": false,
+    "hud": false,
+    "autodpr": false,
+    "cache": false,
+    "cull": false,
+    "beacon": false,
+    "built": 0,
+    "culled": 0,
+    "dpr": 2,
+    "down": 0
+   }
+  },
+  {
+   "name": "perf1_off: 0 pageerror",
+   "pass": true,
+   "info": null
+  }
+ ],
+ "errors": {
+  "hud_off": [],
+  "hud_m390": [],
+  "hud_d1280": [],
+  "autodpr": [],
+  "autodpr_off": [],
+  "dpr_lock": [],
+  "dpr_lowq": [],
+  "decal_0": [],
+  "decal_1": [],
+  "cull_w15": [],
+  "beacon_on": [],
+  "beacon_off": [],
+  "beacon_rm": [],
+  "perf1_off": []
+ },
+ "extra": {},
+ "sec": 117.8
+}

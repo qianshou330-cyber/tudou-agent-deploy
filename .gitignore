@@ -13,3 +13,4 @@ __pycache__/
 # 测试截图原图（进仓库前转 JPG）
 docs/bugfix1_build/**/*.png
 docs/perf1_build/**/*.png
+docs/perf2_build/**/*.png

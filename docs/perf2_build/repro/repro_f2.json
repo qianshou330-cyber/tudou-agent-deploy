@@ -1,0 +1,165 @@
+{
+ "name": "repro_f2",
+ "time_bj": "2026-12-03 23:05:44",
+ "n": 17,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "before: 房主暂停冻住全房（复现）",
+   "pass": true,
+   "info": {
+    "host_state": "paused",
+    "host_menu": true,
+    "guest_snaps_1.5s": 0,
+    "host_waveTime_drop": 0.0
+   }
+  },
+  {
+   "name": "before: 房主再按 Esc 关菜单",
+   "pass": true,
+   "info": {
+    "state": "playing"
+   }
+  },
+  {
+   "name": "before: 客机暂停菜单被快照立刻关掉（复现）",
+   "pass": true,
+   "info": {
+    "guest_state": "playing",
+    "guest_menu": false
+   }
+  },
+  {
+   "name": "before: 联机房主切后台 → 暂停冻全房（复现）",
+   "pass": true,
+   "info": {
+    "state": "paused"
+   }
+  },
+  {
+   "name": "before: 房主卡住时客机没有任何提示（复现）",
+   "pass": true,
+   "info": {
+    "el": null,
+    "snapAge": null
+   }
+  },
+  {
+   "name": "before: 两端 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "new: 房主暂停 → 只开菜单，游戏继续（state=playing、倒计时在走、客机持续收快照）",
+   "pass": true,
+   "info": {
+    "host_state": "playing",
+    "host_menu": true,
+    "guest_snaps_1.5s": 30,
+    "host_waveTime_drop": 1.57
+   }
+  },
+  {
+   "name": "new: 房主再按 Esc 关菜单",
+   "pass": true,
+   "info": {
+    "state": "playing"
+   }
+  },
+  {
+   "name": "new: 客机暂停菜单 1.2 秒后仍开着（不被快照关掉）",
+   "pass": true,
+   "info": {
+    "guest_state": "playing",
+    "guest_menu": true
+   }
+  },
+  {
+   "name": "new: 客机菜单开着时按 D 不移动（发出的输入为 0）",
+   "pass": true,
+   "info": {
+    "lastSentInput.dx": 0
+   }
+  },
+  {
+   "name": "new: 客机点「继续游戏」关菜单",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "new: 关菜单后按 D 恢复移动",
+   "pass": true,
+   "info": {
+    "lastSentInput.dx": 1
+   }
+  },
+  {
+   "name": "new: 联机房主切后台不暂停",
+   "pass": true,
+   "info": {
+    "state": "playing"
+   }
+  },
+  {
+   "name": "new: 房主卡住 >1.5s → 客机显示「房主网络不稳或已切到后台，等待中…」",
+   "pass": true,
+   "info": {
+    "el": {
+     "shown": true,
+     "text": "房主网络不稳或已切到后台，等待中…"
+    },
+    "snapAge": 2690
+   }
+  },
+  {
+   "name": "new: 房主恢复后横幅自动消失",
+   "pass": true,
+   "info": {
+    "shown": false
+   }
+  },
+  {
+   "name": "new: 联机暂停「退出并离开房间」→ 确认框 →「取消」关菜单、继续游戏",
+   "pass": true,
+   "info": {
+    "confirm": true,
+    "state": "playing"
+   }
+  },
+  {
+   "name": "new: 两端 0 pageerror",
+   "pass": true,
+   "info": []
+  }
+ ],
+ "errors": {
+  "f2_before_host": [],
+  "f2_before_guest": [],
+  "f2_new_host": [],
+  "f2_new_guest": []
+ },
+ "extra": {
+  "before_host_pause": {
+   "host_state": "paused",
+   "host_menu": true,
+   "guest_snaps_1.5s": 0,
+   "host_waveTime_drop": 0.0
+  },
+  "before_guest_pause": {
+   "guest_state": "playing",
+   "guest_menu": false
+  },
+  "new_host_pause": {
+   "host_state": "playing",
+   "host_menu": true,
+   "guest_snaps_1.5s": 30,
+   "host_waveTime_drop": 1.57
+  },
+  "new_guest_pause": {
+   "guest_state": "playing",
+   "guest_menu": true
+  }
+ },
+ "sec": 67.9
+}

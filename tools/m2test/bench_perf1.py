@@ -18,7 +18,7 @@ URLS = {
     'bugfix1': os.environ.get('M2_BASE', 'http://127.0.0.1:8091'),
     'perf1': os.environ.get('M2_NEW', 'http://127.0.0.1:8094'),
 }
-OUT = ROOT / 'docs' / 'perf1_build' / 'perf'
+OUT = ROOT / os.environ.get('M1_DOC_DIR', 'docs/perf1_build') / 'perf'
 R = Rec(OUT, 'bench_perf1')
 
 
