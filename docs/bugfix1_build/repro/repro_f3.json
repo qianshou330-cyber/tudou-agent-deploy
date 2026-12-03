@@ -1,0 +1,137 @@
+{
+ "name": "repro_f3",
+ "time_bj": "2026-12-03 19:17:37",
+ "n": 11,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "before: 自爆怪爆炸，房主有、客机没有（复现）",
+   "pass": true,
+   "info": {
+    "host_112": 1,
+    "guest_112": 0,
+    "guest_red_ring": 0
+   }
+  },
+  {
+   "name": "before: 火箭溅射，房主有、客机没有（复现）",
+   "pass": true,
+   "info": {
+    "host_rocket_ex": 6,
+    "guest_rocket_ex": 0,
+    "guest_orange_ring": 0
+   }
+  },
+  {
+   "name": "f3_before_before: 两端 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "new主/new客: 客机看到自爆爆炸",
+   "pass": true,
+   "info": {
+    "host_112": 1,
+    "guest_112": 1,
+    "guest_red_ring": 1
+   }
+  },
+  {
+   "name": "new 客机: 自爆补红环",
+   "pass": true,
+   "info": {
+    "host_112": 1,
+    "guest_112": 1,
+    "guest_red_ring": 1
+   }
+  },
+  {
+   "name": "new主/new客: 客机看到火箭溅射（≥ 房主的 60%，每快照最多 8 个）",
+   "pass": true,
+   "info": {
+    "host_rocket_ex": 8,
+    "guest_rocket_ex": 8,
+    "guest_orange_ring": 8
+   }
+  },
+  {
+   "name": "new 客机: 火箭补橙环",
+   "pass": true,
+   "info": {
+    "host_rocket_ex": 8,
+    "guest_rocket_ex": 8,
+    "guest_orange_ring": 8
+   }
+  },
+  {
+   "name": "f3_new_new: 两端 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "new主/old客: 客机看到自爆爆炸",
+   "pass": true,
+   "info": {
+    "host_112": 1,
+    "guest_112": 1,
+    "guest_red_ring": 0
+   }
+  },
+  {
+   "name": "new主/old客: 客机看到火箭溅射（≥ 房主的 60%，每快照最多 8 个）",
+   "pass": true,
+   "info": {
+    "host_rocket_ex": 7,
+    "guest_rocket_ex": 7,
+    "guest_orange_ring": 0
+   }
+  },
+  {
+   "name": "f3_new_old: 两端 0 pageerror",
+   "pass": true,
+   "info": []
+  }
+ ],
+ "errors": {
+  "f3_before_before_host": [],
+  "f3_before_before_guest": [],
+  "f3_new_new_host": [],
+  "f3_new_new_guest": [],
+  "f3_new_old_host": [],
+  "f3_new_old_guest": []
+ },
+ "extra": {
+  "f3_before_before_bomber": {
+   "host_112": 1,
+   "guest_112": 0,
+   "guest_red_ring": 0
+  },
+  "f3_before_before_rocket": {
+   "host_rocket_ex": 6,
+   "guest_rocket_ex": 0,
+   "guest_orange_ring": 0
+  },
+  "f3_new_new_bomber": {
+   "host_112": 1,
+   "guest_112": 1,
+   "guest_red_ring": 1
+  },
+  "f3_new_new_rocket": {
+   "host_rocket_ex": 8,
+   "guest_rocket_ex": 8,
+   "guest_orange_ring": 8
+  },
+  "f3_new_old_bomber": {
+   "host_112": 1,
+   "guest_112": 1,
+   "guest_red_ring": 0
+  },
+  "f3_new_old_rocket": {
+   "host_rocket_ex": 7,
+   "guest_rocket_ex": 7,
+   "guest_orange_ring": 0
+  }
+ },
+ "sec": 59.1
+}

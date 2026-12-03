@@ -1,0 +1,117 @@
+{
+ "name": "repro_f5",
+ "time_bj": "2026-12-03 19:19:37",
+ "n": 8,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "before: 老房主 #fb923c 一律猜成霰弹、r≤6 猜吐酸、r≥7.25 猜炼狱（复现）",
+   "pass": true,
+   "info": {
+    "fb923c": "shotgun",
+    "laser": "laser",
+    "smg": "smg",
+    "e5": "spitter",
+    "e6": "spitter",
+    "e7": "boss",
+    "e75": "inferno"
+   }
+  },
+  {
+   "name": "new: 分不清的画旧版圆点（#fb923c→null、r≤6→null、r≥7.25→null），能分清的照旧（激光、冲锋枪、Boss 扇形）",
+   "pass": true,
+   "info": {
+    "fb923c": null,
+    "laser": "laser",
+    "smg": "smg",
+    "e5": null,
+    "e6": null,
+    "e7": "boss",
+    "e75": null
+   }
+  },
+  {
+   "name": "新/新：不提示版本不一致",
+   "pass": true,
+   "info": {
+    "host_bvWarn": 0,
+    "guest_bvWarn": 0
+   }
+  },
+  {
+   "name": "f5_new_new: 两端 0 pageerror、都在战斗中",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "老房主/新客机：客机提示「版本不一致」",
+   "pass": true,
+   "info": {
+    "host_bvWarn": null,
+    "guest_bvWarn": 1
+   }
+  },
+  {
+   "name": "f5_old_new: 两端 0 pageerror、都在战斗中",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "新房主/老客机：房主提示「版本不一致」（老客机发 char 时）",
+   "pass": true,
+   "info": {
+    "host_bvWarn": 1,
+    "guest_bvWarn": null
+   }
+  },
+  {
+   "name": "f5_new_old: 两端 0 pageerror、都在战斗中",
+   "pass": true,
+   "info": []
+  }
+ ],
+ "errors": {
+  "f5_before_unit": [],
+  "f5_new_unit": [],
+  "f5_new_new_host": [],
+  "f5_new_new_guest": [],
+  "f5_old_new_host": [],
+  "f5_old_new_guest": [],
+  "f5_new_old_host": [],
+  "f5_new_old_guest": []
+ },
+ "extra": {
+  "before_unit": {
+   "fb923c": "shotgun",
+   "laser": "laser",
+   "smg": "smg",
+   "e5": "spitter",
+   "e6": "spitter",
+   "e7": "boss",
+   "e75": "inferno"
+  },
+  "new_unit": {
+   "fb923c": null,
+   "laser": "laser",
+   "smg": "smg",
+   "e5": null,
+   "e6": null,
+   "e7": "boss",
+   "e75": null
+  },
+  "f5_new_new": {
+   "host_bvWarn": 0,
+   "guest_bvWarn": 0
+  },
+  "f5_old_new": {
+   "host_bvWarn": null,
+   "guest_bvWarn": 1
+  },
+  "f5_new_old": {
+   "host_bvWarn": 1,
+   "guest_bvWarn": null
+  }
+ },
+ "sec": 48.7
+}

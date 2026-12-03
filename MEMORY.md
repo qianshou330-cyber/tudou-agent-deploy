@@ -3,7 +3,7 @@
 > 新会话或上下文被压缩后，**先 `git pull`，再完整读完本文件和 [AGENTS.md](AGENTS.md)**，然后再动手。
 > 有新结论、踩到新坑、出了新版本、上线或回滚之后，**马上更新本文件**，提交并推送到 main。
 > 本文件公开：**不写**服务器地址、域名、密码、私钥、token、LB 密钥，也不写同机其他服务的名称。
-> 最后更新：2026-12-03 18:40 北京时间
+> 最后更新：2026-12-03 19:40 北京时间
 
 ## 1. 项目一句话
 - **是什么**：ALLIN 科技的 H5 生存射击游戏，手机竖屏为主，电脑也能玩。
@@ -20,15 +20,19 @@
 | 回滚目标 | `release_bossanim_live`，md5 `85088e2b0e0934d459bcfe6e2ad58a65`（服务器上 `previous` → `20261202-201933`） |
 | 最近一次只读巡检 | 2026-12-03 18:10 北京时间：md5 四点一致（文件、`.md5`、外网 HTTP、外网 HTTPS）；nginx / relay / lbsrv 都是 active；healthz 为 `ok rooms=0` |
 
-**未上线候选**（都从 titlefx2 分叉，还没合并）：
+**未上线候选**：
 
 | 候选 | md5 | 状态 |
 |---|---|---|
-| cityfix（城市榜返回） | `dca1ef22dcd8ff65b4d5a6cc18f08d12` | 程序2 复测通过；修复已包含在 lobbyflow A |
-| bulletart → bulletart2（子弹美术） | `bc311264…` → `7e8657218d4308673f1f6a28002d55f0` | 补测未完成（联机配对、DPR） |
-| lobbyflow A（大厅：单人 / 建房联机） | `6f4bc698d446a906fe52c479e0671416` | 程序自测通过；已含 cityfix C1 和防拖拽 |
-| lobbyflow B（联机路径、暂停退房） | 脚本 `tools/apply_lobbyflow_b_on_lobbyflow.py` | 还没定稿出品 |
-| lobbyflow C（`tudou_agent_lastsel_v1`、按钮文字「回到大厅」） | — | 没做（已定：并入 M1） |
+| ★ **bugfix1**（= merged_v1 + F1–F6） | `6faa2bd2bcd12c646c6485d6816299a2` | **M1 主候选**。本机复测 133 项全过（见 `docs/bugfix1_build/README.md`）；目录 `release_bugfix1/` 已进仓库。等牵手同意放 `/lab/`，再等「上线」 |
+| merged_v1（lobbyflow C + bulletart2 合并） | `d47c4c5fe0f2c5ec8bfd07853ec9fca8` | `tools/apply_merge_ba2_lfc.py` |
+| lobbyflow C（`tudou_agent_lastsel_v1`、「回到大厅」） | `76f8a4c6ba68ab1ecc42e65f651d4f44` | `tools/apply_lobbyflow_c_on_lobbyflow_b.py` |
+| lobbyflow B（联机路径、暂停退房） | `cd58c35cb56bdbbfa1991b4c4cd38ef9` | `tools/apply_lobbyflow_b_on_lobbyflow.py` |
+| lobbyflow A（大厅：单人 / 建房联机，含 cityfix C1） | `6f4bc698d446a906fe52c479e0671416` | `tools/apply_lobbyflow_a_on_titlefx2.py` |
+| bulletart → bulletart2（子弹美术） | `bc311264…` → `7e8657218d4308673f1f6a28002d55f0` | 已并入 merged_v1 |
+| cityfix（城市榜返回） | `dca1ef22dcd8ff65b4d5a6cc18f08d12` | 已并入 lobbyflow A |
+
+中间目录（cityfix … merged_v1）不进仓库（`.gitignore`），按 `docs/bugfix1_build/README.md` 的 md5 链重建。
 
 美术资源：子弹和弹壳切图在 `art_bullets_shells/final/`，整组 md5 `4813d505c17ccc8cf06fe18fb8c58a8f`。
 
@@ -37,7 +41,7 @@
 | 里程碑 | 内容 | 产出 | 状态 |
 |---|---|---|---|
 | M0 | 记忆 Skill + 本文件 + AGENTS.md + nginx 域名占位符 + `tools/privacy_scan.py` | 文档 | ✅ 2026-12-03 |
-| M1 | 合并候选（lobbyflow A→B→C、bulletart→2）+ bugfix1（F1–F6） | `release_bugfix1` | ⏳ 下一步 |
+| M1 | 合并候选（lobbyflow A→B→C、bulletart→2）+ bugfix1（F1–F6） | `release_bugfix1` | 🟡 出品 + 本机复测全过（2026-12-03 19:40）；待 `/lab/` 真机 → 待「上线」 |
 | M2 | 匿名帧率统计（nginx `/__perf` 返回 204，日志不含 IP）+ 免引擎快赢（perfhud、动态 DPR、静态层缓存） | `release_perf1` | 待办 |
 | M3 | PixiJS v8 渐进式 WebGL 渲染层（双层画布，`?gl=0` 回退）+ 镜头缩放（保留「经典视野」）+ 可读性 | `release_pixi1` | 待办 |
 | M4 | GL 画质自动档位（低/中/高）+ 怪物序列帧（AI 草稿 → Godot 离线 → 美术精修） | `release_gfx2` | 待办 |
@@ -113,10 +117,22 @@
 - **上线后**：核对 4 点 md5（服务器文件、`.md5`、外网 HTTP、外网 HTTPS）。输出里的主机地址一律打码成 `<HOST>`。
 
 ## 8. 踩坑记录
-- 补丁 bulletart / bulletart2 的基线是 titlefx2，叠到 lobbyflow 上要重新定位锚点（M1 写 `apply_merge_ba2_lfc.py`）。
-- lobbyflow B 复用 `#startBtn` 当「创建/加入房间」，点完 `state` 仍是 `'title'` → 会影响所有监听 `#startBtn` 的模块（比如 F4）。
+- 补丁 bulletart / bulletart2 的基线是 titlefx2，叠到 lobbyflow 上要重新定位锚点（已由 `apply_merge_ba2_lfc.py` 解决）。
+- lobbyflow B 复用 `#startBtn` 当「创建/加入房间」，点完 `state` 仍是 `'title'` → 会影响所有监听 `#startBtn` 的模块（F4 已据此修）。
 - 本机 Playwright 测试要用 `webdriver=false`，否则标题开场按规则不播。
 - 公开仓库的 git 历史里，初始提交 `5bcb430` 含有域名，**不重写历史**（重写有破坏性；域名本身是公开信息）。新提交一律用占位符。
+- **波间商店是「走到商人处」（ShopNPC）**：波次结束后 `state` 仍是 `'playing'`，走进商人范围会**自动打开**升级 / 宝箱 / 商店界面；测试要看 `window.__shopNpc.active`，点 `#snpReady` 开下一波（`?oldshop=1` 回退旧全屏商店）。
+- 无头 Chrome 里 CDP `Page.setWebLifecycleState frozen` **冻不住**房主快照；模拟「房主卡住」改用主线程忙等 3.5 秒。
+- Playwright 同步版 `page.route` 处理函数里 sleep 会卡死调度；模拟慢加载改用 init script 延迟 `img.src`。
+- 「96 项 regress」脚本不在本仓库（在旧工作区）；M1 起用 `tools/m1test/regress_m1.py` 等替代。
+- 本机只有 2 核 7GB：浏览器测试套件必须**顺序**跑。
+- 测试截图默认 PNG，进仓库前转 JPG（M1 的 37MB → 6.8MB）。
 
-## 9. 变更日志
+## 9. 测试工具（M1 起）
+- `tools/m1test/serve_m1.sh`：本地中继 8787 + 8091（bugfix1）/ 8092（merged_v1）/ 8093（线上 titlefx2）。
+- `repro_bugfix1.py f1…f6`（修复前后对照）、`regress_m1.py --site new|before`、`coop_matrix.py`（新/新、新/老、老/新）、`perf_bench.py`。公共函数在 `m1common.py`（含商人营业流程 `npc_open_shop` / `npc_finish`）。
+- 语法检查：`node tools/syntax_check.mjs <index.html>`。
+
+## 10. 变更日志
+- 2026-12-03 19:40 北京时间：M1 出品。`release_merged_v1`（d47c4c5f）→ `release_bugfix1`（6faa2bd2，F1–F6，22 处标记）。本机复测 133 项 0 失败（复现 59、回归 52、联机矩阵 20、性能 2），两种视口 0 pageerror。新增 `.gitignore`、`docs/bugfix1_build/`、`tools/m1test/`。**未上线、未放 /lab/。**
 - 2026-12-03 18:40 北京时间：M0 完成。新增 MEMORY.md、AGENTS.md、`tools/privacy_scan.py`；nginx 配置的域名改为占位符；`deploy.sh` 支持 `SECRETS` 和 `SRV_DOMAIN`。本机 Skill `tudou-agent-memory` 已保存。

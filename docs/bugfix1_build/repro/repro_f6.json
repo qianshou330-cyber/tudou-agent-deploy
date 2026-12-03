@@ -1,0 +1,90 @@
+{
+ "name": "repro_f6",
+ "time_bj": "2026-12-03 19:20:08",
+ "n": 5,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "before: 房主被炸倒（进入灵魂状态）",
+   "pass": true,
+   "info": {
+    "host_down": true,
+    "host": {
+     "soul": null,
+     "animfw": 190
+    },
+    "guest": {
+     "soul": null
+    }
+   }
+  },
+  {
+   "name": "f6_before: 两端 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "new: 房主被炸倒（进入灵魂状态）",
+   "pass": true,
+   "info": {
+    "host_down": true,
+    "host": {
+     "soul": 26,
+     "animfw": 216
+    },
+    "guest": {
+     "soul": 32
+    }
+   }
+  },
+  {
+   "name": "new: 两端灵魂都走新美术站立帧（soul 计数 > 0）",
+   "pass": true,
+   "info": {
+    "host_down": true,
+    "host": {
+     "soul": 26,
+     "animfw": 216
+    },
+    "guest": {
+     "soul": 32
+    }
+   }
+  },
+  {
+   "name": "f6_new: 两端 0 pageerror",
+   "pass": true,
+   "info": []
+  }
+ ],
+ "errors": {
+  "f6_before_host": [],
+  "f6_before_guest": [],
+  "f6_new_host": [],
+  "f6_new_guest": []
+ },
+ "extra": {
+  "f6_before": {
+   "host_down": true,
+   "host": {
+    "soul": null,
+    "animfw": 190
+   },
+   "guest": {
+    "soul": null
+   }
+  },
+  "f6_new": {
+   "host_down": true,
+   "host": {
+    "soul": 26,
+    "animfw": 216
+   },
+   "guest": {
+    "soul": 32
+   }
+  }
+ },
+ "sec": 31.1
+}

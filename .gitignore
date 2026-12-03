@@ -1,0 +1,14 @@
+# 中间产物：可由 tools/apply_*.py 按 md5 链重建（见 docs/bugfix1_build/README.md）
+release_cityfix/
+release_lobbyflow/
+release_lobbyflow_b/
+release_lobbyflow_c/
+release_bulletart/
+release_bulletart2/
+release_merged_v1/
+# 依赖与缓存
+node_modules/
+__pycache__/
+*.pyc
+# 测试截图原图（进仓库前转 JPG）
+docs/bugfix1_build/**/*.png

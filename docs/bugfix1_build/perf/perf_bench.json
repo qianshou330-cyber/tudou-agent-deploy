@@ -1,0 +1,74 @@
+{
+ "name": "perf_bench",
+ "time_bj": "2026-12-03 19:35:24",
+ "n": 2,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "第 15 波平均帧间隔：new 不比 before 慢 10% 以上（两轮平均）",
+   "pass": true,
+   "info": {
+    "before_avg": 66.11,
+    "new_avg": 60.77
+   }
+  },
+  {
+   "name": "slow15 冷启动到标题页：new 不比 before 慢 10% 以上",
+   "pass": true,
+   "info": {
+    "before": 27.2,
+    "new": 27.1
+   }
+  }
+ ],
+ "errors": {
+  "w15_before_0": [],
+  "w15_new_0": [],
+  "w15_before_1": [],
+  "w15_new_1": [],
+  "slow15_before": [],
+  "slow15_new": []
+ },
+ "extra": {
+  "w15_before_0": {
+   "n": 240,
+   "avg": 70.76,
+   "p50": 66.7,
+   "p95": 83.4,
+   "max": 116.6,
+   "enemies": 82
+  },
+  "w15_new_0": {
+   "n": 240,
+   "avg": 61.53,
+   "p50": 66.6,
+   "p95": 83.3,
+   "max": 100,
+   "enemies": 79
+  },
+  "w15_before_1": {
+   "n": 240,
+   "avg": 61.46,
+   "p50": 66.6,
+   "p95": 66.8,
+   "max": 100,
+   "enemies": 80
+  },
+  "w15_new_1": {
+   "n": 240,
+   "avg": 60.0,
+   "p50": 66.6,
+   "p95": 66.8,
+   "max": 100,
+   "enemies": 77
+  },
+  "slow15_before": {
+   "title_ready_s": 27.2
+  },
+  "slow15_new": {
+   "title_ready_s": 27.1
+  }
+ },
+ "sec": 185.8
+}
