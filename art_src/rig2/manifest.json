@@ -1,5 +1,5 @@
 {
-  "version": "rig2-artgate-1",
+  "version": "rig2-full-v2.1",
   "refBodyW2x": 148,
   "sheets": [
     {
@@ -8,59 +8,4089 @@
       "name": "共享身体基准",
       "raw": "raw/shared_base.jpg",
       "parts": {
-        "body":   { "layer": "body",   "crop": [260, 80, 760, 610], "anchor": [0.5, 0.52], "offset": [0, 0] },
-        "hand_l": { "layer": "hands",  "crop": [90, 595, 260, 770], "anchor": [0.5, 0.5],  "offset": [-92, 18] },
-        "hand_r": { "layer": "hands",  "crop": [770, 595, 940, 770],"anchor": [0.5, 0.5],  "offset": [92, 18] },
-        "foot_l": { "layer": "foot_l", "crop": [245, 750, 495, 945],"anchor": [0.5, 0.35], "offset": [-34, 82] },
-        "foot_r": { "layer": "foot_r", "crop": [545, 750, 800, 945],"anchor": [0.5, 0.35], "offset": [34, 82] }
+        "body": {
+          "layer": "body",
+          "crop": [
+            260,
+            80,
+            760,
+            610
+          ],
+          "anchor": [
+            0.5,
+            0.52
+          ],
+          "offset": [
+            0,
+            0
+          ]
+        },
+        "hand_l": {
+          "layer": "hands",
+          "crop": [
+            90,
+            595,
+            260,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -92,
+            18
+          ]
+        },
+        "hand_r": {
+          "layer": "hands",
+          "crop": [
+            770,
+            595,
+            940,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            92,
+            18
+          ]
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "crop": [
+            245,
+            750,
+            495,
+            945
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            80
+          ]
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "crop": [
+            545,
+            750,
+            800,
+            945
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            80
+          ]
+        }
       }
     },
     {
       "id": "balanced",
       "kind": "hero",
       "name": "全能土豆",
+      "squad": "street",
       "raw": "raw/balanced.jpg",
+      "body_from": "shared_base",
       "oneArm": false,
       "parts": {
-        "body":        { "layer": "body",       "crop": [35, 45, 358, 405],   "anchor": [0.5, 0.52], "offset": [0, 0] },
-        "hair_back":   { "layer": "hair_back",  "crop": [358, 45, 672, 405],  "anchor": [0.5, 0.45], "offset": [0, -14], "mul": 1.12 },
-        "hair_front":  { "layer": "hair_front", "crop": [672, 45, 995, 405],  "anchor": [0.5, 0.44], "offset": [0, -18], "mul": 1.10, "hollow_center": true, "hollow_x": 0.5, "hollow_y": 0.62, "open_chin_bridge": true, "chin_y": 0.72, "chin_x0": 0.27, "chin_x1": 0.73 },
-        "face_normal": { "layer": "face",       "crop": [48, 430, 222, 565],  "anchor": [0.5, 0.5],  "offset": [0, -24], "mul": 0.96 },
-        "face_hurt":   { "layer": "face",       "crop": [224, 430, 372, 565], "anchor": [0.5, 0.5],  "offset": [0, -24], "mul": 0.96 },
-        "face_crit":   { "layer": "face",       "crop": [374, 430, 532, 565], "anchor": [0.5, 0.5],  "offset": [0, -24], "mul": 0.96 },
-        "face_happy":  { "layer": "face",       "crop": [532, 430, 694, 565], "anchor": [0.5, 0.5],  "offset": [0, -24], "mul": 0.96 },
-        "face_sweat":  { "layer": "face",       "crop": [694, 430, 852, 565], "anchor": [0.5, 0.5],  "offset": [0, -24], "mul": 0.96 },
-        "face_ko":     { "layer": "face",       "crop": [852, 430, 992, 565], "anchor": [0.5, 0.5],  "offset": [0, -24], "mul": 0.96 },
-        "clothes":     { "layer": "clothes",    "crop": [94, 588, 454, 854],  "anchor": [0.5, 0.36], "offset": [0, 38],  "mul": 0.78, "trim_belly": true },
-        "badge":       { "layer": "head_acc",   "crop": [620, 650, 730, 775], "anchor": [0.5, 0.5],  "offset": [26, 48], "mul": 0.70 },
-        "hand_peace":  { "layer": "hands",      "crop": [795, 620, 935, 780], "anchor": [0.5, 0.5],  "offset": [94, -14], "mul": 0.92 },
-        "hand_l":      { "layer": "hands",      "crop": [30, 852, 165, 990],  "anchor": [0.5, 0.5],  "offset": [-90, 26], "mul": 0.90 },
-        "hand_r":      { "layer": "hands",      "crop": [390, 840, 525, 990], "anchor": [0.5, 0.5],  "offset": [90, 26],  "mul": 0.90 },
-        "foot_l":      { "layer": "foot_l",     "crop": [540, 820, 755, 990], "anchor": [0.5, 0.35], "offset": [-32, 92], "mul": 0.70 },
-        "foot_r":      { "layer": "foot_r",     "crop": [770, 820, 990, 990], "anchor": [0.5, 0.35], "offset": [32, 92],  "mul": 0.70 }
+        "body": {
+          "layer": "body",
+          "crop": [
+            35,
+            45,
+            358,
+            405
+          ],
+          "anchor": [
+            0.5,
+            0.52
+          ],
+          "offset": [
+            0,
+            0
+          ]
+        },
+        "hair_back": {
+          "layer": "hair_back",
+          "crop": [
+            358,
+            45,
+            672,
+            405
+          ],
+          "anchor": [
+            0.5,
+            0.45
+          ],
+          "offset": [
+            0,
+            -18
+          ],
+          "mul": 1.12
+        },
+        "hair_front": {
+          "layer": "hair_front",
+          "crop": [
+            672,
+            45,
+            995,
+            405
+          ],
+          "anchor": [
+            0.5,
+            0.44
+          ],
+          "offset": [
+            0,
+            -22
+          ],
+          "mul": 1.1,
+          "hollow_center": true,
+          "hollow_x": 0.5,
+          "hollow_y": 0.62,
+          "open_chin_bridge": true,
+          "chin_y": 0.72,
+          "chin_x0": 0.27,
+          "chin_x1": 0.73
+        },
+        "face_normal": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            48,
+            430,
+            222,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -30
+          ],
+          "abs_scale": 0.42
+        },
+        "face_hurt": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            224,
+            430,
+            372,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -30
+          ],
+          "abs_scale": 0.42
+        },
+        "face_crit": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            374,
+            430,
+            532,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -30
+          ],
+          "abs_scale": 0.42
+        },
+        "face_happy": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            532,
+            430,
+            694,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -30
+          ],
+          "abs_scale": 0.42
+        },
+        "face_sweat": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            694,
+            430,
+            852,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -30
+          ],
+          "abs_scale": 0.42
+        },
+        "face_ko": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            852,
+            430,
+            992,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -30
+          ],
+          "abs_scale": 0.42
+        },
+        "clothes": {
+          "layer": "clothes",
+          "source": "raw/balanced_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": true,
+          "max_sleeve_px": 18
+        },
+        "hand_peace": {
+          "layer": "hands",
+          "crop": [
+            795,
+            620,
+            935,
+            780
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            94,
+            -14
+          ],
+          "mul": 0.92
+        },
+        "hand_l": {
+          "layer": "hands",
+          "crop": [
+            30,
+            852,
+            165,
+            990
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -90,
+            22
+          ],
+          "mul": 0.9
+        },
+        "hand_r": {
+          "layer": "hands",
+          "crop": [
+            390,
+            840,
+            525,
+            990
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            90,
+            22
+          ],
+          "mul": 0.9
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            540,
+            820,
+            755,
+            990
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.32
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            770,
+            820,
+            990,
+            990
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.32
+        }
       }
     },
     {
       "id": "onearm",
       "kind": "hero",
       "name": "独臂土豆",
+      "squad": "street",
       "raw": "raw/onearm.jpg",
+      "body_from": "shared_base",
       "oneArm": true,
       "parts": {
-        "body":        { "layer": "body",       "crop": [185, 50, 500, 395],  "anchor": [0.5, 0.52], "offset": [0, 0] },
-        "hair_front":  { "layer": "hair_front", "crop": [505, 55, 835, 315],  "anchor": [0.5, 0.65], "offset": [2, -62], "mul": 1.04 },
-        "face_normal": { "layer": "face",       "crop": [25, 400, 205, 545],  "anchor": [0.5, 0.5],  "offset": [0, -28], "mul": 0.88 },
-        "face_hurt":   { "layer": "face",       "crop": [206, 400, 350, 545], "anchor": [0.5, 0.5],  "offset": [0, -28], "mul": 0.88 },
-        "face_crit":   { "layer": "face",       "crop": [352, 400, 520, 545], "anchor": [0.5, 0.5],  "offset": [0, -28], "mul": 0.88 },
-        "face_happy":  { "layer": "face",       "crop": [520, 400, 675, 545], "anchor": [0.5, 0.5],  "offset": [0, -28], "mul": 0.88 },
-        "face_sweat":  { "layer": "face",       "crop": [676, 395, 852, 545], "anchor": [0.5, 0.5],  "offset": [0, -28], "mul": 0.88 },
-        "face_ko":     { "layer": "face",       "crop": [852, 400, 998, 545], "anchor": [0.5, 0.5],  "offset": [0, -28], "mul": 0.88 },
-        "clothes":     { "layer": "clothes",    "crop": [75, 565, 405, 960],  "anchor": [0.5, 0.34], "offset": [0, 38],  "mul": 0.68, "trim_belly": true },
-        "face_acc":    { "layer": "face_acc",   "crop": [595, 605, 720, 735], "anchor": [0.5, 0.5],  "offset": [42, -2], "mul": 0.46 },
-        "bracer":      { "layer": "back",       "crop": [770, 595, 945, 750], "anchor": [0.5, 0.5],  "offset": [-64, 46], "mul": 0.48 },
-        "hand_r":      { "layer": "hands",      "crop": [410, 785, 565, 960], "anchor": [0.5, 0.5],  "offset": [90, 26], "mul": 0.82 },
-        "foot_l":      { "layer": "foot_l",     "crop": [565, 775, 782, 955], "anchor": [0.5, 0.35], "offset": [-32, 94], "mul": 0.66 },
-        "foot_r":      { "layer": "foot_r",     "crop": [782, 775, 995, 955], "anchor": [0.5, 0.35], "offset": [32, 94],  "mul": 0.66 }
+        "body": {
+          "layer": "body",
+          "crop": [
+            185,
+            50,
+            500,
+            395
+          ],
+          "anchor": [
+            0.5,
+            0.52
+          ],
+          "offset": [
+            0,
+            0
+          ]
+        },
+        "hair_front": {
+          "layer": "hair_front",
+          "crop": [
+            505,
+            55,
+            835,
+            315
+          ],
+          "anchor": [
+            0.5,
+            0.65
+          ],
+          "offset": [
+            2,
+            -64
+          ],
+          "mul": 1.04
+        },
+        "face_normal": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            25,
+            400,
+            205,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.4
+        },
+        "face_hurt": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            206,
+            400,
+            350,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.4
+        },
+        "face_crit": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            352,
+            400,
+            520,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.4
+        },
+        "face_happy": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            520,
+            400,
+            675,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.4
+        },
+        "face_sweat": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            676,
+            395,
+            852,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.4
+        },
+        "face_ko": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            852,
+            400,
+            998,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.4
+        },
+        "clothes": {
+          "layer": "clothes",
+          "source": "raw/onearm_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": false
+        },
+        "face_acc": {
+          "layer": "face_acc",
+          "crop": [
+            595,
+            605,
+            720,
+            735
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            42,
+            -16
+          ],
+          "mul": 0.44
+        },
+        "bracer": {
+          "layer": "back",
+          "crop": [
+            770,
+            595,
+            945,
+            750
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -64,
+            40
+          ],
+          "mul": 0.46
+        },
+        "hand_r": {
+          "layer": "hands",
+          "crop": [
+            410,
+            785,
+            565,
+            960
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            90,
+            22
+          ],
+          "mul": 0.82
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "crop": [
+            565,
+            775,
+            782,
+            955
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            82
+          ],
+          "mul": 0.64
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "crop": [
+            782,
+            775,
+            995,
+            955
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            82
+          ],
+          "mul": 0.64
+        }
+      }
+    },
+    {
+      "id": "brawler",
+      "kind": "hero",
+      "name": "狂战土豆",
+      "squad": "street",
+      "raw": "raw/shared_base.jpg",
+      "body_from": "shared_base",
+      "oneArm": false,
+      "parts": {
+        "hair_front": {
+          "layer": "hair_front",
+          "source": "raw/sheet_h1_street_hair.jpg",
+          "crop": [
+            10,
+            38,
+            342,
+            342
+          ],
+          "anchor": [
+            0.5,
+            0.62
+          ],
+          "offset": [
+            0,
+            -68
+          ],
+          "abs_scale": 0.45,
+          "hollow_center": true,
+          "hollow_x": 0.5,
+          "hollow_y": 0.72,
+          "open_chin_bridge": true,
+          "chin_y": 0.76,
+          "chin_x0": 0.14,
+          "chin_x1": 0.86
+        },
+        "face_normal": {
+          "layer": "face",
+          "source": "raw/sheet_extra_faces.jpg",
+          "crop": [
+            270,
+            82,
+            514,
+            294
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -40
+          ],
+          "abs_scale": 0.25
+        },
+        "face_hurt": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            206,
+            400,
+            350,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -40
+          ],
+          "abs_scale": 0.36
+        },
+        "face_crit": {
+          "layer": "face",
+          "source": "raw/sheet_extra_faces.jpg",
+          "crop": [
+            510,
+            94,
+            758,
+            306
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -40
+          ],
+          "abs_scale": 0.25
+        },
+        "face_happy": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            520,
+            400,
+            675,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -40
+          ],
+          "abs_scale": 0.36
+        },
+        "face_sweat": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            676,
+            395,
+            852,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -40
+          ],
+          "abs_scale": 0.36
+        },
+        "face_ko": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            852,
+            400,
+            998,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -40
+          ],
+          "abs_scale": 0.36
+        },
+        "clothes": {
+          "layer": "clothes",
+          "source": "raw/brawler_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": true,
+          "max_sleeve_px": 16
+        },
+        "hand_l": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            90,
+            595,
+            260,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "hand_r": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            770,
+            595,
+            940,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            518,
+            546,
+            762,
+            758
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.28,
+          "flip_x": false
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            518,
+            546,
+            762,
+            758
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.28,
+          "flip_x": true
+        }
+      }
+    },
+    {
+      "id": "ranger",
+      "kind": "hero",
+      "name": "神枪土豆",
+      "squad": "street",
+      "raw": "raw/shared_base.jpg",
+      "body_from": "shared_base",
+      "oneArm": false,
+      "parts": {
+        "hair_back": {
+          "layer": "hair_back",
+          "source": "raw/sheet_h1_street_hair.jpg",
+          "crop": [
+            694,
+            18,
+            1014,
+            402
+          ],
+          "anchor": [
+            0.5,
+            0.46
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.52
+        },
+        "hair_front": {
+          "layer": "hair_front",
+          "source": "raw/sheet_h1_street_hair.jpg",
+          "crop": [
+            362,
+            18,
+            682,
+            498
+          ],
+          "anchor": [
+            0.5,
+            0.42
+          ],
+          "offset": [
+            0,
+            -48
+          ],
+          "abs_scale": 0.49,
+          "hollow_center": true,
+          "hollow_x": 0.5,
+          "hollow_y": 0.5,
+          "open_chin_bridge": true,
+          "chin_y": 0.54,
+          "chin_x0": 0.28,
+          "chin_x1": 0.72
+        },
+        "head_acc": {
+          "layer": "head_acc",
+          "source": "raw/sheet_h1_street_hair.jpg",
+          "crop": [
+            38,
+            362,
+            306,
+            486
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -76
+          ],
+          "abs_scale": 0.34
+        },
+        "face_normal": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            25,
+            400,
+            205,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -38
+          ],
+          "abs_scale": 0.36
+        },
+        "face_hurt": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            206,
+            400,
+            350,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -38
+          ],
+          "abs_scale": 0.36
+        },
+        "face_crit": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            352,
+            400,
+            520,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -38
+          ],
+          "abs_scale": 0.36
+        },
+        "face_happy": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            520,
+            400,
+            675,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -38
+          ],
+          "abs_scale": 0.36
+        },
+        "face_sweat": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            676,
+            395,
+            852,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -38
+          ],
+          "abs_scale": 0.36
+        },
+        "face_ko": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            852,
+            400,
+            998,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -38
+          ],
+          "abs_scale": 0.36
+        },
+        "clothes": {
+          "layer": "clothes",
+          "source": "raw/ranger_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": false
+        },
+        "hand_l": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            90,
+            595,
+            260,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "hand_r": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            770,
+            595,
+            940,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            518,
+            546,
+            762,
+            758
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.28,
+          "flip_x": false
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            518,
+            546,
+            762,
+            758
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.28,
+          "flip_x": true
+        }
+      }
+    },
+    {
+      "id": "vampire",
+      "kind": "hero",
+      "name": "吸血鬼土豆",
+      "squad": "street",
+      "defaultSkin": "vampire",
+      "raw": "raw/shared_base.jpg",
+      "body_from": "shared_base",
+      "oneArm": false,
+      "parts": {
+        "hair_back": {
+          "layer": "hair_back",
+          "source": "raw/sheet_h1_street_hair.jpg",
+          "crop": [
+            290,
+            520,
+            538,
+            890
+          ],
+          "anchor": [
+            0.5,
+            0.44
+          ],
+          "offset": [
+            0,
+            -38
+          ],
+          "abs_scale": 0.62
+        },
+        "hair_front": {
+          "layer": "hair_front",
+          "source": "raw/sheet_h1_street_hair.jpg",
+          "crop": [
+            8,
+            520,
+            288,
+            890
+          ],
+          "anchor": [
+            0.5,
+            0.44
+          ],
+          "offset": [
+            0,
+            -46
+          ],
+          "abs_scale": 0.54,
+          "hollow_center": true,
+          "hollow_x": 0.5,
+          "hollow_y": 0.58,
+          "open_chin_bridge": true,
+          "chin_y": 0.6,
+          "chin_x0": 0.26,
+          "chin_x1": 0.74
+        },
+        "face_normal": {
+          "layer": "face",
+          "source": "raw/sheet_extra_faces.jpg",
+          "crop": [
+            14,
+            70,
+            278,
+            274
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -36
+          ],
+          "abs_scale": 0.27
+        },
+        "face_hurt": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            206,
+            400,
+            350,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -36
+          ],
+          "abs_scale": 0.38
+        },
+        "face_crit": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            352,
+            400,
+            520,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -36
+          ],
+          "abs_scale": 0.38
+        },
+        "face_happy": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            520,
+            400,
+            675,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -36
+          ],
+          "abs_scale": 0.38
+        },
+        "face_sweat": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            676,
+            395,
+            852,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -36
+          ],
+          "abs_scale": 0.38
+        },
+        "face_ko": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            852,
+            400,
+            998,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -36
+          ],
+          "abs_scale": 0.38
+        },
+        "clothes": {
+          "layer": "clothes",
+          "source": "raw/vampire_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": false
+        },
+        "hand_l": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            90,
+            595,
+            260,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "hand_r": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            770,
+            595,
+            940,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            778,
+            518,
+            1014,
+            762
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.27,
+          "flip_x": false
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            778,
+            518,
+            1014,
+            762
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.27,
+          "flip_x": true
+        }
+      }
+    },
+    {
+      "id": "detective",
+      "kind": "hero",
+      "name": "名侦探土豆",
+      "squad": "street",
+      "raw": "raw/shared_base.jpg",
+      "body_from": "shared_base",
+      "oneArm": false,
+      "parts": {
+        "hair_front": {
+          "layer": "hair_front",
+          "source": "raw/sheet_h1_street_hair.jpg",
+          "crop": [
+            538,
+            560,
+            776,
+            845
+          ],
+          "anchor": [
+            0.5,
+            0.62
+          ],
+          "offset": [
+            0,
+            -72
+          ],
+          "abs_scale": 0.58
+        },
+        "face_normal": {
+          "layer": "face",
+          "source": "raw/sheet_extra_faces.jpg",
+          "crop": [
+            760,
+            378,
+            1000,
+            642
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.28
+        },
+        "face_hurt": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            206,
+            400,
+            350,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.38
+        },
+        "face_crit": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            352,
+            400,
+            520,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.38
+        },
+        "face_happy": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            520,
+            400,
+            675,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.38
+        },
+        "face_sweat": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            676,
+            395,
+            852,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.38
+        },
+        "face_ko": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            852,
+            400,
+            998,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.38
+        },
+        "clothes": {
+          "layer": "clothes",
+          "source": "raw/detective_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": false
+        },
+        "hand_l": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            90,
+            595,
+            260,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "hand_r": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            770,
+            595,
+            940,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            245,
+            750,
+            495,
+            945
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.28
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            545,
+            750,
+            800,
+            945
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.28
+        }
+      }
+    },
+    {
+      "id": "shopkeeper",
+      "kind": "hero",
+      "name": "掌柜土豆",
+      "squad": "street",
+      "raw": "raw/shared_base.jpg",
+      "body_from": "shared_base",
+      "oneArm": false,
+      "parts": {
+        "hair_front": {
+          "layer": "hair_front",
+          "source": "raw/sheet_h1_street_hair.jpg",
+          "crop": [
+            780,
+            550,
+            1016,
+            845
+          ],
+          "anchor": [
+            0.5,
+            0.56
+          ],
+          "offset": [
+            0,
+            -68
+          ],
+          "abs_scale": 0.57
+        },
+        "face_normal": {
+          "layer": "face",
+          "source": "raw/sheet_extra_faces.jpg",
+          "crop": [
+            754,
+            78,
+            1024,
+            298
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.28
+        },
+        "face_hurt": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            206,
+            400,
+            350,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.38
+        },
+        "face_crit": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            352,
+            400,
+            520,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.38
+        },
+        "face_happy": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            520,
+            400,
+            675,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.38
+        },
+        "face_sweat": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            676,
+            395,
+            852,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.38
+        },
+        "face_ko": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            852,
+            400,
+            998,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.38
+        },
+        "clothes": {
+          "layer": "clothes",
+          "source": "raw/shopkeeper_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": false
+        },
+        "coin_prop": {
+          "layer": "head_acc",
+          "source": "raw/sheet_h2_hats_merchant.jpg",
+          "crop": [
+            774,
+            778,
+            1014,
+            1014
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            74,
+            -46
+          ],
+          "abs_scale": 0.17
+        },
+        "hand_l": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            90,
+            595,
+            260,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "hand_r": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            770,
+            595,
+            940,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            540,
+            820,
+            755,
+            990
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.32
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            770,
+            820,
+            990,
+            990
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.32
+        }
+      }
+    },
+    {
+      "id": "orchard",
+      "kind": "hero",
+      "name": "果农土豆",
+      "squad": "street",
+      "raw": "raw/shared_base.jpg",
+      "body_from": "shared_base",
+      "oneArm": false,
+      "parts": {
+        "hair_front": {
+          "layer": "hair_front",
+          "source": "raw/sheet_h2_hats_merchant.jpg",
+          "crop": [
+            14,
+            46,
+            342,
+            302
+          ],
+          "anchor": [
+            0.5,
+            0.62
+          ],
+          "offset": [
+            0,
+            -66
+          ],
+          "abs_scale": 0.48,
+          "hollow_bottom_oval": true,
+          "oval_cy": 0.86,
+          "oval_rx": 0.44,
+          "oval_ry": 0.46
+        },
+        "head_acc": {
+          "layer": "head_acc",
+          "source": "raw/sheet_h2_hats_merchant.jpg",
+          "crop": [
+            398,
+            94,
+            626,
+            266
+          ],
+          "anchor": [
+            0.5,
+            0.92
+          ],
+          "offset": [
+            0,
+            -90
+          ],
+          "abs_scale": 0.28
+        },
+        "face_normal": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            25,
+            400,
+            205,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.39
+        },
+        "face_hurt": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            206,
+            400,
+            350,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.39
+        },
+        "face_crit": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            352,
+            400,
+            520,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.39
+        },
+        "face_happy": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            520,
+            400,
+            675,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.39
+        },
+        "face_sweat": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            676,
+            395,
+            852,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.39
+        },
+        "face_ko": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            852,
+            400,
+            998,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.39
+        },
+        "clothes": {
+          "layer": "clothes",
+          "source": "raw/orchard_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": false
+        },
+        "hand_l": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            90,
+            595,
+            260,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "hand_r": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            770,
+            595,
+            940,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            245,
+            750,
+            495,
+            945
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.28
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            545,
+            750,
+            800,
+            945
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.28
+        }
+      }
+    },
+    {
+      "id": "demoman",
+      "kind": "hero",
+      "name": "爆破土豆",
+      "squad": "street",
+      "raw": "raw/shared_base.jpg",
+      "body_from": "shared_base",
+      "oneArm": false,
+      "parts": {
+        "hair_front": {
+          "layer": "hair_front",
+          "source": "raw/sheet_h2_hats_merchant.jpg",
+          "crop": [
+            702,
+            46,
+            1002,
+            240
+          ],
+          "anchor": [
+            0.5,
+            0.68
+          ],
+          "offset": [
+            0,
+            -76
+          ],
+          "abs_scale": 0.5
+        },
+        "face_normal": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            25,
+            400,
+            205,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.38
+        },
+        "face_hurt": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            206,
+            400,
+            350,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.38
+        },
+        "face_crit": {
+          "layer": "face",
+          "source": "raw/sheet_extra_faces.jpg",
+          "crop": [
+            510,
+            94,
+            758,
+            306
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.26
+        },
+        "face_happy": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            520,
+            400,
+            675,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.38
+        },
+        "face_sweat": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            676,
+            395,
+            852,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.38
+        },
+        "face_ko": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            852,
+            400,
+            998,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.38
+        },
+        "clothes": {
+          "layer": "clothes",
+          "source": "raw/demoman_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": false
+        },
+        "hand_l": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            90,
+            595,
+            260,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "hand_r": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            770,
+            595,
+            940,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            262,
+            518,
+            506,
+            762
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.27,
+          "flip_x": false
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            262,
+            518,
+            506,
+            762
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.27,
+          "flip_x": true
+        }
+      }
+    },
+    {
+      "id": "ironhead",
+      "kind": "hero",
+      "name": "铁头土豆",
+      "squad": "street",
+      "raw": "raw/shared_base.jpg",
+      "body_from": "shared_base",
+      "oneArm": false,
+      "parts": {
+        "hair_front": {
+          "layer": "hair_front",
+          "source": "raw/sheet_h2_hats_merchant.jpg",
+          "crop": [
+            702,
+            338,
+            1002,
+            554
+          ],
+          "anchor": [
+            0.5,
+            0.72
+          ],
+          "offset": [
+            0,
+            -78
+          ],
+          "abs_scale": 0.5
+        },
+        "face_normal": {
+          "layer": "face",
+          "source": "raw/sheet_extra_faces.jpg",
+          "crop": [
+            270,
+            82,
+            514,
+            294
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -44
+          ],
+          "abs_scale": 0.23
+        },
+        "face_hurt": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            206,
+            400,
+            350,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -44
+          ],
+          "abs_scale": 0.34
+        },
+        "face_crit": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            352,
+            400,
+            520,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -44
+          ],
+          "abs_scale": 0.34
+        },
+        "face_happy": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            520,
+            400,
+            675,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -44
+          ],
+          "abs_scale": 0.34
+        },
+        "face_sweat": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            676,
+            395,
+            852,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -44
+          ],
+          "abs_scale": 0.34
+        },
+        "face_ko": {
+          "layer": "face",
+          "source": "raw/onearm.jpg",
+          "crop": [
+            852,
+            400,
+            998,
+            545
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -44
+          ],
+          "abs_scale": 0.34
+        },
+        "clothes": {
+          "layer": "clothes",
+          "source": "raw/ironhead_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": true,
+          "max_sleeve_px": 16
+        },
+        "hand_l": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            90,
+            595,
+            260,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "hand_r": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            770,
+            595,
+            940,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            262,
+            518,
+            506,
+            762
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.27,
+          "flip_x": false
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            262,
+            518,
+            506,
+            762
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.27,
+          "flip_x": true
+        }
+      }
+    },
+    {
+      "id": "engineer",
+      "kind": "hero",
+      "name": "机械土豆",
+      "squad": "iceblue",
+      "raw": "raw/shared_base.jpg",
+      "body_from": "shared_base",
+      "oneArm": false,
+      "parts": {
+        "hair_back": {
+          "layer": "hair_back",
+          "source": "raw/sheet_h3_iceblue_pets.jpg",
+          "crop": [
+            266,
+            36,
+            594,
+            298
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -44
+          ],
+          "abs_scale": 0.6
+        },
+        "hair_front": {
+          "layer": "hair_front",
+          "source": "raw/sheet_h3_iceblue_pets.jpg",
+          "crop": [
+            4,
+            30,
+            266,
+            298
+          ],
+          "anchor": [
+            0.5,
+            0.52
+          ],
+          "offset": [
+            0,
+            -54
+          ],
+          "abs_scale": 0.6,
+          "hollow_center": true,
+          "hollow_x": 0.5,
+          "hollow_y": 0.66,
+          "open_chin_bridge": true,
+          "chin_y": 0.72,
+          "chin_x0": 0.22,
+          "chin_x1": 0.78
+        },
+        "head_acc": {
+          "layer": "head_acc",
+          "source": "raw/sheet_h3_iceblue_pets.jpg",
+          "crop": [
+            574,
+            294,
+            750,
+            514
+          ],
+          "anchor": [
+            0.5,
+            0.86
+          ],
+          "offset": [
+            2,
+            -84
+          ],
+          "abs_scale": 0.34
+        },
+        "face_normal": {
+          "layer": "face",
+          "source": "raw/sheet_extra_faces.jpg",
+          "crop": [
+            278,
+            378,
+            520,
+            642
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -39
+          ],
+          "abs_scale": 0.23
+        },
+        "face_hurt": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            224,
+            430,
+            372,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -39
+          ],
+          "abs_scale": 0.38
+        },
+        "face_crit": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            374,
+            430,
+            532,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -39
+          ],
+          "abs_scale": 0.38
+        },
+        "face_happy": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            532,
+            430,
+            694,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -39
+          ],
+          "abs_scale": 0.38
+        },
+        "face_sweat": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            694,
+            430,
+            852,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -39
+          ],
+          "abs_scale": 0.38
+        },
+        "face_ko": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            852,
+            430,
+            992,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -39
+          ],
+          "abs_scale": 0.38
+        },
+        "clothes": {
+          "layer": "clothes",
+          "source": "raw/engineer_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": true,
+          "max_sleeve_px": 18
+        },
+        "hand_l": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            90,
+            595,
+            260,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "hand_r": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            770,
+            595,
+            940,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            10,
+            518,
+            242,
+            762
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.26,
+          "flip_x": false
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            10,
+            518,
+            242,
+            762
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.26,
+          "flip_x": true
+        }
+      }
+    },
+    {
+      "id": "turretbro",
+      "kind": "hero",
+      "name": "站桩土豆",
+      "squad": "iceblue",
+      "raw": "raw/shared_base.jpg",
+      "body_from": "shared_base",
+      "oneArm": false,
+      "parts": {
+        "hair_back": {
+          "layer": "hair_back",
+          "source": "raw/sheet_h3_iceblue_pets.jpg",
+          "crop": [
+            6,
+            510,
+            270,
+            978
+          ],
+          "anchor": [
+            0.5,
+            0.42
+          ],
+          "offset": [
+            0,
+            -14
+          ],
+          "abs_scale": 0.47
+        },
+        "hair_front": {
+          "layer": "hair_front",
+          "source": "raw/sheet_h3_iceblue_pets.jpg",
+          "crop": [
+            758,
+            26,
+            1024,
+            502
+          ],
+          "anchor": [
+            0.5,
+            0.42
+          ],
+          "offset": [
+            0,
+            -16
+          ],
+          "abs_scale": 0.47,
+          "hollow_center": true,
+          "hollow_x": 0.5,
+          "hollow_y": 0.38,
+          "open_chin_bridge": true,
+          "chin_y": 0.44,
+          "chin_x0": 0.25,
+          "chin_x1": 0.75
+        },
+        "head_acc": {
+          "layer": "head_acc",
+          "source": "raw/sheet_h3_iceblue_pets.jpg",
+          "crop": [
+            314,
+            518,
+            486,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.8
+          ],
+          "offset": [
+            82,
+            -32
+          ],
+          "abs_scale": 0.34
+        },
+        "face_normal": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            48,
+            430,
+            222,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.39
+        },
+        "face_hurt": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            224,
+            430,
+            372,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.39
+        },
+        "face_crit": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            374,
+            430,
+            532,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.39
+        },
+        "face_happy": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            532,
+            430,
+            694,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.39
+        },
+        "face_sweat": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            694,
+            430,
+            852,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.39
+        },
+        "face_ko": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            852,
+            430,
+            992,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -32
+          ],
+          "abs_scale": 0.39
+        },
+        "clothes": {
+          "layer": "clothes",
+          "source": "raw/turretbro_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": true,
+          "max_sleeve_px": 15
+        },
+        "hand_l": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            90,
+            595,
+            260,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "hand_r": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            770,
+            595,
+            940,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            10,
+            518,
+            242,
+            762
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.26,
+          "flip_x": false
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            10,
+            518,
+            242,
+            762
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.26,
+          "flip_x": true
+        }
+      }
+    },
+    {
+      "id": "pacifist",
+      "kind": "hero",
+      "name": "和平土豆",
+      "squad": "iceblue",
+      "raw": "raw/shared_base.jpg",
+      "body_from": "shared_base",
+      "oneArm": false,
+      "parts": {
+        "hair_front": {
+          "layer": "hair_front",
+          "source": "raw/sheet_h3_iceblue_pets.jpg",
+          "crop": [
+            530,
+            510,
+            774,
+            774
+          ],
+          "anchor": [
+            0.5,
+            0.54
+          ],
+          "offset": [
+            0,
+            -52
+          ],
+          "abs_scale": 0.62,
+          "hollow_center": true,
+          "hollow_x": 0.5,
+          "hollow_y": 0.62,
+          "open_chin_bridge": true,
+          "chin_y": 0.68,
+          "chin_x0": 0.16,
+          "chin_x1": 0.84
+        },
+        "head_acc": {
+          "layer": "head_acc",
+          "source": "raw/sheet_h3_iceblue_pets.jpg",
+          "crop": [
+            794,
+            598,
+            994,
+            754
+          ],
+          "anchor": [
+            0.5,
+            0.7
+          ],
+          "offset": [
+            -68,
+            -24
+          ],
+          "abs_scale": 0.34
+        },
+        "face_normal": {
+          "layer": "face",
+          "source": "raw/sheet_extra_faces.jpg",
+          "crop": [
+            28,
+            378,
+            268,
+            642
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -33
+          ],
+          "abs_scale": 0.26
+        },
+        "face_hurt": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            224,
+            430,
+            372,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -33
+          ],
+          "abs_scale": 0.38
+        },
+        "face_crit": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            374,
+            430,
+            532,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -33
+          ],
+          "abs_scale": 0.38
+        },
+        "face_happy": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            532,
+            430,
+            694,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -33
+          ],
+          "abs_scale": 0.38
+        },
+        "face_sweat": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            694,
+            430,
+            852,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -33
+          ],
+          "abs_scale": 0.38
+        },
+        "face_ko": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            852,
+            430,
+            992,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -33
+          ],
+          "abs_scale": 0.38
+        },
+        "clothes": {
+          "layer": "clothes",
+          "source": "raw/pacifist_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": false
+        },
+        "hand_l": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            90,
+            595,
+            260,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "hand_r": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            770,
+            595,
+            940,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            10,
+            518,
+            242,
+            762
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.26,
+          "flip_x": false
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            10,
+            518,
+            242,
+            762
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.26,
+          "flip_x": true
+        }
+      }
+    },
+    {
+      "id": "sprout",
+      "kind": "hero",
+      "name": "豆苗土豆",
+      "squad": "iceblue",
+      "raw": "raw/shared_base.jpg",
+      "body_from": "shared_base",
+      "oneArm": false,
+      "parts": {
+        "hair_back": {
+          "layer": "hair_back",
+          "source": "raw/sheet_h3_iceblue_pets.jpg",
+          "crop": [
+            6,
+            510,
+            270,
+            978
+          ],
+          "anchor": [
+            0.5,
+            0.42
+          ],
+          "offset": [
+            0,
+            -14
+          ],
+          "abs_scale": 0.47
+        },
+        "hair_front": {
+          "layer": "hair_front",
+          "source": "raw/sheet_h3_iceblue_pets.jpg",
+          "crop": [
+            758,
+            26,
+            1024,
+            502
+          ],
+          "anchor": [
+            0.5,
+            0.42
+          ],
+          "offset": [
+            0,
+            -16
+          ],
+          "abs_scale": 0.47,
+          "hollow_center": true,
+          "hollow_x": 0.5,
+          "hollow_y": 0.38,
+          "open_chin_bridge": true,
+          "chin_y": 0.44,
+          "chin_x0": 0.25,
+          "chin_x1": 0.75
+        },
+        "head_acc": {
+          "layer": "head_acc",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            766,
+            10,
+            1024,
+            386
+          ],
+          "anchor": [
+            0.5,
+            0.94
+          ],
+          "offset": [
+            0,
+            -82
+          ],
+          "abs_scale": 0.25
+        },
+        "face_normal": {
+          "layer": "face",
+          "source": "raw/sheet_extra_faces.jpg",
+          "crop": [
+            278,
+            378,
+            520,
+            642
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -38
+          ],
+          "abs_scale": 0.23
+        },
+        "face_hurt": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            224,
+            430,
+            372,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -38
+          ],
+          "abs_scale": 0.38
+        },
+        "face_crit": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            374,
+            430,
+            532,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -38
+          ],
+          "abs_scale": 0.38
+        },
+        "face_happy": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            532,
+            430,
+            694,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -38
+          ],
+          "abs_scale": 0.38
+        },
+        "face_sweat": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            694,
+            430,
+            852,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -38
+          ],
+          "abs_scale": 0.38
+        },
+        "face_ko": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            852,
+            430,
+            992,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -38
+          ],
+          "abs_scale": 0.38
+        },
+        "clothes": {
+          "layer": "clothes",
+          "source": "raw/sprout_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": false
+        },
+        "hand_l": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            90,
+            595,
+            260,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "hand_r": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            770,
+            595,
+            940,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            10,
+            518,
+            242,
+            762
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.27,
+          "flip_x": false
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            10,
+            518,
+            242,
+            762
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.27,
+          "flip_x": true
+        }
+      }
+    },
+    {
+      "id": "loudmouth",
+      "kind": "hero",
+      "name": "大嗓门土豆",
+      "squad": "iceblue",
+      "raw": "raw/shared_base.jpg",
+      "body_from": "shared_base",
+      "oneArm": false,
+      "parts": {
+        "hair_back": {
+          "layer": "hair_back",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            306,
+            14,
+            574,
+            418
+          ],
+          "anchor": [
+            0.25,
+            0.3
+          ],
+          "offset": [
+            48,
+            -68
+          ],
+          "abs_scale": 0.35
+        },
+        "hair_front": {
+          "layer": "hair_front",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            0,
+            42,
+            294,
+            406
+          ],
+          "anchor": [
+            0.5,
+            0.58
+          ],
+          "offset": [
+            0,
+            -68
+          ],
+          "abs_scale": 0.53,
+          "hollow_center": true,
+          "hollow_x": 0.5,
+          "hollow_y": 0.68,
+          "open_chin_bridge": true,
+          "chin_y": 0.75,
+          "chin_x0": 0.2,
+          "chin_x1": 0.8
+        },
+        "head_acc": {
+          "layer": "head_acc",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            566,
+            202,
+            766,
+            382
+          ],
+          "anchor": [
+            0.5,
+            0.85
+          ],
+          "offset": [
+            -30,
+            -90
+          ],
+          "abs_scale": 0.32
+        },
+        "face_normal": {
+          "layer": "face",
+          "source": "raw/sheet_extra_faces.jpg",
+          "crop": [
+            278,
+            378,
+            520,
+            642
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -36
+          ],
+          "abs_scale": 0.23
+        },
+        "face_hurt": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            224,
+            430,
+            372,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -36
+          ],
+          "abs_scale": 0.38
+        },
+        "face_crit": {
+          "layer": "face",
+          "source": "raw/sheet_extra_faces.jpg",
+          "crop": [
+            520,
+            378,
+            762,
+            642
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -36
+          ],
+          "abs_scale": 0.23
+        },
+        "face_happy": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            532,
+            430,
+            694,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -36
+          ],
+          "abs_scale": 0.38
+        },
+        "face_sweat": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            694,
+            430,
+            852,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -36
+          ],
+          "abs_scale": 0.38
+        },
+        "face_ko": {
+          "layer": "face",
+          "source": "raw/balanced.jpg",
+          "crop": [
+            852,
+            430,
+            992,
+            565
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -36
+          ],
+          "abs_scale": 0.38
+        },
+        "clothes": {
+          "layer": "clothes",
+          "source": "raw/loudmouth_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": false
+        },
+        "hand_l": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            90,
+            595,
+            260,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "hand_r": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            770,
+            595,
+            940,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            518,
+            546,
+            762,
+            758
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.27,
+          "flip_x": false
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "source": "raw/sheet_h4_loud_shoes.jpg",
+          "crop": [
+            518,
+            546,
+            762,
+            758
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.27,
+          "flip_x": true
+        }
+      }
+    },
+    {
+      "id": "merchant",
+      "kind": "npc",
+      "name": "波间商人",
+      "squad": "npc",
+      "raw": "raw/shared_base.jpg",
+      "body_from": "shared_base",
+      "oneArm": false,
+      "parts": {
+        "back": {
+          "layer": "back",
+          "source": "raw/sheet_h2_hats_merchant.jpg",
+          "crop": [
+            354,
+            410,
+            674,
+            738
+          ],
+          "anchor": [
+            0.5,
+            0.55
+          ],
+          "offset": [
+            0,
+            -6
+          ],
+          "abs_scale": 0.58
+        },
+        "face_normal": {
+          "layer": "face",
+          "source": "raw/sheet_extra_faces.jpg",
+          "crop": [
+            278,
+            730,
+            512,
+            968
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.3
+        },
+        "face_happy": {
+          "layer": "face",
+          "source": "raw/sheet_extra_faces.jpg",
+          "crop": [
+            28,
+            730,
+            268,
+            968
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.3
+        },
+        "face_acc": {
+          "layer": "face_acc",
+          "source": "raw/sheet_h2_hats_merchant.jpg",
+          "crop": [
+            0,
+            810,
+            250,
+            982
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -28
+          ],
+          "abs_scale": 0.44
+        },
+        "clothes": {
+          "layer": "clothes",
+          "source": "raw/merchant_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": false
+        },
+        "hand_l": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            90,
+            595,
+            260,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "hand_r": {
+          "layer": "hands",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            770,
+            595,
+            940,
+            770
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            90,
+            22
+          ],
+          "abs_scale": 0.34
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            245,
+            750,
+            495,
+            945
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.28
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "source": "raw/shared_base.jpg",
+          "crop": [
+            545,
+            750,
+            800,
+            945
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.28
+        }
       }
     },
     {
@@ -70,16 +4100,836 @@
       "raw": "raw/chaser.jpg",
       "oneArm": false,
       "parts": {
-        "body":        { "layer": "body",     "crop": [55, 55, 380, 400],   "anchor": [0.5, 0.52], "offset": [0, 0] },
-        "head_acc":    { "layer": "head_acc", "crop": [405, 100, 710, 335], "anchor": [0.5, 0.68], "offset": [0, -54], "mul": 1.05 },
-        "back":        { "layer": "back",     "crop": [790, 150, 975, 340], "anchor": [0.25, 0.5], "offset": [52, -8], "mul": 1.00 },
-        "face_normal": { "layer": "face",     "crop": [105, 485, 345, 675], "anchor": [0.5, 0.5],  "offset": [0, -10], "mul": 0.90 },
-        "face_hurt":   { "layer": "face",     "crop": [435, 485, 665, 675], "anchor": [0.5, 0.5],  "offset": [0, -10], "mul": 0.90 },
-        "face_ko":     { "layer": "face",     "crop": [730, 485, 950, 675], "anchor": [0.5, 0.5],  "offset": [0, -10], "mul": 0.90 },
-        "hand_l":      { "layer": "hands",    "crop": [115, 755, 290, 935], "anchor": [0.5, 0.5],  "offset": [-84, 18], "mul": 0.78 },
-        "hand_r":      { "layer": "hands",    "crop": [325, 755, 495, 935], "anchor": [0.5, 0.5],  "offset": [84, 18],  "mul": 0.78 },
-        "foot_l":      { "layer": "foot_l",   "crop": [565, 770, 725, 925], "anchor": [0.5, 0.3],  "offset": [-32, 86], "mul": 0.80 },
-        "foot_r":      { "layer": "foot_r",   "crop": [770, 770, 925, 925], "anchor": [0.5, 0.3],  "offset": [32, 86],  "mul": 0.80 }
+        "body": {
+          "layer": "body",
+          "crop": [
+            55,
+            55,
+            380,
+            400
+          ],
+          "anchor": [
+            0.5,
+            0.52
+          ],
+          "offset": [
+            0,
+            0
+          ]
+        },
+        "head_acc": {
+          "layer": "head_acc",
+          "crop": [
+            405,
+            100,
+            710,
+            335
+          ],
+          "anchor": [
+            0.5,
+            0.68
+          ],
+          "offset": [
+            0,
+            -54
+          ],
+          "mul": 1.05
+        },
+        "back": {
+          "layer": "back",
+          "crop": [
+            790,
+            150,
+            975,
+            340
+          ],
+          "anchor": [
+            0.25,
+            0.5
+          ],
+          "offset": [
+            52,
+            -8
+          ],
+          "mul": 1.0
+        },
+        "face_normal": {
+          "layer": "face",
+          "crop": [
+            105,
+            485,
+            345,
+            675
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -10
+          ],
+          "mul": 0.9
+        },
+        "face_hurt": {
+          "layer": "face",
+          "crop": [
+            435,
+            485,
+            665,
+            675
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -10
+          ],
+          "mul": 0.9
+        },
+        "face_ko": {
+          "layer": "face",
+          "crop": [
+            730,
+            485,
+            950,
+            675
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -10
+          ],
+          "mul": 0.9
+        },
+        "hand_l": {
+          "layer": "hands",
+          "crop": [
+            115,
+            755,
+            290,
+            935
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -84,
+            18
+          ],
+          "mul": 0.78
+        },
+        "hand_r": {
+          "layer": "hands",
+          "crop": [
+            325,
+            755,
+            495,
+            935
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            84,
+            18
+          ],
+          "mul": 0.78
+        },
+        "foot_l": {
+          "layer": "foot_l",
+          "crop": [
+            565,
+            770,
+            725,
+            925
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ],
+          "offset": [
+            -30,
+            82
+          ],
+          "mul": 0.8
+        },
+        "foot_r": {
+          "layer": "foot_r",
+          "crop": [
+            770,
+            770,
+            925,
+            925
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ],
+          "offset": [
+            30,
+            82
+          ],
+          "mul": 0.8
+        }
+      }
+    },
+    {
+      "id": "cny_cosmetics",
+      "kind": "overlay",
+      "name": "2027羊年新春皮肤部件",
+      "raw": "raw/sheet_c1_cny_skins.jpg",
+      "body_from": "shared_base",
+      "parts": {
+        "cny_sheep_hat": {
+          "layer": "head_acc",
+          "source": "raw/sheet_c1_cny_skins.jpg",
+          "crop": [
+            18,
+            70,
+            474,
+            350
+          ],
+          "anchor": [
+            0.5,
+            0.66
+          ],
+          "offset": [
+            0,
+            -76
+          ],
+          "abs_scale": 0.38
+        },
+        "cny_lion_hat": {
+          "layer": "head_acc",
+          "source": "raw/sheet_c1_cny_skins.jpg",
+          "crop": [
+            538,
+            34,
+            966,
+            354
+          ],
+          "anchor": [
+            0.5,
+            0.68
+          ],
+          "offset": [
+            0,
+            -74
+          ],
+          "abs_scale": 0.38
+        },
+        "cny_melon_hat": {
+          "layer": "head_acc",
+          "source": "raw/sheet_h2_hats_merchant.jpg",
+          "crop": [
+            514,
+            794,
+            766,
+            998
+          ],
+          "anchor": [
+            0.5,
+            0.75
+          ],
+          "offset": [
+            0,
+            -76
+          ],
+          "abs_scale": 0.44
+        },
+        "cny_fu_clip": {
+          "layer": "head_acc",
+          "source": "raw/sheet_c1_cny_skins.jpg",
+          "crop": [
+            342,
+            734,
+            522,
+            982
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            44,
+            -64
+          ],
+          "abs_scale": 0.24
+        },
+        "cny_lion_cape": {
+          "layer": "back",
+          "source": "raw/sheet_c1_cny_skins.jpg",
+          "crop": [
+            18,
+            398,
+            374,
+            678
+          ],
+          "anchor": [
+            0.5,
+            0.4
+          ],
+          "offset": [
+            0,
+            12
+          ],
+          "abs_scale": 0.56
+        },
+        "cny_redpack_bag": {
+          "layer": "back",
+          "source": "raw/sheet_c1_cny_skins.jpg",
+          "crop": [
+            714,
+            390,
+            1010,
+            678
+          ],
+          "anchor": [
+            0.5,
+            0.52
+          ],
+          "offset": [
+            0,
+            -4
+          ],
+          "abs_scale": 0.58
+        },
+        "cny_gold_shades": {
+          "layer": "face_acc",
+          "source": "raw/sheet_c1_cny_skins.jpg",
+          "crop": [
+            18,
+            794,
+            342,
+            934
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -34
+          ],
+          "abs_scale": 0.34
+        },
+        "cny_blush_face": {
+          "layer": "face",
+          "source": "raw/sheet_extra_faces.jpg",
+          "crop": [
+            28,
+            730,
+            268,
+            968
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -30
+          ],
+          "abs_scale": 0.3
+        },
+        "cny_sheep_shoe_l": {
+          "layer": "foot_l",
+          "source": "raw/sheet_c1_cny_skins.jpg",
+          "crop": [
+            530,
+            770,
+            778,
+            950
+          ],
+          "anchor": [
+            0.5,
+            0.38
+          ],
+          "offset": [
+            -30,
+            82
+          ],
+          "abs_scale": 0.28,
+          "flip_x": true
+        },
+        "cny_sheep_shoe_r": {
+          "layer": "foot_r",
+          "source": "raw/sheet_c1_cny_skins.jpg",
+          "crop": [
+            530,
+            770,
+            778,
+            950
+          ],
+          "anchor": [
+            0.5,
+            0.38
+          ],
+          "offset": [
+            30,
+            82
+          ],
+          "abs_scale": 0.28,
+          "flip_x": false
+        },
+        "cny_tangzhuang": {
+          "layer": "clothes",
+          "source": "raw/cny_tangzhuang_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": false
+        },
+        "cny_firework_proj": {
+          "layer": "hands",
+          "source": "raw/sheet_c1_cny_skins.jpg",
+          "crop": [
+            790,
+            742,
+            994,
+            974
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "abs_scale": 0.26
+        }
+      }
+    },
+    {
+      "id": "item_gear",
+      "kind": "overlay",
+      "name": "局内16件道具外观部件",
+      "raw": "raw/sheet_i1_item_gears.jpg",
+      "body_from": "shared_base",
+      "parts": {
+        "item_mine_pack": {
+          "layer": "back",
+          "source": "raw/sheet_i1_item_gears.jpg",
+          "crop": [
+            0,
+            38,
+            258,
+            290
+          ],
+          "anchor": [
+            0.5,
+            0.52
+          ],
+          "offset": [
+            0,
+            -8
+          ],
+          "abs_scale": 0.66
+        },
+        "item_thorn_cape": {
+          "layer": "back",
+          "source": "raw/sheet_i1_item_gears.jpg",
+          "crop": [
+            250,
+            30,
+            522,
+            322
+          ],
+          "anchor": [
+            0.5,
+            0.42
+          ],
+          "offset": [
+            0,
+            6
+          ],
+          "abs_scale": 0.68
+        },
+        "item_turret_mount": {
+          "layer": "back",
+          "source": "raw/sheet_i1_item_gears.jpg",
+          "crop": [
+            518,
+            46,
+            778,
+            286
+          ],
+          "anchor": [
+            0.5,
+            0.55
+          ],
+          "offset": [
+            48,
+            -22
+          ],
+          "abs_scale": 0.42
+        },
+        "item_greed_sack": {
+          "layer": "back",
+          "source": "raw/sheet_i1_item_gears.jpg",
+          "crop": [
+            778,
+            38,
+            1018,
+            294
+          ],
+          "anchor": [
+            0.5,
+            0.55
+          ],
+          "offset": [
+            -48,
+            10
+          ],
+          "abs_scale": 0.52
+        },
+        "item_fire_boot_l": {
+          "layer": "foot_l",
+          "source": "raw/sheet_i1_item_gears.jpg",
+          "crop": [
+            14,
+            362,
+            238,
+            530
+          ],
+          "anchor": [
+            0.5,
+            0.4
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.3,
+          "flip_x": true
+        },
+        "item_fire_boot_r": {
+          "layer": "foot_r",
+          "source": "raw/sheet_i1_item_gears.jpg",
+          "crop": [
+            14,
+            362,
+            238,
+            530
+          ],
+          "anchor": [
+            0.5,
+            0.4
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.3,
+          "flip_x": false
+        },
+        "item_spring_boot_l": {
+          "layer": "foot_l",
+          "source": "raw/sheet_i1_item_gears.jpg",
+          "crop": [
+            290,
+            378,
+            482,
+            694
+          ],
+          "anchor": [
+            0.5,
+            0.25
+          ],
+          "offset": [
+            -26,
+            72
+          ],
+          "abs_scale": 0.19,
+          "flip_x": true
+        },
+        "item_spring_boot_r": {
+          "layer": "foot_r",
+          "source": "raw/sheet_i1_item_gears.jpg",
+          "crop": [
+            290,
+            378,
+            482,
+            694
+          ],
+          "anchor": [
+            0.5,
+            0.25
+          ],
+          "offset": [
+            26,
+            72
+          ],
+          "abs_scale": 0.19,
+          "flip_x": false
+        },
+        "item_jet_boot_l": {
+          "layer": "foot_l",
+          "source": "raw/sheet_i1_item_gears.jpg",
+          "crop": [
+            494,
+            370,
+            774,
+            530
+          ],
+          "anchor": [
+            0.5,
+            0.4
+          ],
+          "offset": [
+            -30,
+            80
+          ],
+          "abs_scale": 0.26,
+          "flip_x": true
+        },
+        "item_jet_boot_r": {
+          "layer": "foot_r",
+          "source": "raw/sheet_i1_item_gears.jpg",
+          "crop": [
+            494,
+            370,
+            774,
+            530
+          ],
+          "anchor": [
+            0.5,
+            0.4
+          ],
+          "offset": [
+            30,
+            80
+          ],
+          "abs_scale": 0.26,
+          "flip_x": false
+        },
+        "item_clover_clip": {
+          "layer": "head_acc",
+          "source": "raw/sheet_i1_item_gears.jpg",
+          "crop": [
+            778,
+            358,
+            910,
+            510
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -44,
+            -64
+          ],
+          "abs_scale": 0.32
+        },
+        "item_antenna": {
+          "layer": "head_acc",
+          "source": "raw/sheet_i1_item_gears.jpg",
+          "crop": [
+            910,
+            354,
+            1014,
+            510
+          ],
+          "anchor": [
+            0.5,
+            0.95
+          ],
+          "offset": [
+            0,
+            -82
+          ],
+          "abs_scale": 0.36
+        },
+        "item_berserk_mask": {
+          "layer": "face_acc",
+          "source": "raw/sheet_i1_item_gears.jpg",
+          "crop": [
+            10,
+            774,
+            246,
+            1018
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -30
+          ],
+          "abs_scale": 0.34
+        },
+        "item_tac_goggles": {
+          "layer": "face_acc",
+          "source": "raw/sheet_i1_item_gears.jpg",
+          "crop": [
+            250,
+            822,
+            518,
+            966
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -36
+          ],
+          "abs_scale": 0.36
+        },
+        "item_rust_scope": {
+          "layer": "face_acc",
+          "source": "raw/sheet_i1_item_gears.jpg",
+          "crop": [
+            530,
+            802,
+            750,
+            990
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            22,
+            -36
+          ],
+          "abs_scale": 0.24
+        },
+        "item_vamp_fangs": {
+          "layer": "face_acc",
+          "source": "raw/sheet_i1_item_gears.jpg",
+          "crop": [
+            790,
+            842,
+            1002,
+            950
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            -14
+          ],
+          "abs_scale": 0.26
+        },
+        "item_mash_armor": {
+          "layer": "clothes",
+          "source": "raw/item_mash_armor_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": false
+        },
+        "item_lead_vest": {
+          "layer": "clothes",
+          "source": "raw/item_lead_vest_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": false,
+          "nudge": [
+            0,
+            3
+          ]
+        },
+        "item_kevlar": {
+          "layer": "clothes",
+          "source": "raw/item_kevlar_clothes.jpg",
+          "fit": "template",
+          "allow_sleeves": false
+        }
+      }
+    },
+    {
+      "id": "cny_lobby",
+      "kind": "overlay",
+      "name": "2027新春大厅装饰素材",
+      "raw": "raw/sheet_cny1_lobby.jpg",
+      "parts": {
+        "cny_emblem": {
+          "layer": "head_acc",
+          "source": "raw/sheet_cny1_lobby.jpg",
+          "crop": [
+            82,
+            58,
+            446,
+            490
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "abs_scale": 0.55
+        },
+        "cny_lantern": {
+          "layer": "head_acc",
+          "source": "raw/sheet_cny1_lobby.jpg",
+          "crop": [
+            594,
+            46,
+            942,
+            510
+          ],
+          "anchor": [
+            0.5,
+            0.0
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "abs_scale": 0.42
+        },
+        "cny_papercut_sheep": {
+          "layer": "head_acc",
+          "source": "raw/sheet_cny1_lobby.jpg",
+          "crop": [
+            54,
+            554,
+            478,
+            978
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "abs_scale": 0.45
+        },
+        "cny_redpack_icon": {
+          "layer": "head_acc",
+          "source": "raw/sheet_cny1_lobby.jpg",
+          "crop": [
+            622,
+            574,
+            914,
+            954
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "abs_scale": 0.45
+        }
       }
     }
   ]

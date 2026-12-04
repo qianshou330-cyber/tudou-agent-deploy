@@ -1,0 +1,220 @@
+{
+ "name": "perf3_test",
+ "time_bj": "2026-12-04 22:21:49",
+ "n": 16,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "P1 软渲染设备自动跳过 GL（0 pixi/atlas 请求）",
+   "pass": true,
+   "info": {
+    "probe": {
+     "on": true,
+     "probe": {
+      "checked": true,
+      "eligible": false,
+      "reason": "no_webgl2",
+      "renderer": "",
+      "bucket": 0,
+      "rollout": 0.1,
+      "mode": "no_gl2"
+     },
+     "glState": 0
+    },
+    "gl_reqs": []
+   }
+  },
+  {
+   "name": "P0/P4 大厅设置「显示帧率」「帧率上限」开关生效并持久化",
+   "pass": true,
+   "info": {
+    "fpsBtn": "显示帧率：已开启",
+    "capBtn": "帧率：锁定 60",
+    "lsHud": "1",
+    "lsCap": "60"
+   }
+  },
+  {
+   "name": "P0 战斗中实时帧率胶囊正常显示（无 emoji）",
+   "pass": true,
+   "info": {
+    "vis": "block",
+    "txt": "15 FPS · 2D"
+   }
+  },
+  {
+   "name": "P2 开战前异步预解码贴图生效",
+   "pass": true,
+   "info": {
+    "predecoded": 234,
+    "swapPops": 39,
+    "poolRecycled": 15,
+    "poolReused": 14,
+    "glyphBuilt": 3,
+    "glyphHit": 87,
+    "vigBaked": 1,
+    "deferredSaves": 22,
+    "flushedBeforePause": 0,
+    "combatSetItems": []
+   }
+  },
+  {
+   "name": "P3 热路径 swap-and-pop 与对象池复用生效",
+   "pass": true,
+   "info": {
+    "predecoded": 234,
+    "swapPops": 39,
+    "poolRecycled": 15,
+    "poolReused": 14,
+    "glyphBuilt": 3,
+    "glyphHit": 87,
+    "vigBaked": 1,
+    "deferredSaves": 22,
+    "flushedBeforePause": 0,
+    "combatSetItems": []
+   }
+  },
+  {
+   "name": "P3 TANum 13 字形位图条生效（零 192 缓存整清抖动）",
+   "pass": true,
+   "info": {
+    "predecoded": 234,
+    "swapPops": 39,
+    "poolRecycled": 15,
+    "poolReused": 14,
+    "glyphBuilt": 3,
+    "glyphHit": 87,
+    "vigBaked": 1,
+    "deferredSaves": 22,
+    "flushedBeforePause": 0,
+    "combatSetItems": []
+   }
+  },
+  {
+   "name": "P3 低血红晕仅离屏预烘焙 1 次（非每帧 createRadialGradient）",
+   "pass": true,
+   "info": {
+    "predecoded": 234,
+    "swapPops": 39,
+    "poolRecycled": 15,
+    "poolReused": 14,
+    "glyphBuilt": 3,
+    "glyphHit": 87,
+    "vigBaked": 1,
+    "deferredSaves": 22,
+    "flushedBeforePause": 0,
+    "combatSetItems": []
+   }
+  },
+  {
+   "name": "P3 战斗中核心存档 0 次同步落盘（全部进入延迟队列）",
+   "pass": true,
+   "info": {
+    "predecoded": 234,
+    "swapPops": 39,
+    "poolRecycled": 15,
+    "poolReused": 14,
+    "glyphBuilt": 3,
+    "glyphHit": 87,
+    "vigBaked": 1,
+    "deferredSaves": 22,
+    "flushedBeforePause": 0,
+    "combatSetItems": []
+   }
+  },
+  {
+   "name": "P3 暂停时立即批量落盘延迟存档，且暂停菜单双开关同步",
+   "pass": true,
+   "info": {
+    "flushed": 3,
+    "pauseFps": "显示帧率：已开启",
+    "pauseCap": "帧率：跟随屏幕"
+   }
+  },
+  {
+   "name": "P0 /__perf 上报含 v2.0.1-perf3 及扩展字段(f9/lf/hz/qt/ch/gr/fc)",
+   "pass": true,
+   "info": {
+    "beacon": {
+     "v": "v2.0.1-perf3",
+     "w": 15,
+     "fa": 17,
+     "f5": 117,
+     "d": 1.5,
+     "ne": 43,
+     "c": 2,
+     "m": 8,
+     "sw": "s",
+     "ua": "desktop",
+     "gl": 0,
+     "f9": 217,
+     "lf": 56,
+     "hz": 60,
+     "qt": "l",
+     "ch": "balanced",
+     "gr": "",
+     "fc": 0
+    },
+    "reqs": 1
+   }
+  },
+  {
+   "name": "手机 390 全程 0 pageerror 且 0 个 4xx/5xx 资源失败",
+   "pass": true,
+   "info": {
+    "errs": [],
+    "bad": []
+   }
+  },
+  {
+   "name": "电脑 1280 第 15 波 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "?perf3=0 一键回退关闭且 0 pageerror",
+   "pass": true,
+   "info": {
+    "on": false,
+    "glState": 0
+   }
+  },
+  {
+   "name": "P1 灰度桶外设备(bucket=50, rollout=10%)保持 2D",
+   "pass": true,
+   "info": {
+    "mode": "bucket_out",
+    "glState": 0
+   }
+  },
+  {
+   "name": "P1 灰度桶内自动启用 GL，且远程 glRollout=0 立即熔断回退 2D",
+   "pass": true,
+   "info": {
+    "on": {
+     "mode": "auto",
+     "active": true,
+     "state": 1
+    },
+    "off": {
+     "active": false,
+     "state": 2,
+     "reason": "remote_off"
+    },
+    "errs": []
+   }
+  },
+  {
+   "name": "P0 perf_report.py 兼容旧/新字段、忽略 fixcheck、输出 D27 放量建议",
+   "pass": true,
+   "info": {
+    "rc": 0,
+    "tail": "ms) | 长帧均(>33ms) | 均DPR | <30% | ≥58% |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n| c8/m8/s | 10 | 60 | 60 | 60.0 | 17 | 20 | 0.0 | 1.5 | 0.0% | 100.0% |\n| c4/m4/s | 2 | 42 | 59 | 50.5 | 28 | 22 | 0.5 | 1.5 | 0.0% | 50.0% |\n\n\n"
+   }
+  }
+ ],
+ "errors": {},
+ "extra": {},
+ "sec": 37.9
+}

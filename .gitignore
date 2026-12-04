@@ -15,6 +15,7 @@ release_ta1/
 release_v1_1/
 release_m7a/
 release_m7b/
+release_rig2/
 # 依赖与缓存
 node_modules/
 __pycache__/
@@ -30,3 +31,7 @@ docs/m6_build/**/*.png
 docs/hotfix1_build/**/*.png
 docs/v2_build/**/*.png
 docs/perf3_build/**/*.png
+docs/v201_build/**/*.png
+docs/rig2_build/**/*.png
+docs/cny1_build/**/*.png
+docs/v21_build/**/*.png

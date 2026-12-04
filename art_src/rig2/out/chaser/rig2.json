@@ -2,6 +2,8 @@
   "id": "chaser",
   "kind": "monster",
   "name": "追击小怪",
+  "squad": "",
+  "defaultSkin": "normal",
   "rigSpace": 240,
   "scale2x": 2,
   "refBodyW": 148,
@@ -15,9 +17,9 @@
   "layersOrder": [
     "back",
     "hair_back",
-    "body",
     "foot_l",
     "foot_r",
+    "body",
     "clothes",
     "face",
     "face_acc",
@@ -157,8 +159,8 @@
         0.3
       ],
       "offset": [
-        -32,
-        86
+        -30,
+        82
       ]
     },
     "foot_r": {
@@ -172,8 +174,8 @@
         0.3
       ],
       "offset": [
-        32,
-        86
+        30,
+        82
       ]
     }
   }

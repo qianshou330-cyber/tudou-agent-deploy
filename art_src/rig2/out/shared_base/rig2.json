@@ -2,6 +2,8 @@
   "id": "shared_base",
   "kind": "shared",
   "name": "共享身体基准",
+  "squad": "",
+  "defaultSkin": "normal",
   "rigSpace": 240,
   "scale2x": 2,
   "refBodyW": 148,
@@ -15,9 +17,9 @@
   "layersOrder": [
     "back",
     "hair_back",
-    "body",
     "foot_l",
     "foot_r",
+    "body",
     "clothes",
     "face",
     "face_acc",
@@ -52,8 +54,8 @@
         0.35
       ],
       "offset": [
-        -34,
-        82
+        -30,
+        80
       ]
     },
     "foot_r": {
@@ -67,8 +69,8 @@
         0.35
       ],
       "offset": [
-        34,
-        82
+        30,
+        80
       ]
     },
     "hand_l": {
