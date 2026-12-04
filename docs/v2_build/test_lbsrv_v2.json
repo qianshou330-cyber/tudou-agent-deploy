@@ -1,0 +1,88 @@
+{
+  "n": 8,
+  "n_fail": 0,
+  "items": [
+    {
+      "name": "健康检查 currentSeason=3 且旧库迁移成功",
+      "pass": true,
+      "info": {
+        "ok": true,
+        "week": "2026-W49",
+        "runs": 1,
+        "dailyRuns": 0,
+        "season": 3
+      }
+    },
+    {
+      "name": "旧 S1 记录(diff=1)自动迁移为 season=1, danger=3",
+      "pass": true,
+      "info": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "每日挑战 mutId=mut_danmaku 白名单倍率 1.30 精准算分(15600)",
+      "pass": true,
+      "info": {
+        "accepted": true,
+        "date": "2026-12-04",
+        "score": 15600,
+        "mutMult": 1.3,
+        "attemptsUsed": 1,
+        "attemptsLeft": 2
+      }
+    },
+    {
+      "name": "非法 mutId 回落 1.0(12000)",
+      "pass": true,
+      "info": {
+        "accepted": true,
+        "date": "2026-12-04",
+        "score": 12000,
+        "mutMult": 1.0,
+        "attemptsUsed": 2,
+        "attemptsLeft": 1
+      }
+    },
+    {
+      "name": "每日挑战 assistMod=true 被拒(403 assist_mod)",
+      "pass": true,
+      "info": {
+        "accepted": false,
+        "reason": "assist_mod"
+      }
+    },
+    {
+      "name": "S3 Danger 5 提交被接受且按 1.50 倍计分(45000)",
+      "pass": true,
+      "info": {
+        "accepted": true,
+        "score": 45000,
+        "weekScore": 40800,
+        "remainingCap": 259200,
+        "week": "2026-W49",
+        "season": 3,
+        "danger": 5,
+        "maxEndlessWave": 0,
+        "credit": true
+      }
+    },
+    {
+      "name": "周榜 assistMod=true 被拒(403 assist_mod)",
+      "pass": true,
+      "info": {
+        "accepted": false,
+        "reason": "assist_mod"
+      }
+    },
+    {
+      "name": "S3 按危险等级隔离：danger=5 上榜上海，danger=0 为空",
+      "pass": true,
+      "info": {
+        "d5": 1,
+        "d0": 0
+      }
+    }
+  ]
+}

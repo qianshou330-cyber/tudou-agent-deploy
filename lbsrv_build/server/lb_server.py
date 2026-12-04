@@ -34,8 +34,18 @@ MAX_HOUR = 8
 MAX_DAY = 30
 DIFF_MULT = {0: 1.0, 1: 1.2, 2: 1.45}
 SPAWN_MULT = {0: 1.0, 1: 1.22, 2: 1.38}
+DANGER_MULT = {0: 0.90, 1: 1.0, 2: 1.10, 3: 1.22, 4: 1.35, 5: 1.50}
+DANGER_SPAWN_MULT = {0: 0.85, 1: 1.0, 2: 1.12, 3: 1.22, 4: 1.35, 5: 1.52}
+OLD_DIFF_TO_DANGER = {0: 1, 1: 3, 2: 5}
+DAILY_MUT_MULT = {
+    'mut_swift': 1.20,
+    'mut_dual': 1.25,
+    'mut_tax': 1.15,
+    'mut_wither': 1.20,
+    'mut_danmaku': 1.30,
+}
 COOP_MULT = {1: 1.0, 2: 0.9, 3: 0.82, 4: 0.75}
-CURRENT_SEASON = int(os.environ.get('LB_SEASON', '2'))
+CURRENT_SEASON = int(os.environ.get('LB_SEASON', '3'))
 MAX_MUT_MULT = 3.0
 DAILY_CHALLENGE_LIMIT = 3
 
@@ -158,13 +168,17 @@ def init_db():
       PRIMARY KEY (week_id, city_id)
     );
     ''')
-    # Idempotent auto-migration for existing S1 databases (old rows default to season=1)
+    # Idempotent auto-migration for existing S1/S2 databases (old rows default to season=1, danger mapped from diff)
     cols = {r[1] for r in con.execute('PRAGMA table_info(runs)').fetchall()}
     if 'season' not in cols:
         con.execute('ALTER TABLE runs ADD COLUMN season INTEGER NOT NULL DEFAULT 1')
     if 'endless_wave' not in cols:
         con.execute('ALTER TABLE runs ADD COLUMN endless_wave INTEGER NOT NULL DEFAULT 0')
+    if 'danger' not in cols:
+        con.execute('ALTER TABLE runs ADD COLUMN danger INTEGER NOT NULL DEFAULT -1')
+        con.execute('UPDATE runs SET danger = CASE diff WHEN 0 THEN 1 WHEN 1 THEN 3 WHEN 2 THEN 5 ELSE 1 END WHERE danger < 0')
     con.execute('CREATE INDEX IF NOT EXISTS idx_runs_season_week ON runs(season, week_id, city_id)')
+    con.execute('CREATE INDEX IF NOT EXISTS idx_runs_season_danger ON runs(season, danger, week_id, city_id)')
     con.executescript('''
     CREATE TABLE IF NOT EXISTS daily_runs (
       run_id TEXT PRIMARY KEY,
@@ -177,10 +191,14 @@ def init_db():
       diff INTEGER NOT NULL,
       char_id TEXT,
       cleared20 INTEGER NOT NULL DEFAULT 0,
-      created_ms INTEGER NOT NULL
+      created_ms INTEGER NOT NULL,
+      mut_id TEXT NOT NULL DEFAULT ''
     );
     CREATE INDEX IF NOT EXISTS idx_daily_date_player ON daily_runs(date_key, player_id);
     ''')
+    dcols = {r[1] for r in con.execute('PRAGMA table_info(daily_runs)').fetchall()}
+    if 'mut_id' not in dcols:
+        con.execute("ALTER TABLE daily_runs ADD COLUMN mut_id TEXT NOT NULL DEFAULT ''")
     con.commit()
     con.close()
 
@@ -193,18 +211,28 @@ def day_key(ts_ms):
     return dt.strftime('%Y-%m-%d')
 
 
-def recompute_score(wave, kills, cleared20, diff, human_count, mut_mult=1.0, season=1):
-    d = int(diff)
+def recompute_score(wave, kills, cleared20, diff, human_count, mut_mult=1.0, season=1, daily_mut_mult=None, danger=None):
     h = max(1, min(4, int(human_count)))
-    raw = (int(wave) * 1000 + int(kills) * 10 + (5000 if cleared20 else 0)) * DIFF_MULT.get(d, 1.0) * COOP_MULT.get(h, 1.0)
+    base = int(wave) * 1000 + int(kills) * 10 + (5000 if cleared20 else 0)
+    if daily_mut_mult is not None:
+        raw = base * DIFF_MULT.get(int(diff), 1.0) * float(daily_mut_mult)
+        return min(RUN_CAP, int(round(raw)))
+    if int(season) >= 3 and danger is not None and int(danger) in DANGER_MULT:
+        dm = DANGER_MULT[int(danger)]
+    else:
+        dm = DIFF_MULT.get(int(diff), 1.0)
+    raw = base * dm * COOP_MULT.get(h, 1.0)
     if int(season) >= 2 and int(wave) > 20:
         mm = max(1.0, min(MAX_MUT_MULT, float(mut_mult or 1.0)))
         raw *= mm
     return min(RUN_CAP, int(math.floor(raw)))
 
 
-def kill_cap(wave, diff, human_count):
-    spawn = SPAWN_MULT.get(int(diff), 1.0)
+def kill_cap(wave, diff, human_count, season=1, danger=None):
+    if int(season) >= 3 and danger is not None and int(danger) in DANGER_SPAWN_MULT:
+        spawn = DANGER_SPAWN_MULT[int(danger)] * 1.55  # 兼容大嗓门 +50% 刷怪
+    else:
+        spawn = SPAWN_MULT.get(int(diff), 1.0)
     return math.ceil(120 * int(wave) * spawn * max(1, min(4, int(human_count))) * 1.8)
 
 
@@ -246,15 +274,16 @@ def daily_contrib(scores):
     return min(DAILY_CAP, int(total))
 
 
-def player_week_stats(con, player_id, week, ts, first_consent_ms, city_id=None, season=None):
-    if season in (1, 2):
-        rows = con.execute(
-            'SELECT day_key, score, run_id, ended_ms, endless_wave FROM runs WHERE player_id=? AND week_id=? AND season=?',
-            (player_id, week, int(season))).fetchall()
-    else:
-        rows = con.execute(
-            'SELECT day_key, score, run_id, ended_ms, endless_wave FROM runs WHERE player_id=? AND week_id=?',
-            (player_id, week)).fetchall()
+def player_week_stats(con, player_id, week, ts, first_consent_ms, city_id=None, season=None, danger=None):
+    sql = 'SELECT day_key, score, run_id, ended_ms, endless_wave FROM runs WHERE player_id=? AND week_id=?'
+    params = [player_id, week]
+    if season in (1, 2, 3):
+        sql += ' AND season=?'
+        params.append(int(season))
+    if danger in (0, 1, 2, 3, 4, 5):
+        sql += ' AND danger=?'
+        params.append(int(danger))
+    rows = con.execute(sql, tuple(params)).fetchall()
     by_day = {}
     best = 0
     max_endless = 0
@@ -276,14 +305,14 @@ def player_week_stats(con, player_id, week, ts, first_consent_ms, city_id=None, 
     return {'contrib': personal, 'personal': personal, 'best': best, 'credit': False, 'runs': len(rows), 'maxEndlessWave': max_endless}
 
 
-def city_board(con, week, ts, season=None):
+def city_board(con, week, ts, season=None, danger=None):
     # all runs this week
     players = con.execute('SELECT player_id, city_id, first_consent_ms, display_name, consent FROM players WHERE consent=1 AND city_id IS NOT NULL').fetchall()
     # also include players who have runs even if we need city from runs
     agg = {}
     people = {}
     for p in players:
-        st = player_week_stats(con, p['player_id'], week, ts, p['first_consent_ms'], season=season)
+        st = player_week_stats(con, p['player_id'], week, ts, p['first_consent_ms'], season=season, danger=danger)
         cid = p['city_id']
         if not cid:
             continue
@@ -300,10 +329,15 @@ def city_board(con, week, ts, season=None):
             })
     # first-reach time
     for cid in agg:
-        if season in (1, 2):
-            row = con.execute('SELECT MIN(created_ms) AS m FROM runs WHERE week_id=? AND city_id=? AND season=?', (week, cid, int(season))).fetchone()
-        else:
-            row = con.execute('SELECT MIN(created_ms) AS m FROM runs WHERE week_id=? AND city_id=?', (week, cid)).fetchone()
+        rsql = 'SELECT MIN(created_ms) AS m FROM runs WHERE week_id=? AND city_id=?'
+        rparams = [week, cid]
+        if season in (1, 2, 3):
+            rsql += ' AND season=?'
+            rparams.append(int(season))
+        if danger in (0, 1, 2, 3, 4, 5):
+            rsql += ' AND danger=?'
+            rparams.append(int(danger))
+        row = con.execute(rsql, tuple(rparams)).fetchone()
         agg[cid]['reach_ms'] = row['m'] if row else 0
     listed, gathering = [], []
     for cid, rec in agg.items():
@@ -446,14 +480,16 @@ def handle_get(handler, path, qs, ts):
         pid = (qs.get('playerId') or [''])[0]
         tab = (qs.get('tab') or ['global'])[0]
         season_q = (qs.get('season') or [''])[0].strip().lower()
-        season = 1 if season_q == '1' else (2 if season_q == '2' else None)
+        season = int(season_q) if season_q in ('1', '2', '3') else None
+        danger_q = (qs.get('danger') or [''])[0].strip()
+        danger = int(danger_q) if danger_q in ('0', '1', '2', '3', '4', '5') else None
         con = db()
-        listed, gathering, people = city_board(con, want_week, ts, season=season)
+        listed, gathering, people = city_board(con, want_week, ts, season=season, danger=danger)
         me = None
         p = get_player(con, pid) if pid else None
         if p and p['city_id']:
             cid = p['city_id']
-            st = player_week_stats(con, pid, want_week, ts, p['first_consent_ms'], season=season)
+            st = player_week_stats(con, pid, want_week, ts, p['first_consent_ms'], season=season, danger=danger)
             # person rank
             plist = sorted(people.get(cid) or [], key=lambda x: (-x['contrib'], -x['best']))
             pr = next((i + 1 for i, x in enumerate(plist) if x['player_id'] == pid), None)
@@ -473,12 +509,12 @@ def handle_get(handler, path, qs, ts):
             }
         hist = []
         if pid:
-            if season in (1, 2):
+            if season in (1, 2, 3):
                 weeks = con.execute('SELECT DISTINCT week_id FROM runs WHERE player_id=? AND season=? ORDER BY week_id DESC LIMIT 16', (pid, season)).fetchall()
             else:
                 weeks = con.execute('SELECT DISTINCT week_id FROM runs WHERE player_id=? ORDER BY week_id DESC LIMIT 16', (pid,)).fetchall()
             for w in weeks:
-                stw = player_week_stats(con, pid, w['week_id'], ts, p['first_consent_ms'] if p else 0, season=season)
+                stw = player_week_stats(con, pid, w['week_id'], ts, p['first_consent_ms'] if p else 0, season=season, danger=danger)
                 hist.append({'week': w['week_id'], 'contrib': stw['contrib'], 'best': stw['best'], 'maxEndlessWave': stw.get('maxEndlessWave', 0)})
         wends = week_id(ts)[2] if want_week == week else None
         if wends is None:
@@ -492,8 +528,8 @@ def handle_get(handler, path, qs, ts):
             dt = datetime.fromtimestamp(ts / 1000, tz=timezone(timedelta(hours=8)))
             prev = dt - timedelta(days=7)
             prev_w, _, _ = week_id(int(prev.timestamp() * 1000))
-            listed_p, _, people_p = city_board(con, prev_w, int(prev.timestamp() * 1000), season=season)
-            st_p = player_week_stats(con, pid, prev_w, int(prev.timestamp() * 1000), p['first_consent_ms'] if p else 0, season=season)
+            listed_p, _, people_p = city_board(con, prev_w, int(prev.timestamp() * 1000), season=season, danger=danger)
+            st_p = player_week_stats(con, pid, prev_w, int(prev.timestamp() * 1000), p['first_consent_ms'] if p else 0, season=season, danger=danger)
             crow = next((x for x in listed_p if x['id'] == me['cityId']), None)
             settle = {'week': prev_w, 'city': _city_by_id.get(me['cityId']), 'rank': crow['rank'] if crow else None,
                       'cityScore': crow['score'] if crow else 0, 'contrib': st_p['contrib'], 'best': st_p['best'],
@@ -502,7 +538,7 @@ def handle_get(handler, path, qs, ts):
         # hide batch2 unless asked (frontend won't show; API still can compute later)
         return json_ok(handler, {
             'mock': False, 'week': want_week, 'endsAt': wends,
-            'season': season, 'currentSeason': CURRENT_SEASON,
+            'season': season, 'danger': danger, 'currentSeason': CURRENT_SEASON,
             'global': listed, 'gathering': gathering,
             'people': people.get(me['cityId'], []) if me else [],
             'me': me, 'history': hist, 'settle': settle, 'tab': tab
@@ -571,6 +607,8 @@ def handle_post(handler, path, ts, ip_raw):
                 return json_ok(handler, {'error': 'need_ids'}, 400)
             if mode not in ('solo', 'coop_host'):
                 return json_ok(handler, {'accepted': False, 'reason': 'guest_or_bad_mode'}, 403)
+            if body.get('assistMod'):
+                return json_ok(handler, {'accepted': False, 'reason': 'assist_mod'}, 403)
             p = get_player(con, pid)
             if not p or not p['consent'] or not p['city_id']:
                 return json_ok(handler, {'accepted': False, 'reason': 'need_city_consent'}, 400)
@@ -580,13 +618,26 @@ def handle_post(handler, path, ts, ip_raw):
             diff = int(body.get('diff') or 0)
             humans = int(body.get('humanCount') or 1)
             cleared = bool(body.get('cleared20'))
+            sv_raw = body.get('sv')
+            sv = max(1, min(3, int(sv_raw))) if sv_raw is not None else 1
+            danger_raw = body.get('danger')
+            if sv >= 3:
+                danger = int(danger_raw) if danger_raw is not None else (diff if diff in DANGER_MULT else OLD_DIFF_TO_DANGER.get(diff, 1))
+            else:
+                danger = OLD_DIFF_TO_DANGER.get(diff, 1)
             if wave < MIN_WAVE or wave > MAX_WAVE:
                 return json_ok(handler, {'accepted': False, 'reason': 'wave_range'}, 400)
             if dur < max(60, 12 * wave):
                 return json_ok(handler, {'accepted': False, 'reason': 'duration'}, 400)
-            if diff not in DIFF_MULT or humans < 1 or humans > 4:
+            if humans < 1 or humans > 4:
                 return json_ok(handler, {'accepted': False, 'reason': 'enum'}, 400)
-            if kills < 0 or kills > kill_cap(wave, diff, humans):
+            if sv >= 3:
+                if danger not in DANGER_MULT:
+                    return json_ok(handler, {'accepted': False, 'reason': 'enum'}, 400)
+            else:
+                if diff not in DIFF_MULT:
+                    return json_ok(handler, {'accepted': False, 'reason': 'enum'}, 400)
+            if kills < 0 or kills > kill_cap(wave, diff, humans, season=sv, danger=danger):
                 return json_ok(handler, {'accepted': False, 'reason': 'kill_cap'}, 400)
             # duplicate
             if con.execute('SELECT 1 FROM runs WHERE run_id=?', (rid,)).fetchone():
@@ -603,19 +654,17 @@ def handle_post(handler, path, ts, ip_raw):
             ok, why = rate_ok(h_ip, h_pref, pid, is_new, ts)
             if not ok:
                 return json_ok(handler, {'accepted': False, 'reason': why}, 429)
-            sv_raw = body.get('sv')
-            sv = 2 if (sv_raw is not None and int(sv_raw) >= 2) else 1
             endless_wave = max(0, min(MAX_WAVE, int(body.get('endlessWave') or (wave if wave > 20 else 0))))
             try:
                 mut_mult = float(body.get('mutMult') or 1.0)
             except (TypeError, ValueError):
                 mut_mult = 1.0
-            score = recompute_score(wave, kills, cleared, diff, humans, mut_mult=mut_mult, season=sv)
+            score = recompute_score(wave, kills, cleared, diff, humans, mut_mult=mut_mult, season=sv, danger=danger)
             # ignore client score
             dk = day_key(ts)
             con.execute(
-                'INSERT INTO runs(run_id, player_id, week_id, day_key, score, wave, kills, duration_sec, diff, human_count, mode, city_id, ended_ms, created_ms, season, endless_wave) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                (rid, pid, week, dk, score, wave, kills, dur, diff, humans, mode, p['city_id'], int(body.get('endedAt') or ts), ts, sv, endless_wave))
+                'INSERT INTO runs(run_id, player_id, week_id, day_key, score, wave, kills, duration_sec, diff, human_count, mode, city_id, ended_ms, created_ms, season, endless_wave, danger) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                (rid, pid, week, dk, score, wave, kills, dur, diff, humans, mode, p['city_id'], int(body.get('endedAt') or ts), ts, sv, endless_wave, danger))
             # lock city for the week on first valid submit
             con.execute('UPDATE players SET city_locked_week=?, updated_ms=? WHERE player_id=?', (week, ts, pid))
             con.commit()
@@ -623,7 +672,7 @@ def handle_post(handler, path, ts, ip_raw):
             return json_ok(handler, {
                 'accepted': True, 'score': score, 'weekScore': st['contrib'],
                 'remainingCap': max(0, WEEKLY_CAP - st['contrib']), 'week': week,
-                'season': sv, 'maxEndlessWave': st.get('maxEndlessWave', 0),
+                'season': sv, 'danger': danger, 'maxEndlessWave': st.get('maxEndlessWave', 0),
                 'credit': st.get('credit', False)
             })
         if path.startswith('/api/lb/daily'):
@@ -631,12 +680,15 @@ def handle_post(handler, path, ts, ip_raw):
             rid = body.get('runId')
             if not pid or not rid or len(str(pid)) > 80:
                 return json_ok(handler, {'accepted': False, 'reason': 'need_ids'}, 400)
+            if body.get('assistMod'):
+                return json_ok(handler, {'accepted': False, 'reason': 'assist_mod'}, 403)
             dt = str(body.get('date') or day_key(ts)).strip()[:10]
             wave = int(body.get('wave') or 0)
             kills = int(body.get('kills') or 0)
             dur = int(body.get('durationSec') or 0)
             diff = int(body.get('diff') or 0)
             char_id = str(body.get('charId') or '')[:32]
+            mut_id = str(body.get('mutId') or '').strip()[:32]
             cleared = bool(body.get('cleared20'))
             if wave < 1 or wave > MAX_WAVE:
                 return json_ok(handler, {'accepted': False, 'reason': 'wave_range'}, 400)
@@ -644,7 +696,7 @@ def handle_post(handler, path, ts, ip_raw):
                 return json_ok(handler, {'accepted': False, 'reason': 'duration'}, 400)
             if diff not in DIFF_MULT:
                 return json_ok(handler, {'accepted': False, 'reason': 'enum'}, 400)
-            if kills < 0 or kills > kill_cap(wave, diff, 1):
+            if kills < 0 or kills > kill_cap(wave, diff, 1, season=3, danger=OLD_DIFF_TO_DANGER.get(diff, 1)):
                 return json_ok(handler, {'accepted': False, 'reason': 'kill_cap'}, 400)
             if con.execute('SELECT 1 FROM daily_runs WHERE run_id=?', (rid,)).fetchone():
                 return json_ok(handler, {'accepted': False, 'reason': 'duplicate', 'runId': rid})
@@ -654,14 +706,15 @@ def handle_post(handler, path, ts, ip_raw):
                     'accepted': False, 'reason': 'daily_limit',
                     'attemptsUsed': int(used), 'attemptsLeft': 0
                 }, 429)
-            score = recompute_score(wave, kills, cleared, diff, 1)
+            mut_mult = DAILY_MUT_MULT.get(mut_id, 1.0)
+            score = recompute_score(wave, kills, cleared, diff, 1, daily_mut_mult=mut_mult)
             con.execute(
-                'INSERT INTO daily_runs(run_id, player_id, date_key, score, wave, kills, duration_sec, diff, char_id, cleared20, created_ms) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
-                (rid, pid, dt, score, wave, kills, dur, diff, char_id, 1 if cleared else 0, ts))
+                'INSERT INTO daily_runs(run_id, player_id, date_key, score, wave, kills, duration_sec, diff, char_id, cleared20, created_ms, mut_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+                (rid, pid, dt, score, wave, kills, dur, diff, char_id, 1 if cleared else 0, ts, mut_id if mut_id in DAILY_MUT_MULT else ''))
             con.commit()
             new_used = int(used) + 1
             return json_ok(handler, {
-                'accepted': True, 'date': dt, 'score': score,
+                'accepted': True, 'date': dt, 'score': score, 'mutMult': mut_mult,
                 'attemptsUsed': new_used, 'attemptsLeft': max(0, DAILY_CHALLENGE_LIMIT - new_used)
             })
         return json_ok(handler, {'error': 'not_found'}, 404)

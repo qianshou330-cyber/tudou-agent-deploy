@@ -95,7 +95,7 @@ IGNORE_CONSOLE = ('net::ERR_FAILED', 'Failed to load resource')
 def mk(b, rec, name, vp='m390', fps_cap=False, webdriver_false=False, guide_seen=True, storage=None):
     ctx = b.new_context(**VP[vp])
     if guide_seen:
-        ctx.add_init_script("try{localStorage.setItem('tudou_agent_guide_seen_v1','1')}catch(e){}")
+        ctx.add_init_script("try{localStorage.setItem('tudou_agent_guide_seen_v1','1');localStorage.setItem('tudou_pn_seen','9.9.9')}catch(e){}")
     if webdriver_false:
         ctx.add_init_script("Object.defineProperty(Navigator.prototype,'webdriver',{get:()=>false})")
     if storage:

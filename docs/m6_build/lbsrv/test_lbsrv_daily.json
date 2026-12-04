@@ -12,6 +12,7 @@
             "accepted": true,
             "date": "2026-12-04",
             "score": 12000,
+            "mutMult": 1.0,
             "attemptsUsed": 1,
             "attemptsLeft": 2
           }
@@ -22,6 +23,7 @@
             "accepted": true,
             "date": "2026-12-04",
             "score": 17000,
+            "mutMult": 1.0,
             "attemptsUsed": 2,
             "attemptsLeft": 1
           }
@@ -32,6 +34,7 @@
             "accepted": true,
             "date": "2026-12-04",
             "score": 27000,
+            "mutMult": 1.0,
             "attemptsUsed": 3,
             "attemptsLeft": 0
           }
@@ -63,6 +66,7 @@
         "accepted": true,
         "date": "2026-12-04",
         "score": 9500,
+        "mutMult": 1.0,
         "attemptsUsed": 1,
         "attemptsLeft": 2
       }
@@ -106,7 +110,7 @@
         "week": "2026-W49",
         "runs": 0,
         "dailyRuns": 4,
-        "season": 2
+        "season": 3
       }
     }
   ]

@@ -3,49 +3,50 @@
 > 新会话或上下文被压缩后，**先 `git pull`，再完整读完本文件和 [AGENTS.md](AGENTS.md)**，然后再动手。
 > 有新结论、踩到新坑、出了新版本、上线或回滚之后，**马上更新本文件**，提交并推送到 main。
 > 本文件公开：**不写**服务器地址、域名、密码、私钥、token、LB 密钥，也不写同机其他服务的名称。
-> 最后更新：2026-12-04 14:19 北京时间
+> 最后更新：2026-12-04 17:23 北京时间
 
 ## 1. 项目一句话
 - **是什么**：ALLIN 科技的 H5 生存射击游戏，手机竖屏为主，电脑也能玩。
-- **结构**：单文件 `index.html`（约 2.1 万行、3.9MB），外加动画、音效、特效等静态资源。
+- **结构**：主入口 `index.html`（经首屏拆分后约 1.62MB，原 3.9MB；大资源外置至 `assets_ext/`），外加 `version.json`、手绘图标 `icons/`、数值字库 `fonts/ta-num.woff2`、冬季主题 `theme/`、动画、音效、特效等静态资源。
 - **联机**：最多 4 人。**房主浏览器做权威模拟，服务器只转发 WebSocket**（Node 中继 `potato-relay`，nginx 反代 `/ws`、`/region`）。
-- **排行榜**：城市榜后端 `lbsrv_build/server/lb_server.py`（`tudou-lbsrv`，SQLite，按 `week_id` 分周）。
+- **排行榜**：城市榜后端 `lbsrv_build/server/lb_server.py`（`tudou-lbsrv`，SQLite，默认 `CURRENT_SEASON=3`，按 `season` + `danger` + `week_id` 分榜，另有独立 `daily_runs` 每日挑战表）。
 - **用户**：牵手。只有牵手能批准上线、确定范围和文案。
 
 ## 2. 版本现状
 
 | 项 | 值 |
 |---|---|
-| ★ 线上 | `release_bugfix1`（M1：lobbyflow A→B→C + bulletart→2 + bugfix F1–F6），md5 `6faa2bd2bcd12c646c6485d6816299a2`（服务器上 `current` → `releases/20261203-130732`） |
-| 回滚目标 | `release_animfw4e_titlefx2`，md5 `3f05d9cca10267349236b0c2c571cc22`（服务器上 `previous` → `releases/20261203-110428`） |
-| 最近一次上线验证 | 2026-12-03 21:11 北京时间：源站 4 点 md5 一致（文件、`.md5`、外网 HTTP、外网 HTTPS 均为 `6faa2bd2…`；域名经 Cloudflare 代理仅末尾多 1 行 367B `cloudflareinsights` 脚本）；nginx / relay / lbsrv / 同机业务服务均为 active 且同机服务 MainPID 部署前后未变；healthz `ok rooms=0`；正式域名 Playwright 冒烟 7/7 通过、0 pageerror |
+| ★ 线上 | `release_v2_s3`（**v2.0.0 冬季新赛季全量版**：M1–M6 + 7 大专项方案全部集成），md5 `3b5fb0ef24cedd15d6485f719fb49f93`（服务器上 `current` → `releases/20261204-091615`）；同步上线 `lbsrv` S3（`season: 3` + 每日挑战 + 危险 0–5） |
+| 回滚目标 | `release_hotfix1`（`release_bugfix1` + 老内核 `roundRect` 兼容补丁 + 渲染异常保护），md5 `ccff99557e92e2fccd1f1438c3deaf03`（服务器上 `previous` → `releases/20261204-074727`） |
+| 最近一次上线验证 | 2026-12-04 17:23 北京时间：4 点 MD5 一致（本地 / 服务器文件 / `.md5` / 直连 `<HOST>` HTTP / 直连 `<HOST>` HTTPS 均为 `3b5fb0ef…`）；`/version.json` 返回 `ver: "2.0.0", theme: "winter"`；`/__perf` 返回 `204`；`/api/lb/health` 返回 `ok: true, season: 3`；`/fonts/ta-num.woff2` 返回 `200`；nginx / relay / lbsrv / 同机业务服务均为 active 且同机服务 MainPID 部署前后未变；`healthz ok rooms=0`；正式域名 Playwright 冒烟 7/7 通过、0 pageerror、静态资源 0 个 4xx/5xx |
 
-**未上线候选**：
+**主要归档与基线版本**：
 
-| 候选 | md5 | 状态 |
+| 版本 | md5 | 状态 |
 |---|---|---|
-| ★ **m6**（M6 全量累积候选 = s2 + 每日挑战确定性种子/3次上限 + 15怪/19武/28道具图鉴与徽章 + 30项成就 + 联机战术标记 + lbsrv `/api/lb/daily`） | `fe2415186522b68a8b1df5bed60e32e0` | **M1–M6 最终全量候选**（本机完成，未上线）。**136 项复测 0 失败**（lbsrv daily 6/6 + lbsrv S2 6/6 + M6 专项 11/11 + M2 专项 28/28 + 回归 52/52 + 联机矩阵 20/20 + 电脑 60fps 13/13，见 `docs/m6_build/README.md`） |
-| s2（M5 = gfx2 + 5 编队/8 事件/包抄 AI + 精英 6 词缀 + 8 把 T4 武器进化 + 8 机制道具 + Boss 三阶段 + 无尽词条 + lbsrv S2 隔离） | `646afb3b7598b7b3dff53fdb067bdd60` | M5 新赛季玩法候选（本机完成，121 项全过，未上线） |
-| gfx2（M4 = pixi1 + Q2 自动画质 + 11 怪物序列帧 + 4 场景地表/光源 + 打击感二期 + 屏外指示） | `fa34f2e65d2c134cc0141b49663c71ec` | M4 画质与动画候选（本机完成，115 项全过，未上线） |
-| pixi1（M3 = perf2 + PixiJS v8 WebGL + CAM1 统一视野 + READ1 可读性） | `4c5eb69a44a9d4e8a98c195e4b5d72c4` | M3 引擎底座候选（本机完成，142 项全过，未上线） |
-| perf2（= perf1 + 电脑端 60fps 专项修复） | `e5450a4832c860a7a08537422aa6bdd7` | M2 主候选（本机完成，175 项全过，未上线） |
-| perf1（= bugfix1 + M2 初版性能优化 + `/__perf`） | `6756fb104887d099033db51abeeb20a6` | 已被 `perf2` 增量覆盖（保留作为基线） |
+| ★ **release_v2_s3**（v2.0.0 = m6 + hotfix1 + 体检修复 + 零 emoji 手绘图标 + 不停机更新公告 + 冬季动态大厅 + 艺术字体系 + 商店改版 + 前期上手/节奏 + 6 件羁绊/20 原创道具 + 6 新原创规则角色/危险 0–5/辅助滑块/S3 榜） | `3b5fb0ef24cedd15d6485f719fb49f93` | **线上运行中**（2026-12-04 17:16 上线）。本机复测 **239 项 + 2,160 局平衡模拟全绿**、0 pageerror、正式域名冒烟 7/7（见 `docs/v2_build/README.md`） |
+| **release_hotfix1**（bugfix1 + 老内核 `roundRect` 补丁 + 渲染异常保护 + nginx `/__perf`） | `ccff99557e92e2fccd1f1438c3deaf03` | **线上回滚点**（`previous`，2026-12-04 15:47 先行上线验证，见 `docs/hotfix1_build/README.md`） |
+| m6（M1–M6 累积基线） | `fe2415186522b68a8b1df5bed60e32e0` | 已由 `release_v2_s3` 增量覆盖（保留作为 v2 补丁链基线） |
+| s2 / gfx2 / pixi1 / perf2 / perf1 | 见下表 | 已全部整合进 `release_v2_s3` 上线 |
 
-已合并并上线链（可按 `docs/bugfix1_build/README.md` 重建）：titlefx2 (`3f05d9cc…`) → cityfix / lobbyflow A→B→C (`76f8a4c6…`) + bulletart→2 (`7e865721…`) → merged_v1 (`d47c4c5f…`) → bugfix1 (`6faa2bd2…`，已上线)。中间目录不进仓库（`.gitignore`）。
+可复现补丁链（中间目录不进仓库，见 `.gitignore` 与 `docs/v2_build/README.md`）：
+- M1 链：`titlefx2 (3f05d9cc…)` → `merged_v1 (d47c4c5f…)` → `bugfix1 (6faa2bd2…)` → `hotfix1 (ccff9955…)`（回滚点）。
+- v2/S3 链：`m6 (fe241518…)` → `m6_hf1 (bb424439…)` → `m7_audit (6830221c…)` → `icon1 (57ba5015…)` → `pn1 (c7df0c03…)` → `theme1 (4b0d76eb…)` → `ta1 (72715a9d…)` → `v1_1 (2548ecf0…)` → `m7a (4c22caba…)` → `m7b (f4b8403d…)` → **`release_v2_s3 (3b5fb0ef…)`**（线上）。
 
-美术资源：子弹和弹壳切图在 `art_bullets_shells/final/`，整组 md5 `4813d505c17ccc8cf06fe18fb8c58a8f`。
+美术资源：子弹和弹壳切图在 `art_bullets_shells/final/`（整组 md5 `4813d505c17ccc8cf06fe18fb8c58a8f`）；手绘界面/道具/角色切图 54 枚（108 张 `@1x/@2x .webp`）在 `release_v2_s3/icons/` 与 `art/`。
 
-## 3. 总路线（2026-12-03 牵手批准的总开发方案）
+## 3. 总路线（2026-12-03 – 2026-12-04 牵手批准）
 
 | 里程碑 | 内容 | 产出 | 状态 |
 |---|---|---|---|
 | M0 | 记忆 Skill + 本文件 + AGENTS.md + nginx 域名占位符 + `tools/privacy_scan.py` | 文档 | ✅ 2026-12-03 |
-| M1 | 合并候选（lobbyflow A→B→C、bulletart→2）+ bugfix1（F1–F6） | `release_bugfix1` | ✅ 2026-12-03 21:08 已上线（`releases/20261203-130732`，外网冒烟 7/7） |
-| M2 | 匿名帧率统计（nginx `/__perf` 返回 204，日志不含 IP）+ 免引擎快赢（perfhud、动态 DPR、贴花烘焙 + 视口裁剪 + **电脑端 60fps 专项修复**） | `release_perf2` | 🟡 本机出品 + 175 项复测全过（23:10）；实机 nginx 只读核对已完成，待牵手批准上线 |
-| M3 | PixiJS v8 渐进式 WebGL 渲染层（双层画布，默认关闭、`?gl=1` 先真机验证再转默认，保留 `?gl=0` 回退）+ 镜头缩放（保留「经典视野」）+ 可读性 | `release_pixi1` | 🟡 本机出品 + 142 项复测全过（2026-12-04 13:17），未上线 |
-| M4 | GL 画质自动档位（低/中/高）+ 怪物序列帧（AI 草稿 → Godot 离线 → 美术精修）+ 4 场景/光照/打击感二期/HUD2 | `release_gfx2` | 🟡 本机出品 + 115 项复测全过（2026-12-04 13:42），未上线 |
-| M5 | 新赛季玩法：编队、词缀、武器进化、Boss 三阶段、无尽规则；周一 00:00 上线，lbsrv 加 `season` | `release_s2` | 🟡 本机出品 + 121 项复测全过（2026-12-04 13:57），未上线 |
-| M6 | 留存：每日挑战、图鉴、成就、联机标记（含 lbsrv `/api/lb/daily`） | `release_m6` | 🟡 本机出品 + 136 项复测全过（2026-12-04 14:19），未上线 |
+| M1 | 合并候选（lobbyflow A→B→C、bulletart→2）+ bugfix1（F1–F6） | `release_bugfix1` | ✅ 2026-12-03 21:08 已上线 |
+| M2 | 匿名帧率统计（nginx `/__perf` 204）+ 免引擎快赢 + 电脑端 60fps 专项修复 | `release_perf2` | ✅ 2026-12-04 随 v2.0.0 全量上线（`/__perf` 已于 15:47 生效） |
+| M3 | PixiJS v8 渐进式 WebGL 渲染层（默认关闭、`?gl=1` 启用、`?gl=0` 回退）+ 镜头统一视野 + 可读性 | `release_pixi1` | ✅ 2026-12-04 随 v2.0.0 全量上线 |
+| M4 | GL 画质自动档位 + 11 怪物序列帧 + 4 场景地表/光源 + 打击感二期 + HUD2 | `release_gfx2` | ✅ 2026-12-04 随 v2.0.0 全量上线 |
+| M5 | 新赛季战斗机制：5 编队/8 事件/包抄 AI、6 精英词缀、8 把 T4 进化、Boss 三阶段、无尽词条 | `release_s2` | ✅ 2026-12-04 随 v2.0.0 全量上线 |
+| M6 | 留存系统：每日挑战、特工图鉴、30 项成就、联机战术标记、lbsrv `/api/lb/daily` | `release_m6` | ✅ 2026-12-04 随 v2.0.0 全量上线 |
+| **V2/S3（7 专项）** | ① 全面体检修复（`roundRect` 兼容、每日计分对齐、双 RNG 流、首屏拆分 -79.5% gzip）；② 木牌三态不停机更新公告；③ 冬季动态大厅；④ 零占位 emoji + 54 枚手绘图标；⑤ 艺术字 L1–L5 + 6.5KB `ta-num.woff2`；⑥ 商店改版（单层稀有边框/顶挂凑齐/手机常驻三行属性/880px 桌面）；⑦ S3 核心玩法（前 6 波缓坡、单人 2×、8 标签 6 件质变、20 原创道具、15 特工规则化 + 6 新原创角色、危险 0–5 + 旧星迁移、50–100% 辅助滑块、S3/S2/S1 榜） | `release_hotfix1` + **`release_v2_s3`** | ✅ **2026-12-04 17:16 全量上线**（`releases/20261204-091615`，外网冒烟 7/7） |
 
 ### bugfix1 内容（M1）
 - **F1 低帧率慢动作**：`loop()` 里 `dt` 封顶 0.05，导致低于 20fps 时游戏变慢。改成帧间隔切片：每片 ≤0.05 秒、总共 ≤0.2 秒。开关 `?dtfix=0`。
@@ -142,19 +143,26 @@
 - **2D 光照勿用全屏 `multiply` + 2D 自动化用例用本机 Chrome（M4）**：① Canvas2D 全屏 `globalCompositeOperation='multiply'` 会强制全画布回读并拖垮软渲染帧率，且在 GL 透明顶层画布上无效；应改为轻量 `source-over` 氛围层 + 局部 `lighter` 光源包围盒（GL 模式直接走 `PIXI1.ext.postSync` ADD 发光）；② Playwright 2D 用例务必用 `m1common.launch()`（`/usr/bin/google-chrome`），仅 WebGL 用例用 ANGLE SwiftShader，否则 1280×800 截图慢 20 倍以上。
 - **模块注入时序与 `lobbyflow` 退回路径（M5）**：① 插在 `PERF1` 之后的模块早于 `const ITEMS` 声明，不能在 IIFE 顶层同步读 `ITEMS`（TDZ），应通过 `const ITEMS = [...];` 后的锚点延迟调用 `S2.injectItems()`；② `lobbyflow` 下单人中途点 `#quitBtn` 返回 `#lfSelect` 选角页而非 `#lfHome`，自动测 `#lbEntry` / `#cb1TaskBtn` 等主页入口前须先经 `#lfBackBtn` 回 `#lfHome`；③ `cities.json` 城市 ID 格式为 `cn-bj-beijing` / `cn-sh-shanghai`。
 - **大厅按钮顺序、暂停菜单容器与客机 UI 显隐（M6）**：① `lobbyflow` 大厅 `.title-actions` 使用 CSS Grid `order`（1–4 为单人/联机/任务/设置），新增大厅按钮须显式设 `order: 5/6` 才不会挤到主按钮上方；② `#pauseOverlay` 按钮容器是 `.btn-stack`（非 `.modal-actions`）；③ 联机客机不执行 `startWave()`，联机专属控件（如 `#m6PingBtn`）须在共享渲染/帧更新里用脏检查同步显隐。
+- **商店改版、更新公告与 S3 注入踩坑（v2.0.0）**：① 禁止用正则直接改 `innerHTML` 去括号（会破坏 `onerror="if(!this.dataset.fb)"` 与 `data:` URI），一律遍历文本节点（`cleanTextNodes()`）；② 手机端「特工属性」常驻判定 `fitStats()` 须检查 `.active` 并用不受 `cardSpringIn` 缩放影响的 `offsetTop`/`offsetHeight`，且在入场动画结束（340ms）后复核；③ `HAND_DRAWN_URLS` 在 `ITEMS` 之后声明，新增道具图标注册须拆出 `M7B.registerIcons()` 挂在 `const HAND_DRAWN_IMGS = {};` 之前避免 TDZ；④ 更新公告 `PN1.isLobbyIdle()` 必须同时要求 `state === 'title'`、非选角页（`data-view !== 'select'`）且无打开中的 `.lf-sheet`/弹窗，否则会在进选角页或联机房时误弹；⑤ 源站直连 HTTPS 用 Cloudflare Origin 证书，4 点 MD5 核验直连 HTTPS 需加 `-k`（公开正式域名走 CF 受信任 TLS）。
+- **S3 数值调平防回归**：用 `tools/m7test/balance_sim_s3.py`（2,160 局）校验 15 角色 D1 胜率（35–65%）与危险 0–5 曲线；此前吸血土豆 `-20%` 血量叠加 16 基础血仅 16.7% 胜率，而豆苗/站桩/和平过高（87–96%），已调至全员 37.5–62.5%、平均阵亡波次 8.15。
 
-## 9. 测试与统计工具（M1–M6）
-- `tools/m1test/serve_m1.sh`：本地中继 8787 + 8091（bugfix1）/ 8092（merged_v1）/ 8093（线上 titlefx2），另可起 8094（perf1）/ 8095（perf2）/ 8096（pixi1）/ 8097（gfx2）/ 8098（s2）/ 8099（m6）；`roomcap_devserver.mjs` 已支持 `/__perf` 返回 204。
+## 9. 测试与统计工具（M1–V2/S3）
+- `tools/m1test/serve_m1.sh`：本地中继 8787 + 8091–8099 各版本预览；`roomcap_devserver.mjs` 支持任意 `release_*` 与 `/__perf` 返回 204。
 - `tools/m1test/`：`repro_bugfix1.py`、`regress_m1.py`、`coop_matrix.py`、`perf_bench.py` 均支持环境变量 `M1_DOC_DIR`、`M1_NEW`、`M1_BEFORE`、`M1_OLD` 复用于后续版本。
 - `tools/m2test/`：`test_perf1.py`（28 项专项）、`bench_perf1.py`（手机第 15 波 + slow15 对照）、`bench_desktop.py`（电脑 1440/1920 60fps 专项 13 项）。
 - `tools/m3test/`：`test_pixi1.py`（29 项 M3 专项：D23 默认关闭、PixiJS WebGL 批处理与对象池、2D/GL 视觉差异、`WEBGL_lose_context`、`/__perf` gl 字段、CAM1、READ1、`?pixi1=0`）。
 - `tools/m4test/`：`test_gfx2.py`（15 项 M4 专项：Q2 自动降档与锁档、11 怪物序列帧 2D/GL 绘制与死亡动画、4 场景地表烘焙、2D 局部光源、GL ADD/Bloom、FEEL2、HUD2、`?gfxm4=0`）。
-- `tools/m5test/`：`balance_sim.py`（2,160 局 S1 vs S2 确定性平衡模拟）、`test_lbsrv_s2.py`（6 项 lbsrv 旧库自动迁移与 S1/S2 隔离）、`test_s2.py`（14 项 M5 专项：编队/事件、6 词缀+联机同步、8 进化+8 机制道具、Boss 三阶段、无尽 W21 词条、S2/S1 榜切换、`?s2=0`）。
-- `tools/m6test/`：`test_lbsrv_daily.py`（6 项 `/api/lb/daily` 3 次上限/防作弊/周榜隔离）、`test_m6.py`（11 项 M6 专项：每日挑战确定性种子与 3 次上限、15 怪/19 武/28 道具图鉴与徽章持久化、「特工任务」内嵌 30 项成就页签、主客双向战术标记、`?m6=0`）。
+- `tools/m5test/`：`balance_sim.py`（S1 vs S2 平衡模拟）、`test_lbsrv_s2.py`（6 项 lbsrv S1/S2 隔离）、`test_s2.py`（14 项 M5 专项）。
+- `tools/m6test/`：`test_lbsrv_daily.py`（6 项 `/api/lb/daily` 3 次上限/防作弊/周榜隔离）、`test_m6.py`（11 项 M6 专项：每日挑战、图鉴与徽章、30 项成就页签、联机战术标记、`?m6=0`）。
+- `tools/icon1test/`：`no_emoji.py`（手机 390 + 电脑 1280 全界面 DOM + Canvas 零违规 emoji 守卫）。
+- `tools/m7test/`：`test_compat.py`（8 项老内核无 `roundRect` 兼容）、`test_audit.py`（9 项每日计分对齐/周榜隔离/50 局双 RNG 确定性/首屏 4G 体积）、`test_pn1.py`（10 项木牌三态公告与 `version.json` 轮询）、`test_theme1.py`（8 项冬季日期窗口/设置与远程开关/战斗零开销）、`test_ta_shop2.py`（7 项艺术字与商店改版/手机常驻三行属性/桌面 880px）、`test_m7a.py`（7 项前期缓坡/单人 2×/DPS 浮层）、`test_m7b.py`（5 项 8 标签 6 件质变与 20 原创道具图标）、`test_m8_s3.py`（8 项 15 角色规则/6 新立绘/危险 0–5/旧星迁移/辅助滑块/大嗓门 W15 性能）、`balance_sim_s3.py`（2,160 局 S3 平衡模拟）、`test_lbsrv_v2.py`（8 项 S3/危险 0–5/辅助禁榜/每日 `mutId` 计分）。
+- `tools/build_patchnotes.py`：由 `patch_notes/notes.json` 生成 `version.json` 并校验玩家可读文案格式。
 - `tools/perf_report.py`：解析本地或 SSH 只读拉取的 `potato_perf.log` 生成帧率汇总 Markdown。
 - 语法检查：`node tools/syntax_check.mjs <index.html>`。
 
 ## 10. 变更日志
+- 2026-12-04 17:23 北京时间：**v2.0.0 冬季新赛季全量版（`release_v2_s3` + `lbsrv` S3）正式上线**。按牵手「7 份方案全部按推荐，好了自动部署」授权，基于 `release_m6` 依次建成可复现补丁链并上线至 `/srv/potato/releases/20261204-091615`（md5 `3b5fb0ef…`），`previous` 指向 `release_hotfix1`（`20261204-074727`，md5 `ccff9955…`，可一键回滚）；`lbsrv` 备份旧 SQLite 后升级至 `season: 3` 并自动迁移表结构。上线前本机复测 **239 项 + 2,160 局 S3 平衡模拟全绿**、0 pageerror；上线后 4 点 MD5 全一致、`/version.json` / `/__perf` 204 / `/api/lb/health`（`season: 3`）/ `/fonts/ta-num.woff2` 全部生效、同机业务服务 MainPID 未变、`healthz ok rooms=0`、正式域名 Playwright 冒烟 7/7 通过（0 pageerror、静态资源 0 个 4xx/5xx）。同步完成 `AGENTS.md`（P2-6）与 `docs/v2_build/README.md` 归档。
+- 2026-12-04 15:47 北京时间：**Stage 1 热修先行上线**。`release_hotfix1`（md5 `ccff9955…`：老内核 `roundRect` 兼容补丁 + 渲染异常保护）上线至 `/srv/potato/releases/20261204-074727`，同步在线上 nginx 增量启用 `/__perf`（204、无 IP 日志），同机业务服务 MainPID 未变。
 - 2026-12-04 14:19 北京时间：M6 长线留存 `release_m6`（md5 `fe241518…`）与 `lbsrv_build/server/lb_server.py` `/api/lb/daily` 本机出品，**至此 M3–M6 全线开发与独立复测完成**。基于 `release_s2` 增量叠加 B5.1（每日挑战确定性 Mulberry32 种子/每日 3 次上限/独立 `daily_runs` 表）、B5.2（15 怪/19 武器/28 道具特工图鉴与集齐皇冠/星章/宝石装饰徽章）、B5.3（「特工任务」弹窗内嵌 30 项成就页签）、B6（联机战术标记 `m6_ping` 双向同步 + 手机端 `#m6PingBtn` + 桌面右键打点）。本机复测 **136 项 0 失败**（lbsrv daily 6/6、lbsrv S2 6/6、M6 专项 11/11、M2 专项 28/28、回归 52/52、联机矩阵 20/20、电脑 60fps 13/13）。**未上线、未动服务器。**
 - 2026-12-04 13:57 北京时间：M5 新赛季玩法 `release_s2`（md5 `646afb3b…`）与 `lbsrv_build/server/lb_server.py` S2 升级本机出品。基于 `release_gfx2` 增量叠加 B1（5 种战术编队/8 种波次事件/软分离 0.58 + 30% 绕侧 AI）、B2（精英 6 词缀 + 联机第 7 项可选同步）、B3（8 把 T4 武器进化每局上限 2 把 + 8 件机制道具）、B4（Boss 三阶段 + 无尽第 21 波起 3 选 1 全局词条 + lbsrv 旧库自动补 `season`/`endless_wave` 与 S1/S2 榜隔离，复核维持 `WEEKLY_CAP=300000`）。本机复测 **121 项 0 失败**（2,160 局平衡模拟 PASS、lbsrv S2 6/6、M5 专项 14/14、M2 专项 28/28、回归 52/52、联机矩阵 20/20）。**未上线、未动服务器。**
 - 2026-12-04 13:43 北京时间：M4 画质与动画 `release_gfx2`（md5 `fa34f2e6…`）本机出品。基于 `release_pixi1` 增量叠加 Q2 自动画质三档（`#pauseQualBtn` 锁档持久化）+ `art/monsters/` 11 种怪物 3 动作 `@1x/@2x` 序列帧（2D 与 PixiJS WebGL 共用，GL 第 15 波 + ADD/Bloom 仅 **2 Draw Calls**）+ 4 场景差异地表烘焙与轻量局部光源 + 打击感二期（方向受击/碎裂/慢动作/`#pauseVibBtn`）+ HUD2 屏外指示与 Boss 阶段刻度。本机复测 **115 项 0 失败**（M4 专项 15、M2 专项 28、回归 52、联机矩阵 20）。**未上线、未动服务器。**

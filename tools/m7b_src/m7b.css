@@ -1,0 +1,9 @@
+/* [TAG_SET][ITEM_TRADE] M7b 套装预览角标与取舍道具微调 */
+html.shop2 #shopGrid .shop-item .m7b-syn-prev {
+  font-size: 9.5px; font-weight: 900; padding: 1px 6px 2px; border-radius: 0 0 7px 7px;
+  border: 1.5px solid #0e0907; border-top: 0; margin-right: auto; white-space: nowrap;
+  background: #33271e; color: #ffe08a;
+}
+html.shop2 #shopGrid .shop-item .m7b-syn-prev.complete {
+  background: linear-gradient(180deg, #ffe07a, #f0a52a); color: #1a1206;
+}

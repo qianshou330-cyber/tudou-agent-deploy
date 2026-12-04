@@ -6,6 +6,15 @@ release_lobbyflow_c/
 release_bulletart/
 release_bulletart2/
 release_merged_v1/
+release_m6_hf1/
+release_m7_audit/
+release_icon1/
+release_pn1/
+release_theme1/
+release_ta1/
+release_v1_1/
+release_m7a/
+release_m7b/
 # 依赖与缓存
 node_modules/
 __pycache__/
@@ -18,3 +27,5 @@ docs/pixi1_build/**/*.png
 docs/gfx2_build/**/*.png
 docs/s2_build/**/*.png
 docs/m6_build/**/*.png
+docs/hotfix1_build/**/*.png
+docs/v2_build/**/*.png

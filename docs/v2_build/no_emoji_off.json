@@ -1,0 +1,28 @@
+{
+ "name": "no_emoji_off",
+ "time_bj": "2026-12-04 16:06:30",
+ "n": 2,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "m390: ?noicon1=1 关闭开关生效且 0 pageerror",
+   "pass": true,
+   "info": {
+    "ic_on": false,
+    "errs": []
+   }
+  },
+  {
+   "name": "d1280: ?noicon1=1 关闭开关生效且 0 pageerror",
+   "pass": true,
+   "info": {
+    "ic_on": false,
+    "errs": []
+   }
+  }
+ ],
+ "errors": {},
+ "extra": {},
+ "sec": 23.0
+}

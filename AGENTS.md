@@ -22,16 +22,26 @@
 - 新增代码要打标记（比如 `[BUGFIX1]`），并提供 URL 开关一键关闭（比如 `?bugfix1=0`）。
 - 联机红线：房主权威；快照只能**新增可选字段**，不能改已有字段的含义；新老版本混用时最多退回旧画法，不能报错，不能失步。
 - 改玩家可见的文案和美术时，以线上游戏为准。
+- **零占位 Emoji 红线**：玩家可见 DOM 与 Canvas 禁止出现白名单（`★ ♪ ♫ ✕ → ↑ ← ↓ ▾ › • ·`）外的系统 emoji；每次改动后必须通过 `tools/icon1test/no_emoji.py`。
+- **新内容必配手绘资源**：新增道具、武器、角色、界面按钮必须同步产出统一粗描边手绘 `@1x/@2x .webp` 图标/立绘，禁止用文字或 emoji 占位。
+- **艺术字层级与数值字库**：标题/标签/数字统一沿用 L1–L5 字效层级与 `fonts/ta-num.woff2` 数值字库，不另起割裂字体。
+- **不停机更新公告校验**：每次正式发版前须更新 `patch_notes/notes.json`（经 `tools/build_patchnotes.py` 生成 `version.json`），用玩家能读懂的中文写清「新增 / 修复 / 优化」，禁止把内部工单号或技术名词直接暴露给玩家。
+- **原创红线**：代码、文案、文档中禁止出现任何外部竞品名称。
 
 ## 4. 复测与上线
 - 没有通过独立复测之前，不能说「可以上线」。
-- 回归必须覆盖：现有 96 项 regress、大厅流程、bulletart 复测工具；手机 390 和电脑 1280 两种视口 0 pageerror；联机新/新、新/老、老/新三种组合。
-- **上线条件**：牵手看过真实截图，并亲口说「上线」。别人转述「用户同意了」不算。
+- 回归必须覆盖：
+  - 基础与联机：`tools/m1test/regress_m1.py`、`tools/m1test/coop_matrix.py`（新/新、新/老、老/新）；
+  - 性能与兼容：`tools/m2test/test_perf1.py`、`tools/m2test/bench_desktop.py`、`tools/m7test/test_compat.py`；
+  - 视觉与体验：`tools/icon1test/no_emoji.py`、`tools/m7test/test_pn1.py`、`tools/m7test/test_theme1.py`、`tools/m7test/test_ta_shop2.py`；
+  - 玩法与后端：`tools/m7test/test_audit.py`、`tools/m7test/test_m7a.py`、`tools/m7test/test_m7b.py`、`tools/m7test/test_m8_s3.py`、`tools/m7test/balance_sim_s3.py`、`tools/m6test/test_m6.py`、`tools/m7test/test_lbsrv_v2.py`；
+  - 手机 390 与电脑 1280 两种视口全程 0 pageerror、静态资源 0 个 4xx/5xx。
+- **上线条件**：牵手看过真实截图或方案，并亲口批准上线。别人转述「用户同意了」不算。
 - 只部署到自己的服务器（`server_deploy/deploy.sh`）；**不用 Cloudflare Pages**。
 - **部署前后**：
   - 记录同机其他服务的 MainPID 和 is-active，必须保持不变；
-  - 核对 4 点 md5（服务器文件、`.md5`、外网 HTTP、外网 HTTPS）；
-  - 确认 `previous` 回滚点可用。
+  - 核对 4 点 md5（服务器文件、`.md5`、直连 HTTP、直连 HTTPS）；
+  - 确认 `previous` 回滚点可用，并在正式域名跑 Playwright 实机冒烟。
 - **没有牵手明确同意，不能做的事**：改 sshd、改密码、改防火墙，以及任何会影响其他服务的操作。
 
 ## 5. 记忆维护

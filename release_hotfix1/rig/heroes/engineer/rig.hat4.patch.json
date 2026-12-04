@@ -1,0 +1,61 @@
+{
+  "_note": "替换型：装备 hat4_engineer 时 bone \"hat\" 的 part 指向 \"hat4\"（枢轴 (208,80)、z72、父骨骼 face 不变；x/y/w/h 按下列值）。另新增 bone \"hat4_glow\"（parent hat）挂头灯光晕小件，程序可做呼吸/加色混合（globalCompositeOperation=\"lighter\"），卸下时移除。",
+  "equip": {
+    "swap_bone_part": {
+      "hat": "hat4"
+    },
+    "add_bones": [
+      {
+        "name": "hat4_glow",
+        "parent": "hat",
+        "pivot": [
+          251.0,
+          45.0
+        ],
+        "part": "hat4_glow"
+      }
+    ],
+    "points_override": {
+      "headTop": [
+        208.0,
+        3.0
+      ]
+    }
+  },
+  "parts": {
+    "hat4": {
+      "file": "hat4.webp",
+      "x": 64,
+      "y": 2,
+      "w": 264,
+      "h": 134,
+      "pivot": [
+        208.0,
+        80.0
+      ],
+      "z": 72
+    },
+    "hat4_glow": {
+      "file": "hat4_glow.webp",
+      "x": 207.0,
+      "y": 1.0,
+      "w": 88,
+      "h": 88,
+      "pivot": [
+        251.0,
+        45.0
+      ],
+      "z": 73
+    }
+  },
+  "bone_hat_pivot": [
+    208.0,
+    80.0
+  ],
+  "points": {
+    "lampCenter": [
+      251.0,
+      45.0
+    ]
+  }
+}

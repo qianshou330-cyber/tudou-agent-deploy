@@ -1,0 +1,132 @@
+/* [SHOP2] 商店界面全面改版：单层品质框 + 顶部吊牌 + 粗墨边木牌系按钮 + 套装凑齐高亮 + 数值绿红 + 动态常驻属性面板 + 电脑加宽；?shop2=0 一键关 */
+html.shop2 #shopOverlay .shop-header { align-items: center; gap: 8px; }
+html.shop2 #shopOverlay .shop-title-group { flex: 1; min-width: 0; justify-content: space-between; gap: 6px; }
+html.shop2 #shopTitle { text-align: left; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+html.shop2 #shopTitle .sd-br { display: none; }
+html.shop2 #shopTitle .sd-fortune {
+  font-size: 11px; padding: 1px 8px; border-radius: 7px; border: 1.5px solid #0e0907;
+  background: #2b3a1f; color: #d9f99d;
+}
+html.shop2 #statsToggleBtn { white-space: nowrap; flex: 0 0 auto; min-width: 66px; }
+html.shop2 .shop-mat {
+  border: 2.5px solid #0e0907 !important; background: linear-gradient(180deg, #2f4a2a, #1e3220) !important;
+  box-shadow: 0 3px 0 #0e0907; color: #bbf7d0 !important; font-size: 16px !important; padding: 3px 10px !important;
+}
+
+/* 商品卡：去掉压字的内缩 ::after 框，改为单层 3px 墨色外框 + 2px 稀有度色内描边；旧内核不支持 color-mix 时安全退回棕底 */
+html.shop2 #shopGrid .shop-item {
+  --rc: #746453;
+  border: 3px solid #0e0907 !important; border-radius: 14px !important;
+  background: linear-gradient(180deg, #3c2e23 0%, #2b2017 44%, #211811 100%) !important;
+  box-shadow: 0 3px 0 #0e0907, inset 0 0 0 2px var(--rc) !important;
+  padding: 16px 10px 10px !important; gap: 7px !important;
+  justify-content: flex-start !important; min-height: 170px;
+}
+@supports (background: color-mix(in srgb, red 20%, black)) {
+  html.shop2 #shopGrid .shop-item {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--rc) 26%, #3b2c21) 0%, #2c2118 42%, #221912 100%) !important;
+  }
+}
+html.shop2 #shopGrid .shop-item.tier-2 { --rc: #3b8cff; }
+html.shop2 #shopGrid .shop-item.tier-3 { --rc: #b06cff; box-shadow: 0 3px 0 #0e0907, inset 0 0 0 2px var(--rc), 0 0 10px rgba(176,108,255,0.34) !important; }
+html.shop2 #shopGrid .shop-item.tier-4 { --rc: #f0a52a; box-shadow: 0 3px 0 #0e0907, inset 0 0 0 2px var(--rc), 0 0 12px rgba(240,165,42,0.42) !important; }
+html.shop2 #shopGrid .shop-item::after { display: none !important; content: none !important; }
+
+/* 稀有度与状态标签改成卡顶吊牌，不占卡片正文高度 */
+html.shop2 #shopGrid .shop-item .shop-card-top { position: absolute; top: 0; left: 10px; right: 10px; margin: 0; min-height: 0; z-index: 3; }
+html.shop2 #shopGrid .shop-item .tier-badge {
+  border-radius: 0 0 8px 8px !important; padding: 1px 8px 2px !important; font-size: 10px !important;
+  background: var(--rc) !important; color: #fff8ee; border: 2px solid #0e0907 !important; border-top: 0 !important;
+}
+html.shop2 #shopGrid .shop-item.tier-1 .tier-badge { background: #6f6050 !important; }
+html.shop2 #shopGrid .shop-item.tier-4 .tier-badge { color: #1a1206 !important; text-shadow: none !important; }
+html.shop2 #shopGrid .shop-item .sd-tag { border-top: 0 !important; border-radius: 0 0 8px 8px !important; }
+
+/* 头部：大图标 + 名字 + 紧凑标签（凑齐套装=金底，推进套装=金边） */
+html.shop2 #shopGrid .shop-item-head { gap: 8px; align-items: center; }
+html.shop2 #shopGrid .shop-icon {
+  width: 50px !important; height: 50px !important; border-radius: 12px; border: 2.5px solid #0e0907 !important;
+  background: radial-gradient(circle at 50% 42%, #3a2d22 0%, #16100c 78%) !important;
+  box-shadow: 0 2px 0 #0e0907 !important;
+}
+@supports (background: color-mix(in srgb, red 20%, black)) {
+  html.shop2 #shopGrid .shop-icon {
+    background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--rc) 45%, #2a2018) 0%, #16100c 78%) !important;
+  }
+}
+html.shop2 #shopGrid .shop-icon-img { width: 43px !important; height: 43px !important; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.6)); }
+html.shop2 #shopGrid .shop-name { font-size: 15px; font-weight: 900; letter-spacing: 0.02em; margin-bottom: 3px; }
+html.shop2 #shopGrid .shop-name.tier-text-1 { color: #f3ead9; }
+html.shop2 #shopGrid .shop-type { font-size: 10px; color: #cbb99f; gap: 3px; flex-wrap: nowrap; }
+html.shop2 #shopGrid .syn-tag {
+  font-size: 10px; padding: 0 5px; line-height: 15px; border-radius: 5px;
+  background: rgba(0,0,0,0.35); border: 1.5px solid #0e0907; color: #e9dcc6; white-space: nowrap;
+}
+html.shop2 #shopGrid .syn-tag.warm { border-color: #d9a432; color: #ffe08a; }
+html.shop2 #shopGrid .syn-tag.hot { background: linear-gradient(180deg, #ffe07a, #f0a52a); color: #1a1206; border-color: #0e0907; text-shadow: none !important; }
+
+/* 描述：最多 3 行，+数值绿色、-数值红色 */
+html.shop2 #shopGrid .shop-desc {
+  flex: 1 1 auto; font-size: 11.5px; line-height: 1.42; color: #eadfcb;
+  -webkit-line-clamp: 3; max-height: calc(1.42em * 3); padding: 0 1px;
+}
+html.shop2 #shopGrid .shop-desc b.up { color: #86ef6c; font-weight: 900; }
+html.shop2 #shopGrid .shop-desc b.dn { color: #ff7a6b; font-weight: 900; }
+
+/* 购买与锁定按钮：永远贴底对齐，统一粗墨边立体风格 */
+html.shop2 #shopGrid .shop-item-actions { margin-top: auto; gap: 6px; }
+html.shop2 #shopGrid .buy-btn {
+  min-height: 36px !important; border-radius: 10px !important; border: 2.5px solid #0e0907 !important;
+  background: linear-gradient(180deg, #7be36a 0%, #3fb64a 55%, #2f9a3c 100%) !important; color: #fff !important;
+  font-size: 16px !important; font-weight: 900;
+  box-shadow: 0 3px 0 #0e0907, inset 0 2px 0 rgba(255,255,255,0.34) !important;
+  text-shadow: 1px 0 0 #0e0907,-1px 0 0 #0e0907,0 1px 0 #0e0907,0 -1px 0 #0e0907,0 2px 0 #0e0907;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+}
+html.shop2 #shopGrid .buy-btn:disabled { background: linear-gradient(180deg, #4a3b30, #33281f) !important; color: #ff7a6b !important; box-shadow: 0 3px 0 #0e0907 !important; }
+html.shop2 #shopGrid .shop-item.sold .buy-btn:disabled { color: #cbb99f !important; }
+html.shop2 #shopGrid .lock-btn {
+  width: 36px !important; min-height: 36px !important; border-radius: 10px !important; border: 2.5px solid #0e0907 !important;
+  background: linear-gradient(180deg, #4a3b30, #33281f) !important; color: #d8c8ae !important; box-shadow: 0 3px 0 #0e0907 !important;
+}
+html.shop2 #shopGrid .lock-btn.locked { background: linear-gradient(180deg, #ffe07a, #f0a52a) !important; color: #1a1206 !important; }
+html.shop2 #shopGrid .shop-item.is-locked { outline: 2.5px dashed #ffc23a; outline-offset: 2px; }
+html.shop2 #shopGrid .shop-item.sold { opacity: 0.56 !important; filter: grayscale(0.7); }
+
+/* 套装栏：激活=金牌，未激活=小暗牌 */
+html.shop2 #synergyBar { gap: 5px; padding: 2px 1px 4px; }
+html.shop2 .syn-pill {
+  border: 2px solid #0e0907 !important; background: #2b211a !important; color: #b9a98f !important;
+  box-shadow: 0 2px 0 #0e0907; border-radius: 8px !important; white-space: nowrap; padding: 2px 7px !important;
+}
+html.shop2 .syn-pill.active { background: linear-gradient(180deg, #ffe07a, #f0a52a) !important; color: #1a1206 !important; text-shadow: none !important; }
+html.shop2 .syn-pill.active * { color: #1a1206 !important; text-shadow: none !important; }
+
+/* 特工属性面板（手机高屏由 JS 动态量高度决定常驻或退回按钮，绝不压扁） */
+html.shop2 #statsDrawer {
+  background: linear-gradient(180deg, #2b2119, #211812); border: 2.5px solid #0e0907; border-radius: 12px;
+  box-shadow: inset 0 0 0 1.5px rgba(255,226,170,0.12); padding: 19px 6px 6px; position: relative; gap: 3px;
+}
+html.shop2 #statsDrawer::before { content: '特工属性'; position: absolute; left: 8px; top: 3px; font-size: 10.5px; font-weight: 900; color: #ffd36a; }
+html.shop2 #statsDrawer .stat-cell { background: rgba(0,0,0,0.26); padding: 2px 4px; border-radius: 5px; font-size: 10px; color: #d8c8ae; }
+html.shop2 #statsDrawer .stat-cell.z span:last-child { color: #8b7d6a !important; }
+html.shop2 #statsDrawer .stat-cell.neg span:last-child { color: #ff7a6b !important; }
+html.shop2.sp-pin-stats #shopOverlay .screen-card > * { order: 0; }
+html.shop2.sp-pin-stats #shopOverlay .shop-grid { flex-shrink: 0 !important; overflow: visible !important; }
+html.shop2.sp-pin-stats #shopOverlay #statsDrawer { display: grid !important; order: 1; grid-template-columns: repeat(5, 1fr); margin: 4px 0 2px; flex-shrink: 0; }
+html.shop2.sp-pin-stats #shopOverlay .shop-footer { order: 2; }
+html.shop2.sp-pin-stats #statsToggleBtn { display: none !important; }
+
+@media (max-width: 639px) {
+  html.shop2 #shopOverlay .shop-grid { gap: 8px; margin-bottom: 8px; }
+  html.shop2 #shopOverlay .section-label { margin: 7px 0 5px; }
+  html.shop2 #shopGrid .shop-icon { width: 46px !important; height: 46px !important; }
+  html.shop2 #shopGrid .shop-icon-img { width: 40px !important; height: 40px !important; }
+}
+@media (min-width: 640px) {
+  html.shop2 #shopGrid .shop-item { min-height: 202px; }
+  html.shop2 #shopGrid .shop-name { font-size: 14px; }
+}
+@media (min-width: 1100px) and (min-height: 700px) {
+  html.shop2 #shopOverlay .screen-card { max-width: 880px; }
+}

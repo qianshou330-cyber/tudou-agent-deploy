@@ -1,0 +1,49 @@
+{
+  "total_runs": 2160,
+  "avg_death_wave": 8.15,
+  "danger_win_rates_pct": {
+    "危险0": 97.22,
+    "危险1": 48.33,
+    "危险2": 21.39,
+    "危险3": 10.83,
+    "危险4": 3.33,
+    "危险5": 1.39
+  },
+  "char_d1_win_rates_pct": {
+    "balanced": 37.5,
+    "brawler": 62.5,
+    "ranger": 37.5,
+    "engineer": 62.5,
+    "demoman": 37.5,
+    "vampire": 45.83,
+    "detective": 50.0,
+    "shopkeeper": 50.0,
+    "orchard": 54.17,
+    "onearm": 50.0,
+    "ironhead": 50.0,
+    "turretbro": 54.17,
+    "loudmouth": 50.0,
+    "pacifist": 45.83,
+    "sprout": 37.5
+  },
+  "tag_d1_win_rates_pct": {
+    "枪械": 43.75,
+    "利刃": 50.0,
+    "精准": 45.83,
+    "工程": 62.5,
+    "重型": 43.75,
+    "原始": 50.0,
+    "科技": 47.92,
+    "速射": 50.0
+  },
+  "max_tag_ratio": 1.27,
+  "checks": {
+    "avg_death_wave_ge_8": true,
+    "d1_win_45_55": true,
+    "d3_win_10_20": true,
+    "d5_win_1_5": true,
+    "all_chars_d1_35_65": true,
+    "no_tag_gt_1_5x": true
+  },
+  "all_pass": true
+}

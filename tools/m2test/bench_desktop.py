@@ -24,7 +24,7 @@ R = Rec(OUT, 'bench_desktop')
 
 def mk_custom(b, name, w, h, dpr):
     ctx = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=dpr)
-    ctx.add_init_script("try{localStorage.setItem('tudou_agent_guide_seen_v1','1')}catch(e){}")
+    ctx.add_init_script("try{localStorage.setItem('tudou_agent_guide_seen_v1','1');localStorage.setItem('tudou_pn_seen','9.9.9')}catch(e){}")
     pg = ctx.new_page(); R.errors.setdefault(name, [])
     pg.on('pageerror', lambda e: R.errors[name].append('pageerror: ' + str(e)))
     return ctx, pg

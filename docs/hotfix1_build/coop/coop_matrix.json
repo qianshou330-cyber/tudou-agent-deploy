@@ -1,0 +1,228 @@
+{
+ "name": "coop_matrix",
+ "time_bj": "2026-12-04 15:43:40",
+ "n": 20,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "newH_newG: 建房 + 加入同一房间",
+   "pass": true,
+   "info": "7241"
+  },
+  {
+   "name": "newH_newG: 客机 7 秒内持续收快照（≥100 帧）、看得到怪",
+   "pass": true,
+   "info": {
+    "snaps": 138,
+    "guest_enemies": 4
+   }
+  },
+  {
+   "name": "newH_newG: 新房主暂停只开菜单，客机照常收快照",
+   "pass": true,
+   "info": {
+    "host_state": "playing",
+    "snaps_3s": 52
+   }
+  },
+  {
+   "name": "newH_newG: 第 1 波结束 → 两端都进入商人营业",
+   "pass": true,
+   "info": {
+    "host": true,
+    "guest": true
+   }
+  },
+  {
+   "name": "newH_newG: 两端点「准备好」→ 第 2 波一起开打",
+   "pass": true,
+   "info": {
+    "host": [
+     "playing",
+     2
+    ],
+    "guest": [
+     "playing",
+     2,
+     false
+    ],
+    "path": [
+     [
+      "walk",
+      "ready"
+     ],
+     [
+      "levelup",
+      "wait"
+     ],
+     [
+      "ready(shop)",
+      "inactive"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "newH_newG: 结算两端都出现",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "newH_newG: 两端 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "newH_oldG: 建房 + 加入同一房间",
+   "pass": true,
+   "info": "5159"
+  },
+  {
+   "name": "newH_oldG: 客机 7 秒内持续收快照（≥100 帧）、看得到怪",
+   "pass": true,
+   "info": {
+    "snaps": 137,
+    "guest_enemies": 4
+   }
+  },
+  {
+   "name": "newH_oldG: 新房主暂停只开菜单，客机照常收快照",
+   "pass": true,
+   "info": {
+    "host_state": "playing",
+    "snaps_3s": 50
+   }
+  },
+  {
+   "name": "newH_oldG: 第 1 波结束 → 两端都进入商人营业",
+   "pass": true,
+   "info": {
+    "host": true,
+    "guest": true
+   }
+  },
+  {
+   "name": "newH_oldG: 两端点「准备好」→ 第 2 波一起开打",
+   "pass": true,
+   "info": {
+    "host": [
+     "playing",
+     2
+    ],
+    "guest": [
+     "playing",
+     2,
+     false
+    ],
+    "path": [
+     [
+      "walk",
+      "ready"
+     ],
+     [
+      "levelup",
+      "wait"
+     ],
+     [
+      "levelup",
+      "wait"
+     ],
+     [
+      "ready(shop)",
+      "inactive"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "newH_oldG: 结算两端都出现",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "newH_oldG: 两端 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "oldH_newG: 建房 + 加入同一房间",
+   "pass": true,
+   "info": "7352"
+  },
+  {
+   "name": "oldH_newG: 客机 7 秒内持续收快照（≥100 帧）、看得到怪",
+   "pass": true,
+   "info": {
+    "snaps": 143,
+    "guest_enemies": 2
+   }
+  },
+  {
+   "name": "oldH_newG: 第 1 波结束 → 两端都进入商人营业",
+   "pass": true,
+   "info": {
+    "host": true,
+    "guest": true
+   }
+  },
+  {
+   "name": "oldH_newG: 两端点「准备好」→ 第 2 波一起开打",
+   "pass": true,
+   "info": {
+    "host": [
+     "playing",
+     2
+    ],
+    "guest": [
+     "playing",
+     2,
+     false
+    ],
+    "path": [
+     [
+      "walk",
+      "ready"
+     ],
+     [
+      "levelup",
+      "wait"
+     ],
+     [
+      "levelup",
+      "wait"
+     ],
+     [
+      "ready(shop)",
+      "inactive"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "oldH_newG: 结算两端都出现",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "oldH_newG: 两端 0 pageerror",
+   "pass": true,
+   "info": []
+  }
+ ],
+ "errors": {
+  "newH_newG_host": [],
+  "newH_newG_guest": [],
+  "newH_oldG_host": [],
+  "newH_oldG_guest": [],
+  "oldH_newG_host": [],
+  "oldH_newG_guest": []
+ },
+ "extra": {
+  "oldH_newG_old_host_pause": {
+   "host_state": "playing",
+   "snaps_3s": 52
+  }
+ },
+ "sec": 112.6
+}

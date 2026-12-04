@@ -1,0 +1,71 @@
+{
+  "sheets": [
+    {
+      "file": "icon_items_16.jpg",
+      "cols": 4,
+      "rows": 4,
+      "size1x": 64,
+      "size2x": 160,
+      "names": [
+        "item_orbit_sat", "item_ricochet", "item_revenge_heart", "item_mag_coil",
+        "item_lucky_coin", "item_berserk_mask", "item_flame_boots", "item_scarecrow",
+        "item_crucible", "item_clearance", "item_dicecup", "item_stamp",
+        "item_hotbarrel", "item_sheath", "item_dropturret", "item_megaphone"
+      ]
+    },
+    {
+      "file": "icon_redraw_3.jpg",
+      "cols": 3,
+      "rows": 1,
+      "size1x": 64,
+      "size2x": 160,
+      "names": ["item_hotbarrel", "item_sheath", "item_dicecup"]
+    },
+    {
+      "file": "icon_ui_12.jpg",
+      "cols": 4,
+      "rows": 3,
+      "size1x": 64,
+      "size2x": 160,
+      "names": [
+        "ui_calendar", "ui_book", "ui_pin", "ui_bolt",
+        "ui_shield", "ui_wheat", "ui_warn", "ui_magnifier",
+        "ui_crown", "ui_gem", "ui_bomb", "ui_bell"
+      ]
+    },
+    {
+      "file": "items_g3_a.jpg",
+      "cols": 5,
+      "rows": 2,
+      "size1x": 64,
+      "size2x": 160,
+      "names": [
+        "item_hard_biscuit", "item_gambler_die", "item_iced_soda", "item_mine_pack", "item_mash_armor",
+        "item_lucky_cat", "item_chili_oil", "item_steel_spring", "item_rust_scope", "item_blood_chalice"
+      ]
+    },
+    {
+      "file": "items_g3_b.jpg",
+      "cols": 5,
+      "rows": 2,
+      "size1x": 64,
+      "size2x": 160,
+      "names": [
+        "item_lead_vest", "item_overclock_chip", "item_brass_knuckle", "item_sniper_bipod", "item_volt_capacitor",
+        "item_greed_pouch", "item_thorn_cloak", "item_frost_flask", "item_adrenaline_shot", "item_ancient_totem"
+      ]
+    },
+    {
+      "file": "chars_g4_6.jpg",
+      "cols": 3,
+      "rows": 2,
+      "split": "valley",
+      "size1x": 128,
+      "size2x": 256,
+      "names": [
+        "char_onearm", "char_ironhead", "char_turretbro",
+        "char_loudmouth", "char_pacifist", "char_sprout"
+      ]
+    }
+  ]
+}

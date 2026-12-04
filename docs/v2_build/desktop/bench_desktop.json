@@ -1,0 +1,319 @@
+{
+ "name": "bench_desktop",
+ "time_bj": "2026-12-04 17:07:27",
+ "n": 13,
+ "n_fail": 1,
+ "fail": [
+  "HITFX.backdrop 外框裁剪：1920×1080 两侧深渊区逐像素一致（差异 ≤ 0.5%）"
+ ],
+ "items": [
+  {
+   "name": "像素预算 DPR [dpr_m390]",
+   "pass": true,
+   "info": {
+    "dpr": 2,
+    "on": true,
+    "cw": 780
+   }
+  },
+  {
+   "name": "像素预算 DPR [dpr_1440]",
+   "pass": true,
+   "info": {
+    "dpr": 1.3,
+    "on": true,
+    "cw": 1872
+   }
+  },
+  {
+   "name": "像素预算 DPR [dpr_1920]",
+   "pass": true,
+   "info": {
+    "dpr": 1.03,
+    "on": true,
+    "cw": 1977
+   }
+  },
+  {
+   "name": "像素预算 DPR [dpr_1440_off]",
+   "pass": true,
+   "info": {
+    "dpr": 2,
+    "on": false,
+    "cw": 2880
+   }
+  },
+  {
+   "name": "HITFX.backdrop 外框裁剪：1920×1080 两侧深渊区逐像素一致（差异 ≤ 0.5%）",
+   "pass": false,
+   "info": {
+    "diff_pct": 0.827,
+    "checked_px": 561600
+   }
+  },
+  {
+   "name": "消除每帧强制重排 [1920_dpr1_w1]：120 帧内 LayoutCount 降 ≥ 85%（≤18 vs 120）",
+   "pass": true,
+   "info": {
+    "bf1_layouts": 120,
+    "pf2_layouts": 8,
+    "pf2_recalc": 57
+   }
+  },
+  {
+   "name": "消除每帧强制重排 [1440_dpr2_w1]：120 帧内 LayoutCount 降 ≥ 85%（≤18 vs 122）",
+   "pass": true,
+   "info": {
+    "bf1_layouts": 122,
+    "pf2_layouts": 2,
+    "pf2_recalc": 22
+   }
+  },
+  {
+   "name": "消除每帧强制重排 [1440_dpr2_w15]：120 帧内 LayoutCount 降 ≥ 85%（≤18 vs 121）",
+   "pass": true,
+   "info": {
+    "bf1_layouts": 121,
+    "pf2_layouts": 16,
+    "pf2_recalc": 27
+   }
+  },
+  {
+   "name": "消除每帧强制重排 [1920_dpr1_w15]：120 帧内 LayoutCount 降 ≥ 85%（≤18 vs 121）",
+   "pass": true,
+   "info": {
+    "bf1_layouts": 121,
+    "pf2_layouts": 14,
+    "pf2_recalc": 30
+   }
+  },
+  {
+   "name": "性能：1920×1080 DPR=1 第 1 波帧耗时降 ≥ 40%",
+   "pass": true,
+   "info": {
+    "bf1_ms": 46.67,
+    "pf2_ms": 20.28,
+    "gain_pct": 56.5
+   }
+  },
+  {
+   "name": "性能：1440×900 DPR=2 第 1 波帧耗时降 ≥ 60%",
+   "pass": true,
+   "info": {
+    "bf1_ms": 125.41,
+    "pf2_ms": 19.72,
+    "gain_pct": 84.3
+   }
+  },
+  {
+   "name": "性能：1440×900 DPR=2 第 15 波帧耗时降 ≥ 60%",
+   "pass": true,
+   "info": {
+    "bf1_ms": 190.13,
+    "pf2_ms": 50.14,
+    "gain_pct": 73.6
+   }
+  },
+  {
+   "name": "全程 0 pageerror",
+   "pass": true,
+   "info": []
+  }
+ ],
+ "errors": {
+  "dpr_m390": [],
+  "dpr_1440": [],
+  "dpr_1920": [],
+  "dpr_1440_off": [],
+  "bd_0": [],
+  "bd_1": [],
+  "bf1_1920_dpr1_w1": [],
+  "pf2_1920_dpr1_w1": [],
+  "bf1_1440_dpr2_w1": [],
+  "pf2_1440_dpr2_w1": [],
+  "bf1_1440_dpr2_w15": [],
+  "pf2_1440_dpr2_w15": [],
+  "bf1_1920_dpr1_w15": [],
+  "pf2_1920_dpr1_w15": [],
+  "bf1_1920_dpr2_w1": [],
+  "pf2_1920_dpr2_w1": []
+ },
+ "extra": {
+  "bf1_1920_dpr1_w1": {
+   "avg_ms": 46.67,
+   "fps": 21.4,
+   "p50": 49.9,
+   "p95": 66.7,
+   "layouts": 120,
+   "recalc": 120,
+   "cw": 1920,
+   "ch": 1080,
+   "enemies": 2,
+   "dpr": 1,
+   "p2": null
+  },
+  "pf2_1920_dpr1_w1": {
+   "avg_ms": 20.28,
+   "fps": 49.3,
+   "p50": 16.7,
+   "p95": 33.4,
+   "layouts": 8,
+   "recalc": 57,
+   "cw": 1632,
+   "ch": 918,
+   "enemies": 4,
+   "dpr": 0.85,
+   "p2": {
+    "clearSkip": 0,
+    "bdTrim": 307,
+    "hudSkip": 249,
+    "hudWrite": 16,
+    "coopSkip": 0,
+    "layoutSkip": 3
+   }
+  },
+  "bf1_1440_dpr2_w1": {
+   "avg_ms": 125.41,
+   "fps": 8.0,
+   "p50": 150,
+   "p95": 166.7,
+   "layouts": 122,
+   "recalc": 122,
+   "cw": 2880,
+   "ch": 1800,
+   "enemies": 2,
+   "dpr": 2,
+   "p2": null
+  },
+  "pf2_1440_dpr2_w1": {
+   "avg_ms": 19.72,
+   "fps": 50.7,
+   "p50": 16.7,
+   "p95": 33.4,
+   "layouts": 2,
+   "recalc": 22,
+   "cw": 1800,
+   "ch": 1125,
+   "enemies": 2,
+   "dpr": 1.25,
+   "p2": {
+    "clearSkip": 179,
+    "bdTrim": 98,
+    "hudSkip": 241,
+    "hudWrite": 9,
+    "coopSkip": 0,
+    "layoutSkip": 2
+   }
+  },
+  "bf1_1440_dpr2_w15": {
+   "avg_ms": 190.13,
+   "fps": 5.3,
+   "p50": 199.9,
+   "p95": 250,
+   "layouts": 121,
+   "recalc": 121,
+   "cw": 2880,
+   "ch": 1800,
+   "enemies": 76,
+   "dpr": 2,
+   "p2": null
+  },
+  "pf2_1440_dpr2_w15": {
+   "avg_ms": 50.14,
+   "fps": 19.9,
+   "p50": 50,
+   "p95": 66.7,
+   "layouts": 16,
+   "recalc": 27,
+   "cw": 1440,
+   "ch": 900,
+   "enemies": 80,
+   "dpr": 1,
+   "p2": {
+    "clearSkip": 111,
+    "bdTrim": 129,
+    "hudSkip": 252,
+    "hudWrite": 36,
+    "coopSkip": 0,
+    "layoutSkip": 6
+   }
+  },
+  "bf1_1920_dpr1_w15": {
+   "avg_ms": 64.58,
+   "fps": 15.5,
+   "p50": 66.6,
+   "p95": 83.4,
+   "layouts": 121,
+   "recalc": 121,
+   "cw": 1920,
+   "ch": 1080,
+   "enemies": 76,
+   "dpr": 1,
+   "p2": null
+  },
+  "pf2_1920_dpr1_w15": {
+   "avg_ms": 44.72,
+   "fps": 22.4,
+   "p50": 50,
+   "p95": 50.1,
+   "layouts": 14,
+   "recalc": 30,
+   "cw": 1632,
+   "ch": 918,
+   "enemies": 79,
+   "dpr": 0.85,
+   "p2": {
+    "clearSkip": 0,
+    "bdTrim": 296,
+    "hudSkip": 267,
+    "hudWrite": 32,
+    "coopSkip": 0,
+    "layoutSkip": 6
+   }
+  },
+  "bf1_1920_dpr2_w1": {
+   "avg_ms": 180.96,
+   "fps": 5.5,
+   "p50": 216.6,
+   "p95": 233.4,
+   "layouts": 127,
+   "recalc": 127,
+   "cw": 3840,
+   "ch": 2160,
+   "enemies": 0,
+   "dpr": 2,
+   "p2": null
+  },
+  "pf2_1920_dpr2_w1": {
+   "avg_ms": 25.0,
+   "fps": 40.0,
+   "p50": 33.2,
+   "p95": 33.4,
+   "layouts": 3,
+   "recalc": 19,
+   "cw": 1920,
+   "ch": 1080,
+   "enemies": 2,
+   "dpr": 1,
+   "p2": {
+    "clearSkip": 0,
+    "bdTrim": 286,
+    "hudSkip": 238,
+    "hudWrite": 10,
+    "coopSkip": 0,
+    "layoutSkip": 3
+   }
+  },
+  "gain_1920_dpr2_w1": {
+   "bf1_ms": 180.96,
+   "pf2_ms": 25.0,
+   "gain_pct": 86.2
+  },
+  "gain_1920_dpr1_w15": {
+   "bf1_ms": 64.58,
+   "pf2_ms": 44.72,
+   "gain_pct": 30.8
+  }
+ },
+ "sec": 240.1
+}

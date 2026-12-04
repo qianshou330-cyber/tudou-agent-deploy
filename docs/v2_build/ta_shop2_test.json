@@ -1,0 +1,91 @@
+{
+ "name": "ta_shop2_test",
+ "time_bj": "2026-12-04 16:54:58",
+ "n": 7,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "m390: TA1 招牌字 data-text/aria-label/TANum 字体就绪",
+   "pass": true,
+   "info": {
+    "heroText": "商店 · 第 6 波完成",
+    "aria": "商店 · 第 6 波完成",
+    "fontReady": true,
+    "noInnerFrame": true,
+    "row0Aligned": true,
+    "row1Aligned": true,
+    "hasUp": true,
+    "hasSynHi": true,
+    "pinned": true,
+    "sdH": 92,
+    "gridNotClipped": true
+   }
+  },
+  {
+   "name": "m390: SHOP2 单层框、按钮对齐、数值高亮、套装提示、卡片无裁切",
+   "pass": true,
+   "info": {
+    "heroText": "商店 · 第 6 波完成",
+    "aria": "商店 · 第 6 波完成",
+    "fontReady": true,
+    "noInnerFrame": true,
+    "row0Aligned": true,
+    "row1Aligned": true,
+    "hasUp": true,
+    "hasSynHi": true,
+    "pinned": true,
+    "sdH": 92,
+    "gridNotClipped": true
+   }
+  },
+  {
+   "name": "m390 高屏动态常驻特工属性面板完整展示",
+   "pass": true,
+   "info": {
+    "heroText": "商店 · 第 6 波完成",
+    "aria": "商店 · 第 6 波完成",
+    "fontReady": true,
+    "noInnerFrame": true,
+    "row0Aligned": true,
+    "row1Aligned": true,
+    "hasUp": true,
+    "hasSynHi": true,
+    "pinned": true,
+    "sdH": 92,
+    "gridNotClipped": true
+   }
+  },
+  {
+   "name": "m390: 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "375×667 矮屏自动退回「属性」按钮（不常驻压扁卡片）",
+   "pass": true,
+   "info": {
+    "pinned": false,
+    "btnVis": true
+   }
+  },
+  {
+   "name": "d1280 电脑端商店卡片加宽至 880px",
+   "pass": true,
+   "info": {
+    "cardWidth": 880
+   }
+  },
+  {
+   "name": "?nota=1&shop2=0 双关闭开关生效",
+   "pass": true,
+   "info": {
+    "ta": false,
+    "sp": false
+   }
+  }
+ ],
+ "errors": {},
+ "extra": {},
+ "sec": 24.2
+}

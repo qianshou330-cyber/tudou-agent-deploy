@@ -1,0 +1,85 @@
+/* [TA1] 土豆特工专属艺术字五级规范（L1 招牌 / L2 名牌 / L3 徽章 / L4 数字 / L5 正文保持易读）；?nota=1 一键关 */
+@font-face {
+  font-family: "TANum";
+  src: url("fonts/ta-num.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+html.ta {
+  --ta-ink: #2a160b;
+  --ta-head: var(--uip-hfont, "UipHead", "PotatoSans", sans-serif);
+  --ta-num: "TANum", var(--ta-head);
+}
+/* L1 招牌字：父层粗描边 + 3 层向下挤出，::after 叠渐变填色 */
+html.ta .ta-hero {
+  position: relative; display: inline-block; font-family: var(--ta-head); font-weight: 900;
+  letter-spacing: 0.05em; line-height: 1.2; color: #8a4a17;
+  -webkit-text-stroke: 0.18em var(--ta-ink); paint-order: stroke fill;
+  text-shadow: 0 0.07em 0 var(--ta-ink), 0 0.12em 0 var(--ta-ink), 0 0.17em 0 var(--ta-ink), 0 0.24em 0.1em rgba(0,0,0,0.45);
+}
+html.ta .ta-hero::after {
+  content: attr(data-text); position: absolute; left: 0; top: 0; right: 0;
+  -webkit-text-stroke: 0; text-shadow: none; color: transparent; pointer-events: none;
+  background: var(--ta-grad, linear-gradient(180deg, #fff6b0 0%, #ffd84a 34%, #ffab2e 66%, #f2711a 100%));
+  -webkit-background-clip: text; background-clip: text;
+}
+html.ta .ta-hero.ta-green::after { background: linear-gradient(180deg, #f4ffd0 0%, #c8f56a 45%, #7fd33a 100%); -webkit-background-clip: text; background-clip: text; }
+html.ta .ta-hero.ta-white::after { background: linear-gradient(180deg, #ffffff 0%, #e9edf5 55%, #b9c4d6 100%); -webkit-background-clip: text; background-clip: text; }
+/* 旧内核不支持 background-clip:text 时强制兜底为金色可读，绝不透明消失 */
+@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+  html.ta .ta-hero::after { color: #ffd84a; background: none; }
+  html.ta .ta-hero.ta-green::after { color: #c8f56a; }
+  html.ta .ta-hero.ta-white::after { color: #f8fafc; }
+}
+html.ta .sd-title-main .ta-hero { font-size: 24px; }
+html.ta .modal-title .ta-hero { font-size: 1.12em; }
+html.ta .pn-plaque .ta-hero, html.ta .m6-wood-title .ta-hero { font-size: 1.04em; }
+
+/* L2 名牌字：稀有度色 + 2px 八向描边 + 下投影 */
+html.ta .shop-name,
+html.ta .upgrade-name,
+html.ta .char-name {
+  font-family: var(--ta-head); letter-spacing: 0.03em;
+  text-shadow: 2px 0 0 #2a160b,-2px 0 0 #2a160b,0 2px 0 #2a160b,0 -2px 0 #2a160b,2px 2px 0 #2a160b,-2px 2px 0 #2a160b,2px -2px 0 #2a160b,-2px -2px 0 #2a160b,0 3px 0 #2a160b;
+}
+html.ta .shop-name.tier-text-1 { color: #f3ead9; }
+html.ta #shopRerollBtn, html.ta #nextWaveBtn {
+  font-family: var(--ta-head); letter-spacing: 0.05em; color: #fff;
+  text-shadow: 2px 0 0 #2a160b,-2px 0 0 #2a160b,0 2px 0 #2a160b,0 -2px 0 #2a160b,2px 2px 0 #2a160b,-2px 2px 0 #2a160b,2px -2px 0 #2a160b,-2px -2px 0 #2a160b,0 4px 0 #2a160b;
+}
+html.ta #nextWaveBtn { font-size: 21px; }
+
+/* L3 徽章字：1px 描边 + 墨色框（金底深字标签除外，避免糊字） */
+html.ta .tier-badge {
+  font-family: var(--ta-head); letter-spacing: 0.05em;
+  text-shadow: 1px 0 0 #2a160b,-1px 0 0 #2a160b,0 1px 0 #2a160b,0 -1px 0 #2a160b,0 2px 0 #2a160b;
+}
+html.ta .tier-4 .tier-badge, html.ta .syn-pill.active, html.ta .syn-pill.active *, html.ta .syn-tag.hot {
+  text-shadow: none !important;
+}
+html.ta .sd-fortune, html.ta .syn-tag, html.ta .syn-pill {
+  font-family: var(--ta-head);
+  text-shadow: 1px 0 0 #2a160b,-1px 0 0 #2a160b,0 1px 0 #2a160b,0 -1px 0 #2a160b;
+}
+
+/* L4 数字字：Lilita One 圆胖数字 + 描边（HUD 控制阴影层数以保帧率） */
+html.ta .buy-btn { font-family: var(--ta-num); font-size: 18px; letter-spacing: 0.02em; }
+html.ta #shopMatText, html.ta #matText, html.ta .wave-timer {
+  font-family: var(--ta-num); letter-spacing: 0.02em;
+  text-shadow: 2px 0 0 #2a160b,-2px 0 0 #2a160b,0 2px 0 #2a160b,0 -2px 0 #2a160b,0 3px 0 #2a160b;
+}
+html.ta #waveTitle {
+  font-family: var(--ta-head); color: #fff3d6;
+  text-shadow: 1px 0 0 #2a160b,-1px 0 0 #2a160b,0 1px 0 #2a160b,0 -1px 0 #2a160b,0 2px 0 #2a160b;
+}
+
+/* 手机 390 断点精调：标题不撞属性按钮，12px 道具名改 1.5px 描边且允许双行不溢出 */
+@media (max-width: 639px) {
+  html.ta .sd-title-main .ta-hero { font-size: 19px; }
+  html.ta .shop-name {
+    white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    text-shadow: 1.5px 0 0 #2a160b,-1.5px 0 0 #2a160b,0 1.5px 0 #2a160b,0 -1.5px 0 #2a160b,0 2.5px 0 #2a160b;
+  }
+  html.ta #nextWaveBtn { font-size: 18px; }
+}

@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "name": "m390_pn1_auto_modal",
+      "ok": true,
+      "detail": {
+        "shown": true,
+        "ver": null
+      }
+    },
+    {
+      "name": "m390_winter_lobby_and_icons",
+      "ok": true,
+      "detail": {
+        "winter": true,
+        "hasSnowCanvas": true,
+        "visImgs": 6,
+        "brokenImgs": []
+      }
+    },
+    {
+      "name": "m390_s3_select_15chars_danger05",
+      "ok": true,
+      "detail": {
+        "cards": 15,
+        "dBtns": [
+          "危险0",
+          "危险1",
+          "危险2",
+          "危险3",
+          "危险4",
+          "危险5"
+        ],
+        "imgs": 30,
+        "broken": []
+      }
+    },
+    {
+      "name": "m390_battle_start",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "m390_shop2_ta1_stats",
+      "ok": true,
+      "detail": {
+        "active": true,
+        "cards": 4,
+        "pinned": true,
+        "statsH": 92,
+        "taFont": true
+      }
+    },
+    {
+      "name": "m390_zero_errors_and_404",
+      "ok": true,
+      "detail": {
+        "errs": [],
+        "bad": []
+      }
+    },
+    {
+      "name": "d1280_winter_lobby_and_zero_errors",
+      "ok": true,
+      "detail": {
+        "d_info": {
+          "winter": true,
+          "taFontLoaded": true
+        },
+        "errs": [],
+        "bad": []
+      }
+    }
+  ],
+  "failed": []
+}

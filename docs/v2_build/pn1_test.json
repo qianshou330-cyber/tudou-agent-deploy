@@ -1,0 +1,81 @@
+{
+ "name": "pn1_test",
+ "time_bj": "2026-12-04 17:00:46",
+ "n": 10,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "新玩家（空存档）不弹公告并静默写入已读版本",
+   "pass": true,
+   "info": {
+    "pop": false,
+    "seen": "2.0.0",
+    "ver": "2.0.0"
+   }
+  },
+  {
+   "name": "老玩家自动弹形态一完整公告、主按钮在视口内、含折叠展开按钮",
+   "pass": true,
+   "info": {
+    "role": "dialog",
+    "modal": "true",
+    "okInView": true,
+    "moreBtns": 3
+   }
+  },
+  {
+   "name": "切换往期公告展示 v1.0.1",
+   "pass": true,
+   "info": "v1.0.1"
+  },
+  {
+   "name": "Esc 关闭并记录已读版本",
+   "pass": true,
+   "info": true
+  },
+  {
+   "name": "战斗中检测到新版本：绝不弹窗、不暂停",
+   "pass": true,
+   "info": {
+    "state": "playing",
+    "mini": false,
+    "full": false
+   }
+  },
+  {
+   "name": "波次间隙弹出形态二木牌横幅",
+   "pass": true,
+   "info": true
+  },
+  {
+   "name": "结算页/大厅出现形态三小卡且含稍后按钮",
+   "pass": true,
+   "info": {
+    "mini": true,
+    "later": true
+   }
+  },
+  {
+   "name": "PN1 全流程 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "minVer 强制更新时隐藏「稍后」按钮",
+   "pass": true,
+   "info": {
+    "mini": true,
+    "later": false
+   }
+  },
+  {
+   "name": "?pn1=0 关闭开关生效",
+   "pass": true,
+   "info": false
+  }
+ ],
+ "errors": {},
+ "extra": {},
+ "sec": 24.3
+}
