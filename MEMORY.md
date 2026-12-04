@@ -3,7 +3,7 @@
 > 新会话或上下文被压缩后，**先 `git pull`，再完整读完本文件和 [AGENTS.md](AGENTS.md)**，然后再动手。
 > 有新结论、踩到新坑、出了新版本、上线或回滚之后，**马上更新本文件**，提交并推送到 main。
 > 本文件公开：**不写**服务器地址、域名、密码、私钥、token、LB 密钥，也不写同机其他服务的名称。
-> 最后更新：2026-12-04 13:18 北京时间
+> 最后更新：2026-12-04 13:43 北京时间
 
 ## 1. 项目一句话
 - **是什么**：ALLIN 科技的 H5 生存射击游戏，手机竖屏为主，电脑也能玩。
@@ -24,7 +24,8 @@
 
 | 候选 | md5 | 状态 |
 |---|---|---|
-| ★ **pixi1**（M3 = perf2 + PixiJS v8 WebGL + CAM1 统一视野 + READ1 可读性） | `4c5eb69a44a9d4e8a98c195e4b5d72c4` | **M3 引擎底座候选**（本机完成，未上线）。142 项复测 0 失败（见 `docs/pixi1_build/README.md`）：D23 默认关闭 0 请求；`?gl=1` 本地 PixiJS 8.23.0 + 89 帧图集，第 15 波仅 **1 Draw Call**；GL vs 2D 感知差异 2.022%；`WEBGL_lose_context` 自动回退 2D；CAM1 统一视野 + `#pauseViewBtn` 持久化；保留 `perf2` 桌面 -51%～-88% 提速 |
+| ★ **gfx2**（M4 = pixi1 + Q2 自动画质 + 11 怪物序列帧 + 4 场景地表/光源 + 打击感二期 + 屏外指示） | `fa34f2e65d2c134cc0141b49663c71ec` | **M4 画质与动画候选**（本机完成，未上线）。115 项复测 0 失败（见 `docs/gfx2_build/README.md`）：11 种怪物 3 动作序列帧（2D + GL 通用，GL 下 1,025 帧 + ADD/Bloom 仅 **2 Draw Calls**）、4 场景地表差异烘焙、局部加法光源、打击感二期、屏外指示 + Boss 刻度 |
+| pixi1（M3 = perf2 + PixiJS v8 WebGL + CAM1 统一视野 + READ1 可读性） | `4c5eb69a44a9d4e8a98c195e4b5d72c4` | M3 引擎底座候选（本机完成，142 项全过，未上线） |
 | perf2（= perf1 + 电脑端 60fps 专项修复） | `e5450a4832c860a7a08537422aa6bdd7` | M2 主候选（本机完成，175 项全过，未上线） |
 | perf1（= bugfix1 + M2 初版性能优化 + `/__perf`） | `6756fb104887d099033db51abeeb20a6` | 已被 `perf2` 增量覆盖（保留作为基线） |
 
@@ -40,8 +41,8 @@
 | M1 | 合并候选（lobbyflow A→B→C、bulletart→2）+ bugfix1（F1–F6） | `release_bugfix1` | ✅ 2026-12-03 21:08 已上线（`releases/20261203-130732`，外网冒烟 7/7） |
 | M2 | 匿名帧率统计（nginx `/__perf` 返回 204，日志不含 IP）+ 免引擎快赢（perfhud、动态 DPR、贴花烘焙 + 视口裁剪 + **电脑端 60fps 专项修复**） | `release_perf2` | 🟡 本机出品 + 175 项复测全过（23:10）；实机 nginx 只读核对已完成，待牵手批准上线 |
 | M3 | PixiJS v8 渐进式 WebGL 渲染层（双层画布，默认关闭、`?gl=1` 先真机验证再转默认，保留 `?gl=0` 回退）+ 镜头缩放（保留「经典视野」）+ 可读性 | `release_pixi1` | 🟡 本机出品 + 142 项复测全过（2026-12-04 13:17），未上线 |
-| M4 | GL 画质自动档位（低/中/高）+ 怪物序列帧（AI 草稿 → Godot 离线 → 美术精修） | `release_gfx2` | 进行中 |
-| M5 | 新赛季玩法：编队、词缀、武器进化、Boss 三阶段、无尽规则；周一 00:00 上线，lbsrv 加 `season` | `release_s2` | 待办 |
+| M4 | GL 画质自动档位（低/中/高）+ 怪物序列帧（AI 草稿 → Godot 离线 → 美术精修）+ 4 场景/光照/打击感二期/HUD2 | `release_gfx2` | 🟡 本机出品 + 115 项复测全过（2026-12-04 13:42），未上线 |
+| M5 | 新赛季玩法：编队、词缀、武器进化、Boss 三阶段、无尽规则；周一 00:00 上线，lbsrv 加 `season` | `release_s2` | 进行中 |
 | M6 | 留存：每日挑战、图鉴、成就、联机标记 | `release_m6` | 待办 |
 
 ### bugfix1 内容（M1）
@@ -136,16 +137,19 @@
 - **正式域名经 Cloudflare 代理**：CF 会在 `</body>` 前自动注入 1 行 `static.cloudflareinsights.com/beacon.min.js`（367B）；核对 4 点 md5 以源站文件 / `.md5` / 直连 `<HOST>` HTTP / 直连 `<HOST>` HTTPS 为准，同时对域名响应 diff 确认除该行外逐字节一致。
 - **电脑端帧率不足 60 帧四大元凶（已由 `perf2` 解决）**：① `HITFX.backdrop` 在宽屏每帧 100% 触发且画两层 `(viewW+1024)×(viewH+1024)`（吃掉 1080p 第 1 波 53% 帧耗时），改为仅画露出场外 4 条窄边；② 电脑 DPR=2 撑出 500–830 万像素巨画布，改为 220 万像素预算封顶初始 DPR；③ 每帧 `updateHUD` + 血条 `transition: width` → `layoutTopBanners()` + `draw2()` 读 `getBoundingClientRect`/`clientWidth` 引发 120 帧 = 122 次强制重排，改为脏检查 + GPU `transform: scaleX()` + 事件驱动；④ `.hud-center` 常驻 `backdrop-filter: blur(4px)` 与默认 `alpha: true` 画布。
 - **PixiJS v8 + SwiftShader 避坑（M3）**：① `<script src="vendor/pixi-8.23.0.min.js">` 须在 `document.head` 就绪后立即注入并设 `fetchPriority='high'`、超时 ≥25s，避免在大图解码竞争下超时；② SwiftShader 软渲染下 Playwright 默认 `page.screenshot()` 易等 rAF 静止超时，改用 CDP `Page.captureScreenshot` 且每个 WebGL 用例独立启短生命周期浏览器实例避免跨上下文 GPU 锁死；③ `index.html` 里已有 `const GFX2`（`[GODOTFX2]`），后续 M4 画质模块须命名为 `GFXM4` 避免重名。
+- **2D 光照勿用全屏 `multiply` + 2D 自动化用例用本机 Chrome（M4）**：① Canvas2D 全屏 `globalCompositeOperation='multiply'` 会强制全画布回读并拖垮软渲染帧率，且在 GL 透明顶层画布上无效；应改为轻量 `source-over` 氛围层 + 局部 `lighter` 光源包围盒（GL 模式直接走 `PIXI1.ext.postSync` ADD 发光）；② Playwright 2D 用例务必用 `m1common.launch()`（`/usr/bin/google-chrome`），仅 WebGL 用例用 ANGLE SwiftShader，否则 1280×800 截图慢 20 倍以上。
 
-## 9. 测试与统计工具（M1 / M2 / M3）
-- `tools/m1test/serve_m1.sh`：本地中继 8787 + 8091（bugfix1）/ 8092（merged_v1）/ 8093（线上 titlefx2），另可起 8094（perf1）/ 8095（perf2）/ 8096（pixi1）；`roomcap_devserver.mjs` 已支持 `/__perf` 返回 204。
+## 9. 测试与统计工具（M1–M4）
+- `tools/m1test/serve_m1.sh`：本地中继 8787 + 8091（bugfix1）/ 8092（merged_v1）/ 8093（线上 titlefx2），另可起 8094（perf1）/ 8095（perf2）/ 8096（pixi1）/ 8097（gfx2）；`roomcap_devserver.mjs` 已支持 `/__perf` 返回 204。
 - `tools/m1test/`：`repro_bugfix1.py`、`regress_m1.py`、`coop_matrix.py`、`perf_bench.py` 均支持环境变量 `M1_DOC_DIR`、`M1_NEW`、`M1_BEFORE`、`M1_OLD` 复用于后续版本。
 - `tools/m2test/`：`test_perf1.py`（28 项专项）、`bench_perf1.py`（手机第 15 波 + slow15 对照）、`bench_desktop.py`（电脑 1440/1920 60fps 专项 13 项）。
 - `tools/m3test/`：`test_pixi1.py`（29 项 M3 专项：D23 默认关闭、PixiJS WebGL 批处理与对象池、2D/GL 视觉差异、`WEBGL_lose_context`、`/__perf` gl 字段、CAM1、READ1、`?pixi1=0`）。
+- `tools/m4test/`：`test_gfx2.py`（15 项 M4 专项：Q2 自动降档与锁档、11 怪物序列帧 2D/GL 绘制与死亡动画、4 场景地表烘焙、2D 局部光源、GL ADD/Bloom、FEEL2、HUD2、`?gfxm4=0`）。
 - `tools/perf_report.py`：解析本地或 SSH 只读拉取的 `potato_perf.log` 生成帧率汇总 Markdown。
 - 语法检查：`node tools/syntax_check.mjs <index.html>`。
 
 ## 10. 变更日志
+- 2026-12-04 13:43 北京时间：M4 画质与动画 `release_gfx2`（md5 `fa34f2e6…`）本机出品。基于 `release_pixi1` 增量叠加 Q2 自动画质三档（`#pauseQualBtn` 锁档持久化）+ `art/monsters/` 11 种怪物 3 动作 `@1x/@2x` 序列帧（2D 与 PixiJS WebGL 共用，GL 第 15 波 + ADD/Bloom 仅 **2 Draw Calls**）+ 4 场景差异地表烘焙与轻量局部光源 + 打击感二期（方向受击/碎裂/慢动作/`#pauseVibBtn`）+ HUD2 屏外指示与 Boss 阶段刻度。本机复测 **115 项 0 失败**（M4 专项 15、M2 专项 28、回归 52、联机矩阵 20）。**未上线、未动服务器。**
 - 2026-12-04 13:18 北京时间：M3 引擎底座 `release_pixi1`（md5 `4c5eb69a…`）本机出品。基于 `release_perf2` 增量叠加本地 `vendor/pixi-8.23.0.min.js` + `atlas/m3_world_0.webp`（89 帧单图集）+ 双层 WebGL 渲染层（D23 默认关闭，`?gl=1` 启用，第 15 波仅 **1 Draw Call**，5 重安全回退）+ CAM1 统一视野（`#pauseViewBtn` 持久化）+ READ1 可读性降噪。本机复测 **142 项 0 失败**（M3 专项 29、M2 专项 28、回归 52、联机矩阵 20、电脑 60fps 专项 13）。**未上线、未动服务器。**
 - 2026-12-03 23:10 北京时间：M2 增强版 `release_perf2`（md5 `e5450a48…`）本机出品。解决牵手反馈的「电脑端不足 60 帧」4 大根因（`HITFX.backdrop` 外框裁剪、220 万像素预算 DPR、HUD 脏检查与血条 `transform: scaleX()` 消除 98% 强制重排、主画布不透明 + 大屏敏锐轻档）。本机复测 **175 项 0 失败**（电脑专项 13、手机性能 2、M2 专项 28、F1–F6 60、回归 52、联机矩阵 20），电脑 1080p/1440p 降耗时 54%–87%。同步完成实机 nginx 只读核对与仓库 `nginx-potato.conf` 补齐 `/api/lb/`，并出具 M3（PixiJS v8）详细方案。**未上线、未动服务器。**
 - 2026-12-03 21:11 北京时间：**M1 正式上线**。`release_bugfix1`（md5 `6faa2bd2…`）部署至 `releases/20261203-130732`，`previous` → `releases/20261203-110428`（titlefx2，可一键回滚）。源站 4 点 md5 一致、同机业务服务 MainPID 未变、`healthz ok rooms=0`、正式域名 Playwright 冒烟 7/7（0 pageerror、静态资源 0 个 4xx/5xx）。

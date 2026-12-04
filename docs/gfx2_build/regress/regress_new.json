@@ -1,0 +1,437 @@
+{
+ "name": "regress_new",
+ "time_bj": "2026-12-04 13:40:14",
+ "n": 52,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "m390: 启动到大厅首页",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "m390: __bugfix1 已加载且默认全开",
+   "pass": true,
+   "info": {
+    "on": true,
+    "dt": true,
+    "BV": "gx2-20261204"
+   }
+  },
+  {
+   "name": "m390: 单人开局并移动",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "m390: 单人暂停 → state=paused、菜单打开、倒计时停",
+   "pass": true,
+   "info": {
+    "state": "paused",
+    "w": [
+     19.61679999999995,
+     19.61679999999995
+    ]
+   }
+  },
+  {
+   "name": "m390: 单人暂停按钮文案「返回选角界面」",
+   "pass": true,
+   "info": "返回选角界面"
+  },
+  {
+   "name": "m390: 单人继续",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "m390: 单人切后台照旧自动暂停",
+   "pass": true,
+   "info": "paused"
+  },
+  {
+   "name": "m390: 第 1 波结束 → 商人营业（state 仍 playing）",
+   "pass": true,
+   "info": {
+    "npc": true,
+    "state": "playing"
+   }
+  },
+  {
+   "name": "m390: 走到商人旁 →「打开」→ 升级 / 宝箱 / 商店界面",
+   "pass": true,
+   "info": {
+    "open_btn": true,
+    "overlay": "levelUpOverlay"
+   }
+  },
+  {
+   "name": "m390: 选完 →「准备好，开波」→ 第 2 波",
+   "pass": true,
+   "info": {
+    "state": "playing",
+    "wave": 2,
+    "path": [
+     [
+      "levelup"
+     ],
+     [
+      "ready(shop)"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "m390: 暂停「返回选角界面」→ 选角页",
+   "pass": true,
+   "info": {
+    "state": "title",
+    "view": "select"
+   }
+  },
+  {
+   "name": "m390: 结算页出现",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "m390: 单人结算按钮「更换土豆特工」",
+   "pass": true,
+   "info": "更换土豆特工"
+  },
+  {
+   "name": "m390: 结算「更换土豆特工」→ 选角页",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "m390: 待领取提示文案为「回到大厅…」（旧文案已无）",
+   "pass": true,
+   "info": {
+    "lobby": true,
+    "old": false
+   }
+  },
+  {
+   "name": "m390: 选角记忆：开局时写入，刷新后恢复同一角色和难度",
+   "pass": true,
+   "info": {
+    "before": {
+     "boot": "none",
+     "saved": {
+      "v": 1,
+      "cid": "balanced",
+      "diff": 0
+     },
+     "cid": "brawler",
+     "diff": 1
+    },
+    "saved": {
+     "v": 1,
+     "cid": "brawler",
+     "diff": 1
+    },
+    "after": {
+     "boot": "applied",
+     "saved": {
+      "v": 1,
+      "cid": "brawler",
+      "diff": 1
+     },
+     "cid": "brawler",
+     "diff": 1
+    }
+   }
+  },
+  {
+   "name": "m390: 建房 → 房号 4 位、房间页",
+   "pass": true,
+   "info": "1648"
+  },
+  {
+   "name": "m390: 房间「详细选角」→ 选角页 → 确认回房间",
+   "pass": true,
+   "info": {
+    "intent": "edit"
+   }
+  },
+  {
+   "name": "m390: 退出房间（无队友不确认）→ 联机半屏",
+   "pass": true,
+   "info": {
+    "mode": "solo",
+    "sheet": "mode"
+   }
+  },
+  {
+   "name": "m390: 房号不足 4 位提示",
+   "pass": true,
+   "info": "请输入完整的 4 位数字房间号"
+  },
+  {
+   "name": "m390: 城市榜打开 / Esc 关闭",
+   "pass": true,
+   "info": {
+    "on": true,
+    "off": true
+   }
+  },
+  {
+   "name": "m390: 特工任务面板打开 / Esc 关闭",
+   "pass": true,
+   "info": {
+    "on": true,
+    "off": true
+   }
+  },
+  {
+   "name": "m390: 全程 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "d1280: 启动到大厅首页",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "d1280: __bugfix1 已加载且默认全开",
+   "pass": true,
+   "info": {
+    "on": true,
+    "dt": true,
+    "BV": "gx2-20261204"
+   }
+  },
+  {
+   "name": "d1280: 单人开局并移动",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "d1280: 单人暂停 → state=paused、菜单打开、倒计时停",
+   "pass": true,
+   "info": {
+    "state": "paused",
+    "w": [
+     19.833399999999955,
+     19.833399999999955
+    ]
+   }
+  },
+  {
+   "name": "d1280: 单人暂停按钮文案「返回选角界面」",
+   "pass": true,
+   "info": "返回选角界面"
+  },
+  {
+   "name": "d1280: 单人继续",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "d1280: 单人切后台照旧自动暂停",
+   "pass": true,
+   "info": "paused"
+  },
+  {
+   "name": "d1280: 第 1 波结束 → 商人营业（state 仍 playing）",
+   "pass": true,
+   "info": {
+    "npc": true,
+    "state": "playing"
+   }
+  },
+  {
+   "name": "d1280: 走到商人旁 →「打开」→ 升级 / 宝箱 / 商店界面",
+   "pass": true,
+   "info": {
+    "open_btn": true,
+    "overlay": "levelUpOverlay"
+   }
+  },
+  {
+   "name": "d1280: 选完 →「准备好，开波」→ 第 2 波",
+   "pass": true,
+   "info": {
+    "state": "playing",
+    "wave": 2,
+    "path": [
+     [
+      "levelup"
+     ],
+     [
+      "ready(shop)"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "d1280: 暂停「返回选角界面」→ 选角页",
+   "pass": true,
+   "info": {
+    "state": "title",
+    "view": "select"
+   }
+  },
+  {
+   "name": "d1280: 结算页出现",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "d1280: 单人结算按钮「更换土豆特工」",
+   "pass": true,
+   "info": "更换土豆特工"
+  },
+  {
+   "name": "d1280: 结算「更换土豆特工」→ 选角页",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "d1280: 待领取提示文案为「回到大厅…」（旧文案已无）",
+   "pass": true,
+   "info": {
+    "lobby": true,
+    "old": false
+   }
+  },
+  {
+   "name": "d1280: 选角记忆：开局时写入，刷新后恢复同一角色和难度",
+   "pass": true,
+   "info": {
+    "before": {
+     "boot": "none",
+     "saved": {
+      "v": 1,
+      "cid": "balanced",
+      "diff": 0
+     },
+     "cid": "brawler",
+     "diff": 1
+    },
+    "saved": {
+     "v": 1,
+     "cid": "brawler",
+     "diff": 1
+    },
+    "after": {
+     "boot": "applied",
+     "saved": {
+      "v": 1,
+      "cid": "brawler",
+      "diff": 1
+     },
+     "cid": "brawler",
+     "diff": 1
+    }
+   }
+  },
+  {
+   "name": "d1280: 建房 → 房号 4 位、房间页",
+   "pass": true,
+   "info": "8512"
+  },
+  {
+   "name": "d1280: 房间「详细选角」→ 选角页 → 确认回房间",
+   "pass": true,
+   "info": {
+    "intent": "edit"
+   }
+  },
+  {
+   "name": "d1280: 退出房间（无队友不确认）→ 联机半屏",
+   "pass": true,
+   "info": {
+    "mode": "solo",
+    "sheet": "mode"
+   }
+  },
+  {
+   "name": "d1280: 房号不足 4 位提示",
+   "pass": true,
+   "info": "请输入完整的 4 位数字房间号"
+  },
+  {
+   "name": "d1280: 城市榜打开 / Esc 关闭",
+   "pass": true,
+   "info": {
+    "on": true,
+    "off": true
+   }
+  },
+  {
+   "name": "d1280: 特工任务面板打开 / Esc 关闭",
+   "pass": true,
+   "info": {
+    "on": true,
+    "off": true
+   }
+  },
+  {
+   "name": "d1280: 全程 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "邀请链接 ?room=4321 → 加入意图 / 房号带入",
+   "pass": true,
+   "info": {
+    "kind": "join",
+    "code": "4321",
+    "sheet": "",
+    "input": "4321"
+   }
+  },
+  {
+   "name": "邀请链接: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "?bugfix1=0：全部开关关闭、F5 猜测表回到原样",
+   "pass": true,
+   "info": {
+    "on": false,
+    "dt": false,
+    "coop": false,
+    "hold": false,
+    "mix": false,
+    "soul": false,
+    "fb": "shotgun"
+   }
+  },
+  {
+   "name": "?bugfix1=0：12fps 下不切片（F1 关）",
+   "pass": true,
+   "info": 0
+  },
+  {
+   "name": "?bugfix1=0: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "?dtfix=0：只关 F1，其它照开",
+   "pass": true,
+   "info": {
+    "on": true,
+    "dt": false
+   }
+  }
+ ],
+ "errors": {
+  "new_m390": [],
+  "new_d1280": [],
+  "invite": [],
+  "off": [],
+  "dtoff": []
+ },
+ "extra": {
+  "m390_console_errors": [],
+  "d1280_console_errors": []
+ },
+ "sec": 73.8
+}
