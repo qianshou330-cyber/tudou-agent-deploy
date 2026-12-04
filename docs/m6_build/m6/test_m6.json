@@ -1,0 +1,280 @@
+{
+ "name": "test_m6",
+ "time_bj": "2026-12-04 14:10:03",
+ "n": 11,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "B5.1 每日挑战确定性种子：同日两局角色/武器/词条/树位/首波刷怪完全一致，退出恢复原生随机",
+   "pass": true,
+   "info": {
+    "run1": {
+     "daily": true,
+     "rngOn": true,
+     "seed": 2323078501,
+     "charId": "ranger",
+     "wpnId": "wrench",
+     "muts": [
+      "mut_swift"
+     ],
+     "trees": [
+      [
+       500,
+       537
+      ],
+      [
+       134,
+       -205
+      ],
+      [
+       -381,
+       325
+      ],
+      [
+       -10,
+       -228
+      ],
+      [
+       -557,
+       -43
+      ],
+      [
+       19,
+       509
+      ]
+     ],
+     "spawns": [
+      [
+       "swarmer",
+       319,
+       -358
+      ],
+      [
+       "chaser",
+       452,
+       329
+      ],
+      [
+       "chaser",
+       -345,
+       554
+      ],
+      [
+       "chaser",
+       -401,
+       598
+      ],
+      [
+       "swarmer",
+       169,
+       168
+      ],
+      [
+       "swarmer",
+       222,
+       159
+      ],
+      [
+       "chaser",
+       -527,
+       -214
+      ]
+     ]
+    },
+    "run2": {
+     "seed": 2323078501,
+     "charId": "ranger",
+     "wpnId": "wrench",
+     "muts": [
+      "mut_swift"
+     ],
+     "trees": [
+      [
+       500,
+       537
+      ],
+      [
+       134,
+       -205
+      ],
+      [
+       -381,
+       325
+      ],
+      [
+       -10,
+       -228
+      ],
+      [
+       -557,
+       -43
+      ],
+      [
+       19,
+       509
+      ]
+     ],
+     "spawns": [
+      [
+       "swarmer",
+       319,
+       -358
+      ],
+      [
+       "chaser",
+       452,
+       329
+      ],
+      [
+       "chaser",
+       -345,
+       554
+      ],
+      [
+       "chaser",
+       -401,
+       598
+      ],
+      [
+       "swarmer",
+       169,
+       168
+      ],
+      [
+       "swarmer",
+       222,
+       159
+      ],
+      [
+       "chaser",
+       -527,
+       -214
+      ]
+     ]
+    },
+    "rng_after_quit": false
+   }
+  },
+  {
+   "name": "B5.1 每日挑战 3 次上限：第 3 次成功，第 4 次被拦截并持久化 tudou_daily_v1",
+   "pass": true,
+   "info": {
+    "r3": true,
+    "r4": false,
+    "rec": {
+     "date": "2026-12-04",
+     "attempts": 3,
+     "bestScore": 0,
+     "bestWave": 0
+    }
+   }
+  },
+  {
+   "name": "m6_daily: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "B5.2 图鉴自动收录 + 集齐怪物图鉴解锁装饰徽章 + 30 项成就触发",
+   "pass": true,
+   "info": {
+    "before": {
+     "mGot": 2,
+     "mTot": 15,
+     "wGot": 1,
+     "wTot": 19,
+     "iGot": 0,
+     "iTot": 28,
+     "hat": ""
+    },
+    "after": {
+     "mGot": 15,
+     "mTot": 15,
+     "wGot": 3,
+     "wTot": 19,
+     "iGot": 1,
+     "iTot": 28,
+     "hat": "crown"
+    },
+    "achCount": 30,
+    "unlocked": 6
+   }
+  },
+  {
+   "name": "B5.3 「特工任务」弹窗集成成就页签：显示全部 30 项成就与已达成状态",
+   "pass": true,
+   "info": {
+    "vis": "block",
+    "rows": 30
+   }
+  },
+  {
+   "name": "B5.2/B5.3 图鉴徽章与成就进度刷新持久化",
+   "pass": true,
+   "info": {
+    "codex": {
+     "mGot": 15,
+     "mTot": 15,
+     "wGot": 3,
+     "wTot": 19,
+     "iGot": 1,
+     "iTot": 28,
+     "hat": "crown"
+    },
+    "ach": 6
+   }
+  },
+  {
+   "name": "m6_codex_ach: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "B6 联机战术标记：主客双向同步 #m6PingBtn 标记信标",
+   "pass": true,
+   "info": {
+    "h": {
+     "sent": 1,
+     "recv": 1,
+     "active": 2
+    },
+    "g": {
+     "sent": 1,
+     "recv": 1,
+     "active": 2
+    }
+   }
+  },
+  {
+   "name": "m6_coop_new: 两端 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "?m6=0 主开关：隐藏全部 M6 入口且 0 报错",
+   "pass": true,
+   "info": {
+    "on": false,
+    "bv": "m6-20261204",
+    "hasDailyBtn": false,
+    "hasCodexBtn": false,
+    "hasPingBtn": false
+   }
+  },
+  {
+   "name": "m6_off: 0 pageerror",
+   "pass": true,
+   "info": null
+  }
+ ],
+ "errors": {
+  "m6_daily": [],
+  "m6_codex_ach": [],
+  "m6_coop_h": [],
+  "m6_coop_g": [],
+  "m6_off": []
+ },
+ "extra": {},
+ "sec": 32.9
+}

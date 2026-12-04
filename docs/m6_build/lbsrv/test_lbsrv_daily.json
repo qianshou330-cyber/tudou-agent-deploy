@@ -1,0 +1,113 @@
+{
+  "n": 6,
+  "n_fail": 0,
+  "items": [
+    {
+      "name": "每日挑战前 3 次提交全部接受且返回剩余次数递减",
+      "pass": true,
+      "info": [
+        [
+          200,
+          {
+            "accepted": true,
+            "date": "2026-12-04",
+            "score": 12000,
+            "attemptsUsed": 1,
+            "attemptsLeft": 2
+          }
+        ],
+        [
+          200,
+          {
+            "accepted": true,
+            "date": "2026-12-04",
+            "score": 17000,
+            "attemptsUsed": 2,
+            "attemptsLeft": 1
+          }
+        ],
+        [
+          200,
+          {
+            "accepted": true,
+            "date": "2026-12-04",
+            "score": 27000,
+            "attemptsUsed": 3,
+            "attemptsLeft": 0
+          }
+        ]
+      ]
+    },
+    {
+      "name": "每日挑战第 4 次提交被严格限制(429 daily_limit)",
+      "pass": true,
+      "info": {
+        "accepted": false,
+        "reason": "daily_limit",
+        "attemptsUsed": 3,
+        "attemptsLeft": 0
+      }
+    },
+    {
+      "name": "每日挑战防作弊生效：拦截异常击杀数",
+      "pass": true,
+      "info": {
+        "accepted": false,
+        "reason": "kill_cap"
+      }
+    },
+    {
+      "name": "第二名玩家每日挑战正常上榜",
+      "pass": true,
+      "info": {
+        "accepted": true,
+        "date": "2026-12-04",
+        "score": 9500,
+        "attemptsUsed": 1,
+        "attemptsLeft": 2
+      }
+    },
+    {
+      "name": "GET /api/lb/daily 按最高分排序(d_alice 第 1、d_bob 第 2) 且返回个人次数",
+      "pass": true,
+      "info": {
+        "rows": [
+          {
+            "rank": 1,
+            "player_id": "d_alice",
+            "name": "特工d_alice",
+            "score": 27000,
+            "wave": 18,
+            "kills": 400
+          },
+          {
+            "rank": 2,
+            "player_id": "d_bob",
+            "name": "特工d_bob",
+            "score": 9500,
+            "wave": 8,
+            "kills": 150
+          }
+        ],
+        "me": {
+          "attemptsUsed": 3,
+          "attemptsLeft": 0,
+          "bestScore": 27000,
+          "bestWave": 18,
+          "rank": 1
+        }
+      }
+    },
+    {
+      "name": "每日挑战数据独立存表，不污染周榜 runs",
+      "pass": true,
+      "info": {
+        "ok": true,
+        "week": "2026-W49",
+        "runs": 0,
+        "dailyRuns": 4,
+        "season": 2
+      }
+    }
+  ]
+}

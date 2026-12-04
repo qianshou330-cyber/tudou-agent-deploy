@@ -37,6 +37,7 @@ SPAWN_MULT = {0: 1.0, 1: 1.22, 2: 1.38}
 COOP_MULT = {1: 1.0, 2: 0.9, 3: 0.82, 4: 0.75}
 CURRENT_SEASON = int(os.environ.get('LB_SEASON', '2'))
 MAX_MUT_MULT = 3.0
+DAILY_CHALLENGE_LIMIT = 3
 
 _lock = threading.RLock()
 _mem = {'sub': [], 'newid': []}  # hashed only
@@ -164,6 +165,22 @@ def init_db():
     if 'endless_wave' not in cols:
         con.execute('ALTER TABLE runs ADD COLUMN endless_wave INTEGER NOT NULL DEFAULT 0')
     con.execute('CREATE INDEX IF NOT EXISTS idx_runs_season_week ON runs(season, week_id, city_id)')
+    con.executescript('''
+    CREATE TABLE IF NOT EXISTS daily_runs (
+      run_id TEXT PRIMARY KEY,
+      player_id TEXT NOT NULL,
+      date_key TEXT NOT NULL,
+      score INTEGER NOT NULL,
+      wave INTEGER NOT NULL,
+      kills INTEGER NOT NULL,
+      duration_sec INTEGER NOT NULL,
+      diff INTEGER NOT NULL,
+      char_id TEXT,
+      cleared20 INTEGER NOT NULL DEFAULT 0,
+      created_ms INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_daily_date_player ON daily_runs(date_key, player_id);
+    ''')
     con.commit()
     con.close()
 
@@ -342,8 +359,49 @@ def handle_get(handler, path, qs, ts):
     if path in ('/api/lb/health', '/api/lb/health/'):
         con = db()
         n = con.execute('SELECT COUNT(*) c FROM runs').fetchone()['c']
+        dn = con.execute('SELECT COUNT(*) c FROM daily_runs').fetchone()['c']
         con.close()
-        return json_ok(handler, {'ok': True, 'week': week, 'runs': n, 'season': CURRENT_SEASON})
+        return json_ok(handler, {'ok': True, 'week': week, 'runs': n, 'dailyRuns': dn, 'season': CURRENT_SEASON})
+    if path.startswith('/api/lb/daily'):
+        dt = ((qs.get('date') or [day_key(ts)])[0] or day_key(ts)).strip()[:10]
+        pid = (qs.get('playerId') or [''])[0]
+        con = db()
+        qrows = con.execute('''
+            SELECT d.player_id, MAX(d.score) AS score, MAX(d.wave) AS wave, MAX(d.kills) AS kills,
+                   MIN(d.created_ms) AS first_ms, COALESCE(NULLIF(p.display_name, ''), '特工') AS name
+            FROM daily_runs d
+            LEFT JOIN players p ON p.player_id = d.player_id
+            WHERE d.date_key = ?
+            GROUP BY d.player_id
+            ORDER BY score DESC, wave DESC, first_ms ASC
+            LIMIT 100
+        ''', (dt,)).fetchall()
+        rows = []
+        for idx, r in enumerate(qrows, 1):
+            rows.append({
+                'rank': idx,
+                'player_id': r['player_id'],
+                'name': r['name'],
+                'score': int(r['score']),
+                'wave': int(r['wave']),
+                'kills': int(r['kills'])
+            })
+        me = None
+        if pid:
+            st = con.execute(
+                'SELECT COUNT(*) AS used, COALESCE(MAX(score), 0) AS best, COALESCE(MAX(wave), 0) AS best_wave FROM daily_runs WHERE player_id=? AND date_key=?',
+                (pid, dt)).fetchone()
+            used = int(st['used']) if st else 0
+            my_rank = next((r['rank'] for r in rows if r['player_id'] == pid), None)
+            me = {
+                'attemptsUsed': used,
+                'attemptsLeft': max(0, DAILY_CHALLENGE_LIMIT - used),
+                'bestScore': int(st['best']) if st else 0,
+                'bestWave': int(st['best_wave']) if st else 0,
+                'rank': my_rank
+            }
+        con.close()
+        return json_ok(handler, {'date': dt, 'limit': DAILY_CHALLENGE_LIMIT, 'rows': rows, 'me': me})
     if path.startswith('/api/lb/cities'):
         q = (qs.get('q') or [''])[0].strip()
         rows = _cities
@@ -567,6 +625,44 @@ def handle_post(handler, path, ts, ip_raw):
                 'remainingCap': max(0, WEEKLY_CAP - st['contrib']), 'week': week,
                 'season': sv, 'maxEndlessWave': st.get('maxEndlessWave', 0),
                 'credit': st.get('credit', False)
+            })
+        if path.startswith('/api/lb/daily'):
+            pid = body.get('playerId')
+            rid = body.get('runId')
+            if not pid or not rid or len(str(pid)) > 80:
+                return json_ok(handler, {'accepted': False, 'reason': 'need_ids'}, 400)
+            dt = str(body.get('date') or day_key(ts)).strip()[:10]
+            wave = int(body.get('wave') or 0)
+            kills = int(body.get('kills') or 0)
+            dur = int(body.get('durationSec') or 0)
+            diff = int(body.get('diff') or 0)
+            char_id = str(body.get('charId') or '')[:32]
+            cleared = bool(body.get('cleared20'))
+            if wave < 1 or wave > MAX_WAVE:
+                return json_ok(handler, {'accepted': False, 'reason': 'wave_range'}, 400)
+            if dur < max(60, 12 * wave):
+                return json_ok(handler, {'accepted': False, 'reason': 'duration'}, 400)
+            if diff not in DIFF_MULT:
+                return json_ok(handler, {'accepted': False, 'reason': 'enum'}, 400)
+            if kills < 0 or kills > kill_cap(wave, diff, 1):
+                return json_ok(handler, {'accepted': False, 'reason': 'kill_cap'}, 400)
+            if con.execute('SELECT 1 FROM daily_runs WHERE run_id=?', (rid,)).fetchone():
+                return json_ok(handler, {'accepted': False, 'reason': 'duplicate', 'runId': rid})
+            used = con.execute('SELECT COUNT(*) c FROM daily_runs WHERE player_id=? AND date_key=?', (pid, dt)).fetchone()['c']
+            if used >= DAILY_CHALLENGE_LIMIT:
+                return json_ok(handler, {
+                    'accepted': False, 'reason': 'daily_limit',
+                    'attemptsUsed': int(used), 'attemptsLeft': 0
+                }, 429)
+            score = recompute_score(wave, kills, cleared, diff, 1)
+            con.execute(
+                'INSERT INTO daily_runs(run_id, player_id, date_key, score, wave, kills, duration_sec, diff, char_id, cleared20, created_ms) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
+                (rid, pid, dt, score, wave, kills, dur, diff, char_id, 1 if cleared else 0, ts))
+            con.commit()
+            new_used = int(used) + 1
+            return json_ok(handler, {
+                'accepted': True, 'date': dt, 'score': score,
+                'attemptsUsed': new_used, 'attemptsLeft': max(0, DAILY_CHALLENGE_LIMIT - new_used)
             })
         return json_ok(handler, {'error': 'not_found'}, 404)
     finally:
