@@ -3,7 +3,7 @@
 > 新会话或上下文被压缩后，**先 `git pull`，再完整读完本文件和 [AGENTS.md](AGENTS.md)**，然后再动手。
 > 有新结论、踩到新坑、出了新版本、上线或回滚之后，**马上更新本文件**，提交并推送到 main。
 > 本文件公开：**不写**服务器地址、域名、密码、私钥、token、LB 密钥，也不写同机其他服务的名称。
-> 最后更新：2026-12-04 17:23 北京时间
+> 最后更新：2026-12-04 18:38 北京时间
 
 ## 1. 项目一句话
 - **是什么**：ALLIN 科技的 H5 生存射击游戏，手机竖屏为主，电脑也能玩。
@@ -144,6 +144,7 @@
 - **模块注入时序与 `lobbyflow` 退回路径（M5）**：① 插在 `PERF1` 之后的模块早于 `const ITEMS` 声明，不能在 IIFE 顶层同步读 `ITEMS`（TDZ），应通过 `const ITEMS = [...];` 后的锚点延迟调用 `S2.injectItems()`；② `lobbyflow` 下单人中途点 `#quitBtn` 返回 `#lfSelect` 选角页而非 `#lfHome`，自动测 `#lbEntry` / `#cb1TaskBtn` 等主页入口前须先经 `#lfBackBtn` 回 `#lfHome`；③ `cities.json` 城市 ID 格式为 `cn-bj-beijing` / `cn-sh-shanghai`。
 - **大厅按钮顺序、暂停菜单容器与客机 UI 显隐（M6）**：① `lobbyflow` 大厅 `.title-actions` 使用 CSS Grid `order`（1–4 为单人/联机/任务/设置），新增大厅按钮须显式设 `order: 5/6` 才不会挤到主按钮上方；② `#pauseOverlay` 按钮容器是 `.btn-stack`（非 `.modal-actions`）；③ 联机客机不执行 `startWave()`，联机专属控件（如 `#m6PingBtn`）须在共享渲染/帧更新里用脏检查同步显隐。
 - **商店改版、更新公告与 S3 注入踩坑（v2.0.0）**：① 禁止用正则直接改 `innerHTML` 去括号（会破坏 `onerror="if(!this.dataset.fb)"` 与 `data:` URI），一律遍历文本节点（`cleanTextNodes()`）；② 手机端「特工属性」常驻判定 `fitStats()` 须检查 `.active` 并用不受 `cardSpringIn` 缩放影响的 `offsetTop`/`offsetHeight`，且在入场动画结束（340ms）后复核；③ `HAND_DRAWN_URLS` 在 `ITEMS` 之后声明，新增道具图标注册须拆出 `M7B.registerIcons()` 挂在 `const HAND_DRAWN_IMGS = {};` 之前避免 TDZ；④ 更新公告 `PN1.isLobbyIdle()` 必须同时要求 `state === 'title'`、非选角页（`data-view !== 'select'`）且无打开中的 `.lf-sheet`/弹窗，否则会在进选角页或联机房时误弹；⑤ 源站直连 HTTPS 用 Cloudflare Origin 证书，4 点 MD5 核验直连 HTTPS 需加 `-k`（公开正式域名走 CF 受信任 TLS）。
+- **ssh 下发 nginx 配置时 `$变量` 会被 shell 提前展开（2026-12-04 修复）**：15:47 上线 `/__perf` 时 `log_format potato_perf '$time_iso8601 $args';` 被展开成 `' '`，导致 12/04 15:47–18:37 期间帧率日志全是空行（接口 204 正常、玩家无感）。修复：备份到 `/root/potato-perf.conf.bak-<时间戳>`，用**单引号 heredoc**（`<<'EOF'`）整段下发，写入后 `grep -F` 回读校验含 `$time_iso8601 $args`，`nginx -t` 通过再 `reload`，并用全部 running 服务的 MainPID 快照前后对比（25 个服务全不变）。**以后凡是经 ssh 下发含 `$` 的配置，必须用 `<<'EOF'` 并回读校验。** 日志里 `v=fixcheck*` 是验证用测试行，统计时忽略。
 - **S3 数值调平防回归**：用 `tools/m7test/balance_sim_s3.py`（2,160 局）校验 15 角色 D1 胜率（35–65%）与危险 0–5 曲线；此前吸血土豆 `-20%` 血量叠加 16 基础血仅 16.7% 胜率，而豆苗/站桩/和平过高（87–96%），已调至全员 37.5–62.5%、平均阵亡波次 8.15。
 
 ## 9. 测试与统计工具（M1–V2/S3）
@@ -161,6 +162,7 @@
 - 语法检查：`node tools/syntax_check.mjs <index.html>`。
 
 ## 10. 变更日志
+- 2026-12-04 18:38 北京时间：**修复线上帧率统计日志格式**（牵手批准）。`/etc/nginx/conf.d/potato-perf.conf` 恢复为 `log_format potato_perf '$time_iso8601 $args';`，`nginx -t` 通过后 reload；本机与正式域名 HTTPS 各发 1 条测试上报均 204 且已正确落日志；nginx / relay / lbsrv active，全部 25 个运行中服务 MainPID 前后一致。v2.1 方案（PERF3 60 帧 + RIG2 9 层部件角色 + CNY1 羊年新春/新春商店）正在与牵手逐项确认。
 - 2026-12-04 17:23 北京时间：**v2.0.0 冬季新赛季全量版（`release_v2_s3` + `lbsrv` S3）正式上线**。按牵手「7 份方案全部按推荐，好了自动部署」授权，基于 `release_m6` 依次建成可复现补丁链并上线至 `/srv/potato/releases/20261204-091615`（md5 `3b5fb0ef…`），`previous` 指向 `release_hotfix1`（`20261204-074727`，md5 `ccff9955…`，可一键回滚）；`lbsrv` 备份旧 SQLite 后升级至 `season: 3` 并自动迁移表结构。上线前本机复测 **239 项 + 2,160 局 S3 平衡模拟全绿**、0 pageerror；上线后 4 点 MD5 全一致、`/version.json` / `/__perf` 204 / `/api/lb/health`（`season: 3`）/ `/fonts/ta-num.woff2` 全部生效、同机业务服务 MainPID 未变、`healthz ok rooms=0`、正式域名 Playwright 冒烟 7/7 通过（0 pageerror、静态资源 0 个 4xx/5xx）。同步完成 `AGENTS.md`（P2-6）与 `docs/v2_build/README.md` 归档。
 - 2026-12-04 15:47 北京时间：**Stage 1 热修先行上线**。`release_hotfix1`（md5 `ccff9955…`：老内核 `roundRect` 兼容补丁 + 渲染异常保护）上线至 `/srv/potato/releases/20261204-074727`，同步在线上 nginx 增量启用 `/__perf`（204、无 IP 日志），同机业务服务 MainPID 未变。
 - 2026-12-04 14:19 北京时间：M6 长线留存 `release_m6`（md5 `fe241518…`）与 `lbsrv_build/server/lb_server.py` `/api/lb/daily` 本机出品，**至此 M3–M6 全线开发与独立复测完成**。基于 `release_s2` 增量叠加 B5.1（每日挑战确定性 Mulberry32 种子/每日 3 次上限/独立 `daily_runs` 表）、B5.2（15 怪/19 武器/28 道具特工图鉴与集齐皇冠/星章/宝石装饰徽章）、B5.3（「特工任务」弹窗内嵌 30 项成就页签）、B6（联机战术标记 `m6_ping` 双向同步 + 手机端 `#m6PingBtn` + 桌面右键打点）。本机复测 **136 项 0 失败**（lbsrv daily 6/6、lbsrv S2 6/6、M6 专项 11/11、M2 专项 28/28、回归 52/52、联机矩阵 20/20、电脑 60fps 13/13）。**未上线、未动服务器。**
