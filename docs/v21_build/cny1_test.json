@@ -1,0 +1,315 @@
+{
+ "name": "cny1_test",
+ "time_bj": "2026-12-05 00:19:49",
+ "n": 16,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "瑞雪迎春大厅（12/10）：倒计时丝带/灯笼/窗花/羊角徽标/按钮排位/老玩家+60铜钱补发",
+   "pass": true,
+   "info": {
+    "phase": "warm",
+    "attr": "warm",
+    "coins": 60,
+    "ribbon": "瑞雪迎春 · 距 2027 羊年除夕还有 58 天",
+    "lanternOk": true,
+    "papercutOk": true,
+    "emblemOk": true,
+    "btnBelowSingle": true,
+    "themeTicks": 33
+   }
+  },
+  {
+   "name": "老玩家成就补发刷新不重复发放（保持 60 铜钱）",
+   "pass": true,
+   "info": 60
+  },
+  {
+   "name": "红火新春大厅（1/20）：红漆金边、羊年横幅、金币梅花飘落循环运行",
+   "pass": true,
+   "info": {
+    "phase": "red",
+    "attr": "red",
+    "ticks": 6,
+    "yearArtVis": true,
+    "ribbon": "红火新春 · 2027 丁未羊年"
+   }
+  },
+  {
+   "name": "节日全周期（除夕烟花夜+双倍 / 延展期退皮肤留商店 / 3/1全收）准确无误",
+   "pass": true,
+   "info": {
+    "eve": {
+     "phase": "red",
+     "fw": true,
+     "dbl": true,
+     "rb": "除夕烟花夜 · 福气铜钱双倍狂欢"
+    },
+    "ext": {
+     "phase": "ext",
+     "attr": null,
+     "shopVis": true
+    },
+    "off": {
+     "phase": "off",
+     "attr": null,
+     "shopVis": false
+    }
+   }
+  },
+  {
+   "name": "波次/通关/每日/除夕双倍福气铜钱计算与落库准确",
+   "pass": true,
+   "info": {
+    "c0": 60,
+    "w1": 4,
+    "end1": 130,
+    "c1": 194,
+    "wEve": 16,
+    "delta": 134
+   }
+  },
+  {
+   "name": "新春商店 8 分页完整、吉羊套装自动赠金色烟花拖尾、金羊肤色/框/称号/红包外观购买装备成功",
+   "pass": true,
+   "info": {
+    "tabs": [
+     "bundle",
+     "head",
+     "clothes",
+     "back",
+     "feet",
+     "fx",
+     "decor",
+     "weapon"
+    ],
+    "tabCounts": {
+     "bundle": 2,
+     "head": 3,
+     "clothes": 1,
+     "back": 2,
+     "feet": 1,
+     "fx": 5,
+     "decor": 6,
+     "weapon": 2
+    },
+    "b1": {
+     "ok": true,
+     "id": "bundle_sheep",
+     "cost": 1200,
+     "bonus": "cny_gold_trail",
+     "coinsLeft": 5010
+    },
+    "b2": {
+     "ok": true,
+     "id": "cny_skin_gold",
+     "cost": 2000,
+     "bonus": null,
+     "coinsLeft": 3010
+    },
+    "b3": {
+     "ok": true,
+     "id": "frame_golden_sheep",
+     "cost": 480,
+     "bonus": null,
+     "coinsLeft": 2530
+    },
+    "b4": {
+     "ok": true,
+     "id": "title_lucky_sheep",
+     "cost": 420,
+     "bonus": null,
+     "coinsLeft": 2110
+    },
+    "b5": {
+     "ok": true,
+     "id": "wpn_redpack",
+     "cost": 500,
+     "bonus": null,
+     "coinsLeft": 1610
+    },
+    "owned": [
+     "cny_sheep_hat",
+     "cny_tangzhuang",
+     "cny_sheep_shoe",
+     "cny_blush_face",
+     "cny_gold_trail",
+     "cny_skin_gold",
+     "frame_golden_sheep",
+     "title_lucky_sheep",
+     "wpn_redpack"
+    ],
+    "equipped": {
+     "head_acc": "cny_sheep_hat",
+     "clothes": "cny_tangzhuang",
+     "back": "",
+     "feet": "cny_sheep_shoe",
+     "face": "cny_blush_face",
+     "face_acc": "",
+     "handFx": "",
+     "skinTint": "gold",
+     "trail": "cny_gold_trail",
+     "frame": "frame_golden_sheep",
+     "title": "title_lucky_sheep",
+     "wpnSkin": "wpn_redpack"
+    }
+   }
+  },
+  {
+   "name": "进入战斗后 CNY1 大厅粒子/烟花循环彻底停止（0 局内大厅开销）",
+   "pass": true,
+   "info": {
+    "ct1": 35,
+    "ct2": 35
+   }
+  },
+  {
+   "name": "武器外观（红包飞弹）纯视觉零数值变动",
+   "pass": true,
+   "info": {
+    "withSkin": {
+     "id": "smg",
+     "tier": 1,
+     "cd": 0.19047619047619047,
+     "baseDmg": null,
+     "baseCd": null,
+     "baseRange": null,
+     "crit": null,
+     "stats": {
+      "maxHp": 22,
+      "hpRegen": 0,
+      "lifeSteal": 0,
+      "dmgPct": 0,
+      "meleeDmg": 0,
+      "rangedDmg": 0,
+      "attackSpeed": 5,
+      "crit": 3,
+      "armor": 0,
+      "dodge": 0,
+      "speedPct": 0,
+      "range": 0,
+      "pickupRange": 105,
+      "harvesting": 10,
+      "extraTurrets": 0,
+      "fortune": 0
+     }
+    },
+    "withoutSkin": {
+     "id": "smg",
+     "tier": 1,
+     "cd": 0.19047619047619047,
+     "baseDmg": null,
+     "baseCd": null,
+     "baseRange": null,
+     "crit": null,
+     "stats": {
+      "maxHp": 22,
+      "hpRegen": 0,
+      "lifeSteal": 0,
+      "dmgPct": 0,
+      "meleeDmg": 0,
+      "rangedDmg": 0,
+      "attackSpeed": 5,
+      "crit": 3,
+      "armor": 0,
+      "dodge": 0,
+      "speedPct": 0,
+      "range": 0,
+      "pickupRange": 105,
+      "harvesting": 10,
+      "extraTurrets": 0,
+      "fortune": 0
+     }
+    },
+    "eq": true
+   }
+  },
+  {
+   "name": "战斗内金羊肤色+吉羊套装+红包飞弹+击杀「福」碎屑+新春商人标记全部生效",
+   "pass": true,
+   "info": {
+    "skinTint": "gold",
+    "headAcc": "cny_sheep_hat",
+    "clothes": "cny_tangzhuang",
+    "wpnSkin": "wpn_redpack",
+    "fuCount": 1,
+    "merchantFestive": true
+   }
+  },
+  {
+   "name": "波间商人进入新春瓜皮帽+红唐装装扮",
+   "pass": true,
+   "info": {
+    "active": true,
+    "festive": true,
+    "mDraws": 100
+   }
+  },
+  {
+   "name": "战斗渲染与击杀回调期间零 localStorage 写盘",
+   "pass": true,
+   "info": 0
+  },
+  {
+   "name": "D38 头像框/称号：周榜上报字段、每日榜 DOM、联机房槽位 DOM 全部生效",
+   "pass": true,
+   "info": {
+    "d38": {
+     "hasFrameInPayload": true,
+     "hasTitleInPayload": true,
+     "titleHtml": "<span class=\"cny-title-pill\" style=\"display:inline-block;margin-left:5px;padding:1px 6px;border-radius:6px;font-size:10px;font-weight:900;background:rgba(180,83,9,0.40);border:1px solid #fbbf24;color:#fef08a;vertical-align:middle;\">吉羊纳福</span>",
+     "frameCss": "2.5px solid #fde047;box-shadow:0 0 8px rgba(250,204,21,0.65);"
+    },
+    "daily_dom": {
+     "hasFrame": true,
+     "hasTitle": true
+    },
+    "coop_dom": {
+     "hasFrameStyle": true,
+     "hasTitlePill": true
+    }
+   }
+  },
+  {
+   "name": "CNY1Audio 原创五声新春 BGM 与兑换音效无错启停",
+   "pass": true,
+   "info": {
+    "ok": true,
+    "license": "Original procedural WebAudio synthesis (CC0 / project-owned)"
+   }
+  },
+  {
+   "name": "390 视口全流程 0 pageerror 且 0 静态资源 4xx/5xx",
+   "pass": true,
+   "info": {
+    "errs": [],
+    "http": []
+   }
+  },
+  {
+   "name": "1280 电脑端春联展示、红火大厅与宽屏新春商店 0 pageerror / 0 静态 4xx/5xx",
+   "pass": true,
+   "info": {
+    "d_warm": {
+     "coupletL": true,
+     "coupletR": true
+    },
+    "errs": [],
+    "http": []
+   }
+  },
+  {
+   "name": "?cny1=0 一键关闭全部新春模块生效",
+   "pass": true,
+   "info": {
+    "on": false,
+    "attr": null,
+    "shopBtn": false
+   }
+  }
+ ],
+ "errors": {},
+ "extra": {},
+ "sec": 33.8
+}

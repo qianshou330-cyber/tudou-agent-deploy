@@ -48,6 +48,14 @@ COOP_MULT = {1: 1.0, 2: 0.9, 3: 0.82, 4: 0.75}
 CURRENT_SEASON = int(os.environ.get('LB_SEASON', '3'))
 MAX_MUT_MULT = 3.0
 DAILY_CHALLENGE_LIMIT = 3
+VALID_FRAMES = {'', 'frame_snow_spring', 'frame_golden_sheep', 'frame_lion_red'}
+VALID_TITLES = {'', 'title_snow_scout', 'title_lucky_sheep', 'title_lion_king'}
+
+
+def clean_decor(body):
+    fr = str((body or {}).get('frame') or '').strip()[:32]
+    ti = str((body or {}).get('title') or '').strip()[:32]
+    return (fr if fr in VALID_FRAMES else ''), (ti if ti in VALID_TITLES else '')
 
 _lock = threading.RLock()
 _mem = {'sub': [], 'newid': []}  # hashed only
@@ -168,7 +176,12 @@ def init_db():
       PRIMARY KEY (week_id, city_id)
     );
     ''')
-    # Idempotent auto-migration for existing S1/S2 databases (old rows default to season=1, danger mapped from diff)
+    # Idempotent auto-migration for existing S1/S2/S3 databases (old rows default safely)
+    pcols = {r[1] for r in con.execute('PRAGMA table_info(players)').fetchall()}
+    if 'frame' not in pcols:
+        con.execute("ALTER TABLE players ADD COLUMN frame TEXT NOT NULL DEFAULT ''")
+    if 'title' not in pcols:
+        con.execute("ALTER TABLE players ADD COLUMN title TEXT NOT NULL DEFAULT ''")
     cols = {r[1] for r in con.execute('PRAGMA table_info(runs)').fetchall()}
     if 'season' not in cols:
         con.execute('ALTER TABLE runs ADD COLUMN season INTEGER NOT NULL DEFAULT 1')
@@ -177,6 +190,10 @@ def init_db():
     if 'danger' not in cols:
         con.execute('ALTER TABLE runs ADD COLUMN danger INTEGER NOT NULL DEFAULT -1')
         con.execute('UPDATE runs SET danger = CASE diff WHEN 0 THEN 1 WHEN 1 THEN 3 WHEN 2 THEN 5 ELSE 1 END WHERE danger < 0')
+    if 'frame' not in cols:
+        con.execute("ALTER TABLE runs ADD COLUMN frame TEXT NOT NULL DEFAULT ''")
+    if 'title' not in cols:
+        con.execute("ALTER TABLE runs ADD COLUMN title TEXT NOT NULL DEFAULT ''")
     con.execute('CREATE INDEX IF NOT EXISTS idx_runs_season_week ON runs(season, week_id, city_id)')
     con.execute('CREATE INDEX IF NOT EXISTS idx_runs_season_danger ON runs(season, danger, week_id, city_id)')
     con.executescript('''
@@ -192,13 +209,19 @@ def init_db():
       char_id TEXT,
       cleared20 INTEGER NOT NULL DEFAULT 0,
       created_ms INTEGER NOT NULL,
-      mut_id TEXT NOT NULL DEFAULT ''
+      mut_id TEXT NOT NULL DEFAULT '',
+      frame TEXT NOT NULL DEFAULT '',
+      title TEXT NOT NULL DEFAULT ''
     );
     CREATE INDEX IF NOT EXISTS idx_daily_date_player ON daily_runs(date_key, player_id);
     ''')
     dcols = {r[1] for r in con.execute('PRAGMA table_info(daily_runs)').fetchall()}
     if 'mut_id' not in dcols:
         con.execute("ALTER TABLE daily_runs ADD COLUMN mut_id TEXT NOT NULL DEFAULT ''")
+    if 'frame' not in dcols:
+        con.execute("ALTER TABLE daily_runs ADD COLUMN frame TEXT NOT NULL DEFAULT ''")
+    if 'title' not in dcols:
+        con.execute("ALTER TABLE daily_runs ADD COLUMN title TEXT NOT NULL DEFAULT ''")
     con.commit()
     con.close()
 
@@ -307,7 +330,7 @@ def player_week_stats(con, player_id, week, ts, first_consent_ms, city_id=None, 
 
 def city_board(con, week, ts, season=None, danger=None):
     # all runs this week
-    players = con.execute('SELECT player_id, city_id, first_consent_ms, display_name, consent FROM players WHERE consent=1 AND city_id IS NOT NULL').fetchall()
+    players = con.execute('SELECT player_id, city_id, first_consent_ms, display_name, consent, frame, title FROM players WHERE consent=1 AND city_id IS NOT NULL').fetchall()
     # also include players who have runs even if we need city from runs
     agg = {}
     people = {}
@@ -325,7 +348,8 @@ def city_board(con, week, ts, season=None, danger=None):
             people.setdefault(cid, []).append({
                 'player_id': p['player_id'], 'name': p['display_name'] or '特工',
                 'score': st['personal'], 'contrib': st['contrib'], 'best': st['best'],
-                'maxEndlessWave': st.get('maxEndlessWave', 0)
+                'maxEndlessWave': st.get('maxEndlessWave', 0),
+                'frame': p['frame'] or '', 'title': p['title'] or ''
             })
     # first-reach time
     for cid in agg:
@@ -402,7 +426,9 @@ def handle_get(handler, path, qs, ts):
         con = db()
         qrows = con.execute('''
             SELECT d.player_id, MAX(d.score) AS score, MAX(d.wave) AS wave, MAX(d.kills) AS kills,
-                   MIN(d.created_ms) AS first_ms, COALESCE(NULLIF(p.display_name, ''), '特工') AS name
+                   MIN(d.created_ms) AS first_ms, COALESCE(NULLIF(p.display_name, ''), '特工') AS name,
+                   COALESCE(NULLIF(MAX(d.frame), ''), COALESCE(p.frame, '')) AS frame,
+                   COALESCE(NULLIF(MAX(d.title), ''), COALESCE(p.title, '')) AS title
             FROM daily_runs d
             LEFT JOIN players p ON p.player_id = d.player_id
             WHERE d.date_key = ?
@@ -418,7 +444,9 @@ def handle_get(handler, path, qs, ts):
                 'name': r['name'],
                 'score': int(r['score']),
                 'wave': int(r['wave']),
-                'kills': int(r['kills'])
+                'kills': int(r['kills']),
+                'frame': r['frame'] or '',
+                'title': r['title'] or ''
             })
         me = None
         if pid:
@@ -463,7 +491,7 @@ def handle_get(handler, path, qs, ts):
         p = get_player(con, pid)
         if not p:
             con.close()
-            return json_ok(handler, {'playerId': pid, 'consent': False, 'later': False, 'cityId': None, 'week': week, 'new': True})
+            return json_ok(handler, {'playerId': pid, 'consent': False, 'later': False, 'cityId': None, 'week': week, 'new': True, 'frame': '', 'title': ''})
         st = player_week_stats(con, pid, week, ts, p['first_consent_ms']) if p['consent'] else {'contrib': 0, 'best': 0, 'runs': 0}
         city = _city_by_id.get(p['city_id'])
         out = {
@@ -471,7 +499,8 @@ def handle_get(handler, path, qs, ts):
             'cityId': p['city_id'], 'city': city, 'week': week,
             'contrib': st.get('contrib', 0), 'bestRun': st.get('best', 0),
             'freeFixUsed': bool(p['free_fix_used']), 'firstConsentMs': p['first_consent_ms'],
-            'cityLockedWeek': p['city_locked_week']
+            'cityLockedWeek': p['city_locked_week'],
+            'frame': p['frame'] or '', 'title': p['title'] or ''
         }
         con.close()
         return json_ok(handler, out)
@@ -661,20 +690,36 @@ def handle_post(handler, path, ts, ip_raw):
                 mut_mult = 1.0
             score = recompute_score(wave, kills, cleared, diff, humans, mut_mult=mut_mult, season=sv, danger=danger)
             # ignore client score
+            frame, title = clean_decor(body)
             dk = day_key(ts)
             con.execute(
-                'INSERT INTO runs(run_id, player_id, week_id, day_key, score, wave, kills, duration_sec, diff, human_count, mode, city_id, ended_ms, created_ms, season, endless_wave, danger) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                (rid, pid, week, dk, score, wave, kills, dur, diff, humans, mode, p['city_id'], int(body.get('endedAt') or ts), ts, sv, endless_wave, danger))
-            # lock city for the week on first valid submit
-            con.execute('UPDATE players SET city_locked_week=?, updated_ms=? WHERE player_id=?', (week, ts, pid))
+                'INSERT INTO runs(run_id, player_id, week_id, day_key, score, wave, kills, duration_sec, diff, human_count, mode, city_id, ended_ms, created_ms, season, endless_wave, danger, frame, title) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                (rid, pid, week, dk, score, wave, kills, dur, diff, humans, mode, p['city_id'], int(body.get('endedAt') or ts), ts, sv, endless_wave, danger, frame, title))
+            # lock city for the week on first valid submit; only update frame/title when client explicitly passed them
+            if 'frame' in body or 'title' in body:
+                new_fr = frame if 'frame' in body else (p['frame'] or '')
+                new_ti = title if 'title' in body else (p['title'] or '')
+                con.execute('UPDATE players SET city_locked_week=?, frame=?, title=?, updated_ms=? WHERE player_id=?', (week, new_fr, new_ti, ts, pid))
+            else:
+                con.execute('UPDATE players SET city_locked_week=?, updated_ms=? WHERE player_id=?', (week, ts, pid))
             con.commit()
             st = player_week_stats(con, pid, week, ts, p['first_consent_ms'], season=sv)
             return json_ok(handler, {
                 'accepted': True, 'score': score, 'weekScore': st['contrib'],
                 'remainingCap': max(0, WEEKLY_CAP - st['contrib']), 'week': week,
                 'season': sv, 'danger': danger, 'maxEndlessWave': st.get('maxEndlessWave', 0),
-                'credit': st.get('credit', False)
+                'credit': st.get('credit', False), 'frame': frame, 'title': title
             })
+        if path.startswith('/api/lb/decor'):
+            pid = body.get('playerId')
+            if not pid or len(str(pid)) > 80:
+                return json_ok(handler, {'error': 'need_player'}, 400)
+            frame, title = clean_decor(body)
+            p = get_player(con, pid)
+            if p:
+                con.execute('UPDATE players SET frame=?, title=?, updated_ms=? WHERE player_id=?', (frame, title, ts, pid))
+                con.commit()
+            return json_ok(handler, {'ok': True, 'frame': frame, 'title': title})
         if path.startswith('/api/lb/daily'):
             pid = body.get('playerId')
             rid = body.get('runId')
@@ -690,6 +735,7 @@ def handle_post(handler, path, ts, ip_raw):
             char_id = str(body.get('charId') or '')[:32]
             mut_id = str(body.get('mutId') or '').strip()[:32]
             cleared = bool(body.get('cleared20'))
+            frame, title = clean_decor(body)
             if wave < 1 or wave > MAX_WAVE:
                 return json_ok(handler, {'accepted': False, 'reason': 'wave_range'}, 400)
             if dur < max(60, 12 * wave):
@@ -709,13 +755,16 @@ def handle_post(handler, path, ts, ip_raw):
             mut_mult = DAILY_MUT_MULT.get(mut_id, 1.0)
             score = recompute_score(wave, kills, cleared, diff, 1, daily_mut_mult=mut_mult)
             con.execute(
-                'INSERT INTO daily_runs(run_id, player_id, date_key, score, wave, kills, duration_sec, diff, char_id, cleared20, created_ms, mut_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
-                (rid, pid, dt, score, wave, kills, dur, diff, char_id, 1 if cleared else 0, ts, mut_id if mut_id in DAILY_MUT_MULT else ''))
+                'INSERT INTO daily_runs(run_id, player_id, date_key, score, wave, kills, duration_sec, diff, char_id, cleared20, created_ms, mut_id, frame, title) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                (rid, pid, dt, score, wave, kills, dur, diff, char_id, 1 if cleared else 0, ts, mut_id if mut_id in DAILY_MUT_MULT else '', frame, title))
+            if ('frame' in body or 'title' in body) and get_player(con, pid):
+                con.execute('UPDATE players SET frame=?, title=?, updated_ms=? WHERE player_id=?', (frame, title, ts, pid))
             con.commit()
             new_used = int(used) + 1
             return json_ok(handler, {
                 'accepted': True, 'date': dt, 'score': score, 'mutMult': mut_mult,
-                'attemptsUsed': new_used, 'attemptsLeft': max(0, DAILY_CHALLENGE_LIMIT - new_used)
+                'attemptsUsed': new_used, 'attemptsLeft': max(0, DAILY_CHALLENGE_LIMIT - new_used),
+                'frame': frame, 'title': title
             })
         return json_ok(handler, {'error': 'not_found'}, 404)
     finally:

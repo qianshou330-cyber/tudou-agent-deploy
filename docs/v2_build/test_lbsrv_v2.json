@@ -1,5 +1,5 @@
 {
-  "n": 8,
+  "n": 10,
   "n_fail": 0,
   "items": [
     {
@@ -30,7 +30,9 @@
         "score": 15600,
         "mutMult": 1.3,
         "attemptsUsed": 1,
-        "attemptsLeft": 2
+        "attemptsLeft": 2,
+        "frame": "",
+        "title": ""
       }
     },
     {
@@ -42,7 +44,9 @@
         "score": 12000,
         "mutMult": 1.0,
         "attemptsUsed": 2,
-        "attemptsLeft": 1
+        "attemptsLeft": 1,
+        "frame": "",
+        "title": ""
       }
     },
     {
@@ -65,7 +69,9 @@
         "season": 3,
         "danger": 5,
         "maxEndlessWave": 0,
-        "credit": true
+        "credit": true,
+        "frame": "",
+        "title": ""
       }
     },
     {
@@ -82,6 +88,68 @@
       "info": {
         "d5": 1,
         "d0": 0
+      }
+    },
+    {
+      "name": "D38 合法头像框与称号落库并在 profile/board 返回",
+      "pass": true,
+      "info": {
+        "prof": {
+          "playerId": "s3_p0",
+          "consent": true,
+          "later": false,
+          "cityId": "cn-sh-shanghai",
+          "city": {
+            "id": "cn-sh-shanghai",
+            "name": "上海",
+            "prov": "上海",
+            "nation": "中国"
+          },
+          "week": "2026-W49",
+          "contrib": 40800,
+          "bestRun": 45000,
+          "freeFixUsed": false,
+          "firstConsentMs": 1796374800000,
+          "cityLockedWeek": "2026-W49",
+          "frame": "frame_golden_sheep",
+          "title": "title_lucky_sheep"
+        },
+        "row": {
+          "player_id": "s3_p0",
+          "name": "s3_p0",
+          "score": 45000,
+          "contrib": 40800,
+          "best": 45000,
+          "maxEndlessWave": 0,
+          "frame": "frame_golden_sheep",
+          "title": "title_lucky_sheep"
+        }
+      }
+    },
+    {
+      "name": "D38 非法 frame 被白名单清空，合法 title 在每日榜正确返回且不影响分数",
+      "pass": true,
+      "info": {
+        "resp": {
+          "accepted": true,
+          "date": "2026-12-04",
+          "score": 9200,
+          "mutMult": 1.0,
+          "attemptsUsed": 1,
+          "attemptsLeft": 2,
+          "frame": "",
+          "title": "title_lion_king"
+        },
+        "row": {
+          "rank": 2,
+          "player_id": "d_p2",
+          "name": "特工",
+          "score": 9200,
+          "wave": 8,
+          "kills": 120,
+          "frame": "",
+          "title": "title_lion_king"
+        }
       }
     }
   ]

@@ -1,0 +1,107 @@
+{
+  "id": "shared_base",
+  "kind": "shared",
+  "name": "共享身体基准",
+  "squad": "",
+  "defaultSkin": "normal",
+  "rigSpace": 240,
+  "scale2x": 2,
+  "refBodyW": 148,
+  "oneArm": false,
+  "atlas": {
+    "w": 256,
+    "h": 240,
+    "2x": "atlas_2x.webp",
+    "1x": "atlas_1x.webp"
+  },
+  "layersOrder": [
+    "back",
+    "hair_back",
+    "foot_l",
+    "foot_r",
+    "body",
+    "clothes",
+    "face",
+    "face_acc",
+    "hair_front",
+    "head_acc",
+    "hands"
+  ],
+  "frames": {
+    "body": {
+      "x": 4,
+      "y": 4,
+      "w": 148,
+      "h": 168,
+      "layer": "body",
+      "anchor": [
+        0.5,
+        0.52
+      ],
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "foot_l": {
+      "x": 156,
+      "y": 4,
+      "w": 68,
+      "h": 50,
+      "layer": "foot_l",
+      "anchor": [
+        0.5,
+        0.35
+      ],
+      "offset": [
+        -30,
+        80
+      ]
+    },
+    "foot_r": {
+      "x": 4,
+      "y": 176,
+      "w": 68,
+      "h": 50,
+      "layer": "foot_r",
+      "anchor": [
+        0.5,
+        0.35
+      ],
+      "offset": [
+        30,
+        80
+      ]
+    },
+    "hand_l": {
+      "x": 76,
+      "y": 176,
+      "w": 40,
+      "h": 46,
+      "layer": "hands",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        -92,
+        18
+      ]
+    },
+    "hand_r": {
+      "x": 120,
+      "y": 176,
+      "w": 40,
+      "h": 46,
+      "layer": "hands",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        92,
+        18
+      ]
+    }
+  }
+}

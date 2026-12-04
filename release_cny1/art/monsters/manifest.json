@@ -1,0 +1,301 @@
+{
+  "version": "m4-eanim-v1",
+  "draft": true,
+  "note": "Procedural skeletal-deformation draft sheets (D16); drop-in replaceable by artist/Godot sheets.",
+  "cols": 6,
+  "rows": {
+    "walk": {
+      "row": 0,
+      "n": 6
+    },
+    "attack": {
+      "row": 1,
+      "n": 4
+    },
+    "death": {
+      "row": 2,
+      "n": 6
+    }
+  },
+  "anchor": [
+    0.5,
+    0.56
+  ],
+  "monsters": {
+    "chaser": {
+      "fps": {
+        "walk": 10,
+        "attack": 12,
+        "death": 14
+      },
+      "sheets": {
+        "1x": {
+          "webp": "chaser_1x.webp",
+          "png": "chaser_1x.png",
+          "fw": 96,
+          "fh": 96,
+          "w": 576,
+          "h": 288
+        },
+        "2x": {
+          "webp": "chaser_2x.webp",
+          "png": "chaser_2x.png",
+          "fw": 192,
+          "fh": 192,
+          "w": 1152,
+          "h": 576
+        }
+      }
+    },
+    "charger": {
+      "fps": {
+        "walk": 10,
+        "attack": 14,
+        "death": 14
+      },
+      "sheets": {
+        "1x": {
+          "webp": "charger_1x.webp",
+          "png": "charger_1x.png",
+          "fw": 96,
+          "fh": 96,
+          "w": 576,
+          "h": 288
+        },
+        "2x": {
+          "webp": "charger_2x.webp",
+          "png": "charger_2x.png",
+          "fw": 192,
+          "fh": 192,
+          "w": 1152,
+          "h": 576
+        }
+      }
+    },
+    "spitter": {
+      "fps": {
+        "walk": 11,
+        "attack": 12,
+        "death": 14
+      },
+      "sheets": {
+        "1x": {
+          "webp": "spitter_1x.webp",
+          "png": "spitter_1x.png",
+          "fw": 96,
+          "fh": 96,
+          "w": 576,
+          "h": 288
+        },
+        "2x": {
+          "webp": "spitter_2x.webp",
+          "png": "spitter_2x.png",
+          "fw": 192,
+          "fh": 192,
+          "w": 1152,
+          "h": 576
+        }
+      }
+    },
+    "bomber": {
+      "fps": {
+        "walk": 12,
+        "attack": 16,
+        "death": 16
+      },
+      "sheets": {
+        "1x": {
+          "webp": "bomber_1x.webp",
+          "png": "bomber_1x.png",
+          "fw": 96,
+          "fh": 96,
+          "w": 576,
+          "h": 288
+        },
+        "2x": {
+          "webp": "bomber_2x.webp",
+          "png": "bomber_2x.png",
+          "fw": 192,
+          "fh": 192,
+          "w": 1152,
+          "h": 576
+        }
+      }
+    },
+    "splitter": {
+      "fps": {
+        "walk": 9,
+        "attack": 11,
+        "death": 14
+      },
+      "sheets": {
+        "1x": {
+          "webp": "splitter_1x.webp",
+          "png": "splitter_1x.png",
+          "fw": 96,
+          "fh": 96,
+          "w": 576,
+          "h": 288
+        },
+        "2x": {
+          "webp": "splitter_2x.webp",
+          "png": "splitter_2x.png",
+          "fw": 192,
+          "fh": 192,
+          "w": 1152,
+          "h": 576
+        }
+      }
+    },
+    "swarmer": {
+      "fps": {
+        "walk": 14,
+        "attack": 14,
+        "death": 16
+      },
+      "sheets": {
+        "1x": {
+          "webp": "swarmer_1x.webp",
+          "png": "swarmer_1x.png",
+          "fw": 96,
+          "fh": 96,
+          "w": 576,
+          "h": 288
+        },
+        "2x": {
+          "webp": "swarmer_2x.webp",
+          "png": "swarmer_2x.png",
+          "fw": 192,
+          "fh": 192,
+          "w": 1152,
+          "h": 576
+        }
+      }
+    },
+    "sniper": {
+      "fps": {
+        "walk": 9,
+        "attack": 12,
+        "death": 14
+      },
+      "sheets": {
+        "1x": {
+          "webp": "sniper_1x.webp",
+          "png": "sniper_1x.png",
+          "fw": 96,
+          "fh": 96,
+          "w": 576,
+          "h": 288
+        },
+        "2x": {
+          "webp": "sniper_2x.webp",
+          "png": "sniper_2x.png",
+          "fw": 192,
+          "fh": 192,
+          "w": 1152,
+          "h": 576
+        }
+      }
+    },
+    "healer": {
+      "fps": {
+        "walk": 9,
+        "attack": 10,
+        "death": 14
+      },
+      "sheets": {
+        "1x": {
+          "webp": "healer_1x.webp",
+          "png": "healer_1x.png",
+          "fw": 96,
+          "fh": 96,
+          "w": 576,
+          "h": 288
+        },
+        "2x": {
+          "webp": "healer_2x.webp",
+          "png": "healer_2x.png",
+          "fw": 192,
+          "fh": 192,
+          "w": 1152,
+          "h": 576
+        }
+      }
+    },
+    "shielder": {
+      "fps": {
+        "walk": 8,
+        "attack": 10,
+        "death": 13
+      },
+      "sheets": {
+        "1x": {
+          "webp": "shielder_1x.webp",
+          "png": "shielder_1x.png",
+          "fw": 96,
+          "fh": 96,
+          "w": 576,
+          "h": 288
+        },
+        "2x": {
+          "webp": "shielder_2x.webp",
+          "png": "shielder_2x.png",
+          "fw": 192,
+          "fh": 192,
+          "w": 1152,
+          "h": 576
+        }
+      }
+    },
+    "ghost": {
+      "fps": {
+        "walk": 10,
+        "attack": 12,
+        "death": 14
+      },
+      "sheets": {
+        "1x": {
+          "webp": "ghost_1x.webp",
+          "png": "ghost_1x.png",
+          "fw": 96,
+          "fh": 96,
+          "w": 576,
+          "h": 288
+        },
+        "2x": {
+          "webp": "ghost_2x.webp",
+          "png": "ghost_2x.png",
+          "fw": 192,
+          "fh": 192,
+          "w": 1152,
+          "h": 576
+        }
+      }
+    },
+    "bruiser": {
+      "fps": {
+        "walk": 8,
+        "attack": 11,
+        "death": 13
+      },
+      "sheets": {
+        "1x": {
+          "webp": "bruiser_1x.webp",
+          "png": "bruiser_1x.png",
+          "fw": 96,
+          "fh": 96,
+          "w": 576,
+          "h": 288
+        },
+        "2x": {
+          "webp": "bruiser_2x.webp",
+          "png": "bruiser_2x.png",
+          "fw": 192,
+          "fh": 192,
+          "w": 1152,
+          "h": 576
+        }
+      }
+    }
+  }
+}

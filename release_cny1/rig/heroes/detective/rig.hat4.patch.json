@@ -1,0 +1,39 @@
+{
+  "_note": "新增型：装备 hat4_detective 时新增 bone \"hat4\"（parent face）+ part hat4，z=68（低于 glasses 70，眼镜框压在帽檐上）；同时隐藏 bone \"hair\"（头顶那撮毛被帽子取代，body 头顶本身是干净的，不需要新 body）。卸下时还原。",
+  "equip": {
+    "add_bones": [
+      {
+        "name": "hat4",
+        "parent": "face",
+        "pivot": [
+          225.0,
+          112.0
+        ],
+        "part": "hat4"
+      }
+    ],
+    "hide_bones": [
+      "hair"
+    ],
+    "points_override": {
+      "headTop": [
+        224.0,
+        10.0
+      ]
+    }
+  },
+  "parts": {
+    "hat4": {
+      "file": "hat4.webp",
+      "x": 112,
+      "y": 10,
+      "w": 226,
+      "h": 107,
+      "pivot": [
+        225.0,
+        112.0
+      ],
+      "z": 68
+    }
+  }
+}

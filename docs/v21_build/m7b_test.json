@@ -1,0 +1,75 @@
+{
+ "name": "m7b_test",
+ "time_bj": "2026-12-04 23:56:53",
+ "n": 5,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "G3 20 件新道具图标全部存在且 HTTP 200",
+   "pass": true,
+   "info": {
+    "count": 20,
+    "okIcons": 20,
+    "synKeys": 8
+   }
+  },
+  {
+   "name": "G2 6件科技无人机 & 商店套装预览角标",
+   "pass": true,
+   "info": {
+    "hasTech6": true,
+    "droneAdded": 1,
+    "hpAfterTotem": 17,
+    "gambleTxt": "移速+10 近战-4",
+    "sodaTimer": 2,
+    "dynDmg": 10,
+    "dynAs": 65,
+    "mines": 1,
+    "chips": [
+     "凑齐 科技 2/2",
+     "凑齐 利刃 2/2",
+     "枪械 3/4"
+    ]
+   }
+  },
+  {
+   "name": "G3 触发道具（赌徒骰/汽水/招财猫/肾上腺素/远古图腾/地雷）全部生效",
+   "pass": true,
+   "info": {
+    "hasTech6": true,
+    "droneAdded": 1,
+    "hpAfterTotem": 17,
+    "gambleTxt": "移速+10 近战-4",
+    "sodaTimer": 2,
+    "dynDmg": 10,
+    "dynAs": 65,
+    "mines": 1,
+    "chips": [
+     "凑齐 科技 2/2",
+     "凑齐 利刃 2/2",
+     "枪械 3/4"
+    ]
+   }
+  },
+  {
+   "name": "M7b 0 pageerror 且图标 0 个 404",
+   "pass": true,
+   "info": {
+    "errs": [],
+    "bad": []
+   }
+  },
+  {
+   "name": "?notagset=1&noitemtrade=1 双开关一键关闭",
+   "pass": true,
+   "info": {
+    "t": false,
+    "i": false
+   }
+  }
+ ],
+ "errors": {},
+ "extra": {},
+ "sec": 11.5
+}

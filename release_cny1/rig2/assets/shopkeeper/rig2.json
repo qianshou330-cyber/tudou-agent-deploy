@@ -1,0 +1,243 @@
+{
+  "id": "shopkeeper",
+  "kind": "hero",
+  "name": "掌柜土豆",
+  "squad": "street",
+  "defaultSkin": "normal",
+  "rigSpace": 240,
+  "scale2x": 2,
+  "refBodyW": 148,
+  "oneArm": false,
+  "atlas": {
+    "w": 384,
+    "h": 304,
+    "2x": "atlas_2x.webp",
+    "1x": "atlas_1x.webp"
+  },
+  "layersOrder": [
+    "back",
+    "hair_back",
+    "foot_l",
+    "foot_r",
+    "body",
+    "clothes",
+    "face",
+    "face_acc",
+    "hair_front",
+    "head_acc",
+    "hands"
+  ],
+  "frames": {
+    "body": {
+      "x": 4,
+      "y": 4,
+      "w": 148,
+      "h": 168,
+      "layer": "body",
+      "anchor": [
+        0.5,
+        0.52
+      ],
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "hair_front": {
+      "x": 156,
+      "y": 4,
+      "w": 130,
+      "h": 126,
+      "layer": "hair_front",
+      "anchor": [
+        0.5,
+        0.56
+      ],
+      "offset": [
+        0,
+        -68
+      ]
+    },
+    "clothes": {
+      "x": 4,
+      "y": 176,
+      "w": 148,
+      "h": 78,
+      "layer": "clothes",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0.0,
+        18.64
+      ],
+      "allowSleeves": false
+    },
+    "face_normal": {
+      "x": 156,
+      "y": 176,
+      "w": 64,
+      "h": 48,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -32
+      ]
+    },
+    "face_sweat": {
+      "x": 224,
+      "y": 176,
+      "w": 58,
+      "h": 48,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -32
+      ]
+    },
+    "hand_l": {
+      "x": 286,
+      "y": 176,
+      "w": 38,
+      "h": 46,
+      "layer": "hands",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        -90,
+        22
+      ]
+    },
+    "hand_r": {
+      "x": 328,
+      "y": 176,
+      "w": 38,
+      "h": 46,
+      "layer": "hands",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        90,
+        22
+      ]
+    },
+    "foot_l": {
+      "x": 4,
+      "y": 258,
+      "w": 58,
+      "h": 42,
+      "layer": "foot_l",
+      "anchor": [
+        0.5,
+        0.35
+      ],
+      "offset": [
+        -30,
+        80
+      ]
+    },
+    "foot_r": {
+      "x": 66,
+      "y": 258,
+      "w": 58,
+      "h": 42,
+      "layer": "foot_r",
+      "anchor": [
+        0.5,
+        0.35
+      ],
+      "offset": [
+        30,
+        80
+      ]
+    },
+    "face_crit": {
+      "x": 128,
+      "y": 258,
+      "w": 54,
+      "h": 42,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -32
+      ]
+    },
+    "face_happy": {
+      "x": 186,
+      "y": 258,
+      "w": 48,
+      "h": 42,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -32
+      ]
+    },
+    "face_hurt": {
+      "x": 238,
+      "y": 258,
+      "w": 44,
+      "h": 36,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -32
+      ]
+    },
+    "coin_prop": {
+      "x": 286,
+      "y": 258,
+      "w": 36,
+      "h": 36,
+      "layer": "head_acc",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        74,
+        -46
+      ]
+    },
+    "face_ko": {
+      "x": 326,
+      "y": 258,
+      "w": 46,
+      "h": 30,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -32
+      ]
+    }
+  }
+}

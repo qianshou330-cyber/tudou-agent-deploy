@@ -118,6 +118,31 @@ def main():
             chk('S3 按危险等级隔离：danger=5 上榜上海，danger=0 为空',
                 len(b3d5.get('global', [])) == 1 and b3d5['global'][0]['id'] == 'cn-sh-shanghai' and len(b3d0.get('global', [])) == 0,
                 {'d5': len(b3d5.get('global', [])), 'd0': len(b3d0.get('global', []))})
+
+            # D38: 可选头像框与称号字段（白名单校验 + 不影响分数 + 兼容老客户端省略字段）
+            c_dec, r_dec = req(base, '/api/lb/decor', 'POST', {
+                'playerId': 's3_p0', 'frame': 'frame_golden_sheep', 'title': 'title_lucky_sheep'
+            })
+            _, prof0 = req(base, '/api/lb/profile?playerId=s3_p0')
+            _, b_dec = req(base, '/api/lb/board?season=3&danger=5&playerId=s3_p0')
+            p0_row = next((x for x in b_dec.get('people', []) if x['player_id'] == 's3_p0'), {})
+            chk('D38 合法头像框与称号落库并在 profile/board 返回',
+                c_dec == 200 and prof0.get('frame') == 'frame_golden_sheep' and prof0.get('title') == 'title_lucky_sheep'
+                and p0_row.get('frame') == 'frame_golden_sheep' and p0_row.get('title') == 'title_lucky_sheep',
+                {'prof': prof0, 'row': p0_row})
+
+            # 非法/注入值过滤为空，且每日挑战也带回合法 frame/title
+            c_bad, r_bad = req(base, '/api/lb/daily', 'POST', {
+                'playerId': 'd_p2', 'runId': 'dr_dec_1', 'date': '2026-12-04',
+                'wave': 8, 'kills': 120, 'durationSec': 240, 'diff': 0, 'charId': 'balanced',
+                'frame': '<script>alert(1)</script>', 'title': 'title_lion_king'
+            })
+            _, dbd = req(base, '/api/lb/daily?date=2026-12-04&playerId=d_p2')
+            d2_row = next((x for x in dbd.get('rows', []) if x['player_id'] == 'd_p2'), {})
+            chk('D38 非法 frame 被白名单清空，合法 title 在每日榜正确返回且不影响分数',
+                c_bad == 200 and r_bad.get('score') == 9200 and r_bad.get('frame') == '' and r_bad.get('title') == 'title_lion_king'
+                and d2_row.get('frame') == '' and d2_row.get('title') == 'title_lion_king',
+                {'resp': r_bad, 'row': d2_row})
         finally:
             proc.terminate()
             proc.wait(timeout=5)

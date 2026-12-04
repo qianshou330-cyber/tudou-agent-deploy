@@ -87,34 +87,39 @@
     return ent._r2wb;
   }
 
-  function getTintedPart(rec, frameName, tintKey, flashWhite) {
+  function getTintedPart(rec, frameName, tintKey, flashWhite, overlayTint) {
     const f = rec.def.frames[frameName];
     if (!f) return null;
     const sc = rec.res === '1x' ? 0.5 : 1;
     const sx = Math.round(f.x * sc), sy = Math.round(f.y * sc);
     const sw = Math.max(1, Math.round(f.w * sc)), sh = Math.max(1, Math.round(f.h * sc));
-    const ck = rec.id + '|' + rec.res + '|' + frameName + '|' + (tintKey || '') + '|' + (flashWhite ? 'W' : '0');
+    const ck = rec.id + '|' + rec.res + '|' + frameName + '|' + (tintKey || '') + '|' + (flashWhite ? 'W' : '0') + '|' + (overlayTint || '');
     let cv = tintCache.get(ck);
     if (cv) return cv;
-    if (tintCache.size > 240) tintCache.clear();
+    if (tintCache.size > 320) tintCache.clear();
     cv = document.createElement('canvas');
     cv.width = sw; cv.height = sh;
     const g = cv.getContext('2d');
     g.drawImage(rec.img, sx, sy, sw, sh, 0, 0, sw, sh);
-    if (flashWhite) {
-      g.globalCompositeOperation = 'source-atop';
-      g.fillStyle = 'rgba(255,255,255,0.52)';
-      g.fillRect(0, 0, sw, sh);
-      g.globalCompositeOperation = 'source-over';
-    } else if (tintKey && SKIN_TINTS[tintKey]) {
+    if (tintKey && SKIN_TINTS[tintKey]) {
       const tk = SKIN_TINTS[tintKey];
       g.globalCompositeOperation = 'source-atop';
       g.globalAlpha = tk.alpha;
       g.fillStyle = tk.color;
       g.fillRect(0, 0, sw, sh);
       g.globalAlpha = 1;
-      g.globalCompositeOperation = 'source-over';
     }
+    if (overlayTint) {
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = overlayTint;
+      g.fillRect(0, 0, sw, sh);
+    }
+    if (flashWhite) {
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = 'rgba(255,255,255,0.56)';
+      g.fillRect(0, 0, sw, sh);
+    }
+    g.globalCompositeOperation = 'source-over';
     tintCache.set(ck, cv);
     return cv;
   }
@@ -137,8 +142,9 @@
 
     const flash = !!(opt && opt.flashWhite);
     const tint = (frameName === 'body' && opt && opt.skinTint) ? opt.skinTint : null;
-    if (flash || (tint && SKIN_TINTS[tint])) {
-      const cv = getTintedPart(rec, frameName, tint, flash);
+    const ovTint = (opt && opt.overlayTint) ? opt.overlayTint : null;
+    if (flash || ovTint || (tint && SKIN_TINTS[tint])) {
+      const cv = getTintedPart(rec, frameName, tint, flash, ovTint);
       if (cv) ctx.drawImage(cv, -ax, -ay, dw, dh);
     } else {
       ctx.drawImage(
@@ -309,7 +315,7 @@
     ctx.save();
     ctx.scale(facing, 1);
 
-    const drawOpt = { flashWhite, skinTint: effSkin };
+    const drawOpt = { flashWhite, skinTint: effSkin, overlayTint: opt.tint || null };
 
     // 1. 背部挂件 Back（受走路延迟摆动）
     const lBack = resolveLayer(rec, 'back', ov);
@@ -336,10 +342,12 @@
     }
 
     // 3. 腿/脚 Feet（放在身体后方，自然从土豆底部探出！）
-    const lFootL = resolveLayer(rec, 'foot_l', ov);
-    const lFootR = resolveLayer(rec, 'foot_r', ov);
-    if (lFootL) drawFrame(ctx, lFootL.rec, lFootL.frame, footLX + lFootL.ox, footLY + lFootL.oy, footLRot, 1, 1, drawOpt);
-    if (lFootR) drawFrame(ctx, lFootR.rec, lFootR.frame, footRX + lFootR.ox, footRY + lFootR.oy, footRRot, 1, 1, drawOpt);
+    if (!opt.hideFeet) {
+      const lFootL = resolveLayer(rec, 'foot_l', ov);
+      const lFootR = resolveLayer(rec, 'foot_r', ov);
+      if (lFootL) drawFrame(ctx, lFootL.rec, lFootL.frame, footLX + lFootL.ox, footLY + lFootL.oy, footLRot, 1, 1, drawOpt);
+      if (lFootR) drawFrame(ctx, lFootR.rec, lFootR.frame, footRX + lFootR.ox, footRY + lFootR.oy, footRRot, 1, 1, drawOpt);
+    }
 
     // 4..8b 共享脚底原点的身体核心组（身体 → 贴身衣服 → 表情 → 面饰 → 前发 → 头饰）
     ctx.save();
@@ -352,8 +360,9 @@
     const lClothes = resolveLayer(rec, 'clothes', ov);
     if (lClothes) drawFrame(ctx, lClothes.rec, lClothes.frame, lClothes.ox, lClothes.oy, 0, 1, 1, drawOpt);
 
-    // 6. 表情/五官 Face
-    const lFace = resolveLayer(rec, faceName, ov);
+    // 6. 表情/五官 Face（皮肤表情覆盖 normal/happy，战斗受击/低血/阵亡保留对应表情）
+    const useFaceOv = (faceName === 'face_normal' || faceName === 'face_happy') && ov && ov.face;
+    const lFace = useFaceOv ? resolveLayer(rec, 'face', ov) : resolveLayer(rec, faceName, ov);
     if (lFace) drawFrame(ctx, lFace.rec, lFace.frame, lFace.ox, lFace.oy, 0, 1, 1, drawOpt);
 
     // 7. 面部饰品 Face_Acc
@@ -373,75 +382,88 @@
     ctx.restore(); // facing flip
 
     // 9. 武器与双手 Hands（D33：每把武器配 1 只浮动小手球，360° 瞄准旋转；独臂特工仅显示 1 只手）
-    const weapons = opt.weapons || [];
-    const oneArm = !!rec.def.oneArm;
-    const handFrameL = F.hand_l ? 'hand_l' : (F.hand_r ? 'hand_r' : null);
-    const handFrameR = F.hand_r ? 'hand_r' : (F.hand_l ? 'hand_l' : null);
-    const handFloat = Math.sin(t * 4.8) * 5.5;
+    if (!opt.skipHands) {
+      const weapons = opt.skipWeapons ? [] : (opt.weapons || []);
+      const oneArm = !!rec.def.oneArm;
+      const handFrameL = F.hand_l ? 'hand_l' : (F.hand_r ? 'hand_r' : null);
+      const handFrameR = F.hand_r ? 'hand_r' : (F.hand_l ? 'hand_l' : null);
+      const handFloat = Math.sin(t * 4.8) * 5.5;
+      const sparkOn = !!opt.handSpark;
 
-    if (weapons.length === 0) {
-      if ((st === 'happy' || st === 'victory') && F.hand_peace) {
-        drawFrame(ctx, rec, 'hand_peace', 0, bodyY + handFloat - 10, Math.sin(t * 7) * 0.14, facing, 1, drawOpt);
-        if (!oneArm && handFrameL) drawFrame(ctx, rec, handFrameL, 0, bodyY - handFloat, 0, facing, 1, drawOpt);
-      } else {
-        if (!oneArm && handFrameL) drawFrame(ctx, rec, handFrameL, 0, bodyY + handFloat, 0, facing, 1, drawOpt);
-        if (handFrameR) drawFrame(ctx, rec, handFrameR, 0, bodyY - handFloat, 0, facing, 1, drawOpt);
-      }
-    } else {
-      const count = oneArm ? 1 : Math.min(6, weapons.length);
-      for (let i = 0; i < count; i++) {
-        const wp = weapons[i] || {};
-        const aim = wp.angle || 0;
-        let hx, hy;
-        if (count === 1) {
-          hx = facing * 94;
-          hy = bodyY + 12 + handFloat;
-        } else if (count === 2) {
-          hx = (i === 0 ? -94 : 94);
-          hy = bodyY + 12 + (i === 0 ? handFloat : -handFloat);
+      if (weapons.length === 0) {
+        if ((st === 'happy' || st === 'victory') && F.hand_peace) {
+          drawFrame(ctx, rec, 'hand_peace', 0, bodyY + handFloat - 10, Math.sin(t * 7) * 0.14, facing, 1, drawOpt);
+          if (!oneArm && handFrameL) drawFrame(ctx, rec, handFrameL, 0, bodyY - handFloat, 0, facing, 1, drawOpt);
         } else {
-          const slotAng = (i / count) * Math.PI * 2 - Math.PI * 0.5;
-          hx = Math.cos(slotAng) * 124;
-          hy = bodyY + Math.sin(slotAng) * 100 + Math.sin(t * 4.5 + i * 1.3) * 5;
+          if (!oneArm && handFrameL) drawFrame(ctx, rec, handFrameL, 0, bodyY + handFloat, 0, facing, 1, drawOpt);
+          if (handFrameR) drawFrame(ctx, rec, handFrameR, 0, bodyY - handFloat, 0, facing, 1, drawOpt);
         }
-        const shift = (wp.thrust || 0) - (wp.recoil || 0);
-        const rx = hx + Math.cos(aim) * shift;
-        const ry = hy + Math.sin(aim) * shift;
-        const hf = (rx < 0 && handFrameL) ? handFrameL : handFrameR;
-
-        ctx.save();
-        ctx.translate(rx, ry);
-        ctx.rotate(aim + (wp.sweepRot || 0));
-        if (Math.cos(aim) < 0) ctx.scale(1, -1);
-
-        if (wp.img && wp.img.complete && wp.img.naturalWidth > 0) {
-          const ww = wp.w || 92, wh = wp.h || 56;
-          ctx.drawImage(wp.img, -ww * 0.32, -wh * 0.5, ww, wh);
-        } else if (wp.color) {
-          ctx.fillStyle = wp.color;
-          ctx.strokeStyle = '#141118';
-          ctx.lineWidth = 6;
-          ctx.beginPath();
-          ctx.roundRect(-14, -12, 64, 24, 8);
-          ctx.fill(); ctx.stroke();
-        }
-        if (hf) {
-          const f = F[hf];
-          const sc = rec.res === '1x' ? 0.5 : 1;
-          const hw = f.w * 0.72, hh = f.h * 0.72;
-          if (flashWhite) {
-            const cv = getTintedPart(rec, hf, null, true);
-            if (cv) ctx.drawImage(cv, -hw * 0.52, -hh * 0.45, hw, hh);
+      } else {
+        const count = oneArm ? 1 : Math.min(6, weapons.length);
+        for (let i = 0; i < count; i++) {
+          const wp = weapons[i] || {};
+          const aim = wp.angle || 0;
+          let hx, hy;
+          if (count === 1) {
+            hx = facing * 94;
+            hy = bodyY + 12 + handFloat;
+          } else if (count === 2) {
+            hx = (i === 0 ? -94 : 94);
+            hy = bodyY + 12 + (i === 0 ? handFloat : -handFloat);
           } else {
-            ctx.drawImage(
-              rec.img,
-              Math.round(f.x * sc), Math.round(f.y * sc),
-              Math.max(1, Math.round(f.w * sc)), Math.max(1, Math.round(f.h * sc)),
-              -hw * 0.52, -hh * 0.45, hw, hh
-            );
+            const slotAng = (i / count) * Math.PI * 2 - Math.PI * 0.5;
+            hx = Math.cos(slotAng) * 124;
+            hy = bodyY + Math.sin(slotAng) * 100 + Math.sin(t * 4.5 + i * 1.3) * 5;
           }
+          const shift = (wp.thrust || 0) - (wp.recoil || 0);
+          const rx = hx + Math.cos(aim) * shift;
+          const ry = hy + Math.sin(aim) * shift;
+          const hf = (rx < 0 && handFrameL) ? handFrameL : handFrameR;
+
+          ctx.save();
+          ctx.translate(rx, ry);
+          ctx.rotate(aim + (wp.sweepRot || 0));
+          if (wp.drawAura) { try { wp.drawAura(ctx); } catch (e) {} }
+          if (Math.cos(aim) < 0) ctx.scale(1, -1);
+
+          if (wp.img && wp.img.complete && wp.img.naturalWidth > 0) {
+            const ww = wp.w || 128, wh = wp.h || 128;
+            ctx.drawImage(wp.img, -ww * 0.36, -wh * 0.5, ww, wh);
+          } else if (wp.color) {
+            ctx.fillStyle = wp.color;
+            ctx.strokeStyle = '#141118';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.roundRect(-14, -12, 64, 24, 8);
+            ctx.fill(); ctx.stroke();
+          }
+          if (sparkOn) {
+            const sp = Math.sin(t * 16 + i * 2.1) * 0.5 + 0.5;
+            ctx.fillStyle = sp > 0.5 ? '#fde047' : '#ef4444';
+            ctx.strokeStyle = '#141118';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(-18, 6, 8 + sp * 4, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+          }
+          if (hf) {
+            const f = F[hf];
+            const sc = rec.res === '1x' ? 0.5 : 1;
+            const hw = f.w * 0.72, hh = f.h * 0.72;
+            if (flashWhite || drawOpt.overlayTint) {
+              const cv = getTintedPart(rec, hf, null, flashWhite, drawOpt.overlayTint);
+              if (cv) ctx.drawImage(cv, -hw * 0.52, -hh * 0.45, hw, hh);
+            } else {
+              ctx.drawImage(
+                rec.img,
+                Math.round(f.x * sc), Math.round(f.y * sc),
+                Math.max(1, Math.round(f.w * sc)), Math.max(1, Math.round(f.h * sc)),
+                -hw * 0.52, -hh * 0.45, hw, hh
+              );
+            }
+          }
+          ctx.restore();
         }
-        ctx.restore();
       }
     }
 

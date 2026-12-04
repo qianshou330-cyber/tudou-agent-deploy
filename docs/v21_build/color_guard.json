@@ -1,0 +1,132 @@
+{
+ "name": "color_guard",
+ "time_bj": "2026-12-04 23:50:56",
+ "n": 8,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "P1-④ 配色守卫：瑞雪迎春 × W1荒漠黄昏",
+   "pass": true,
+   "info": {
+    "ground_median_rgb": [
+     86,
+     77,
+     67
+    ],
+    "dE_enemy_bullet": 73.1,
+    "dE_exp_mat": 113.8,
+    "dE_crate_gold": 96.2,
+    "loud_red_gold_pct": 0.02
+   }
+  },
+  {
+   "name": "P1-④ 配色守卫：瑞雪迎春 × W6毒雾丛林",
+   "pass": true,
+   "info": {
+    "ground_median_rgb": [
+     74,
+     76,
+     61
+    ],
+    "dE_enemy_bullet": 78.6,
+    "dE_exp_mat": 110.0,
+    "dE_crate_gold": 96.0,
+    "loud_red_gold_pct": 0.02
+   }
+  },
+  {
+   "name": "P1-④ 配色守卫：瑞雪迎春 × W11冰原之夜",
+   "pass": true,
+   "info": {
+    "ground_median_rgb": [
+     45,
+     60,
+     51
+    ],
+    "dE_enemy_bullet": 86.6,
+    "dE_exp_mat": 114.3,
+    "dE_crate_gold": 104.9,
+    "loud_red_gold_pct": 0.02
+   }
+  },
+  {
+   "name": "P1-④ 配色守卫：瑞雪迎春 × W16熔岩炼狱",
+   "pass": true,
+   "info": {
+    "ground_median_rgb": [
+     59,
+     51,
+     52
+    ],
+    "dE_enemy_bullet": 77.5,
+    "dE_exp_mat": 124.4,
+    "dE_crate_gold": 108.2,
+    "loud_red_gold_pct": 0.0
+   }
+  },
+  {
+   "name": "P1-④ 配色守卫：红火新春 × W1荒漠黄昏",
+   "pass": true,
+   "info": {
+    "ground_median_rgb": [
+     84,
+     79,
+     66
+    ],
+    "dE_enemy_bullet": 74.8,
+    "dE_exp_mat": 111.4,
+    "dE_crate_gold": 95.0,
+    "loud_red_gold_pct": 0.02
+   }
+  },
+  {
+   "name": "P1-④ 配色守卫：红火新春 × W6毒雾丛林",
+   "pass": true,
+   "info": {
+    "ground_median_rgb": [
+     73,
+     77,
+     61
+    ],
+    "dE_enemy_bullet": 79.4,
+    "dE_exp_mat": 109.0,
+    "dE_crate_gold": 95.6,
+    "loud_red_gold_pct": 0.0
+   }
+  },
+  {
+   "name": "P1-④ 配色守卫：红火新春 × W11冰原之夜",
+   "pass": true,
+   "info": {
+    "ground_median_rgb": [
+     46,
+     61,
+     52
+    ],
+    "dE_enemy_bullet": 86.4,
+    "dE_exp_mat": 114.1,
+    "dE_crate_gold": 104.7,
+    "loud_red_gold_pct": 0.0
+   }
+  },
+  {
+   "name": "P1-④ 配色守卫：红火新春 × W16熔岩炼狱",
+   "pass": true,
+   "info": {
+    "ground_median_rgb": [
+     58,
+     51,
+     53
+    ],
+    "dE_enemy_bullet": 77.9,
+    "dE_exp_mat": 124.7,
+    "dE_crate_gold": 108.9,
+    "loud_red_gold_pct": 0.02
+   }
+  }
+ ],
+ "errors": {},
+ "extra": {},
+ "sec": 15.7
+}

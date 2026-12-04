@@ -3,13 +3,13 @@
 > 新会话或上下文被压缩后，**先 `git pull`，再完整读完本文件和 [AGENTS.md](AGENTS.md)**，然后再动手。
 > 有新结论、踩到新坑、出了新版本、上线或回滚之后，**马上更新本文件**，提交并推送到 main。
 > 本文件公开：**不写**服务器地址、域名、密码、私钥、token、LB 密钥，也不写同机其他服务的名称。
-> 最后更新：2026-12-04 23:12 北京时间
+> 最后更新：2026-12-05 00:22 北京时间
 
 ## 1. 项目一句话
 - **是什么**：ALLIN 科技的 H5 生存射击游戏，手机竖屏为主，电脑也能玩。
-- **结构**：主入口 `index.html`（经首屏拆分后约 1.62MB，原 3.9MB；大资源外置至 `assets_ext/`），外加 `version.json`、手绘图标 `icons/`、数值字库 `fonts/ta-num.woff2`、冬季主题 `theme/`、动画、音效、特效等静态资源。
+- **结构**：主入口 `index.html`（经首屏拆分后约 1.62MB，原 3.9MB；大资源外置至 `assets_ext/`），外加 `version.json`、手绘图标 `icons/`、数值字库 `fonts/ta-num.woff2`、冬季主题 `theme/`、RIG2 9 层部件 `rig2/`、2027 新春模块 `cny/`、动画、音效、特效等静态资源。
 - **联机**：最多 4 人。**房主浏览器做权威模拟，服务器只转发 WebSocket**（Node 中继 `potato-relay`，nginx 反代 `/ws`、`/region`）。
-- **排行榜**：城市榜后端 `lbsrv_build/server/lb_server.py`（`tudou-lbsrv`，SQLite，默认 `CURRENT_SEASON=3`，按 `season` + `danger` + `week_id` 分榜，另有独立 `daily_runs` 每日挑战表）。
+- **排行榜**：城市榜后端 `lbsrv_build/server/lb_server.py`（`tudou-lbsrv`，SQLite，默认 `CURRENT_SEASON=3`，按 `season` + `danger` + `week_id` 分榜，另有独立 `daily_runs` 每日挑战表；本地仓库已预备 D38 头像框/称号白名单列迁移，线上暂保持 S3 未更新）。
 - **用户**：牵手。只有牵手能批准上线、确定范围和文案。
 
 ## 2. 版本现状
@@ -17,6 +17,7 @@
 | 项 | 值 |
 |---|---|
 | ★ 线上 | `release_v201`（**v2.0.1 流畅版 + WebGL 敌弹置顶**：`release_perf3` + `[EBTOP]`），md5 `e7ad7050f1f057a65b4f0cf21e95d698`（服务器上 `current` → `releases/20261204-150103`）；`lbsrv` 保持 S3（`season: 3` + 每日挑战 + 危险 0–5） |
+| 候选待批 | **`release_cny1`**（**v2.1.0 候选**：RIG2 9 层贴身部件 15 特工+商人+16 道具穿戴+P1-①/②/③ + 2027 羊年两段新春主题+纯免费新春商店+D38 头像框/称号+纯视觉武器外观+P1-④ 配色守卫），md5 **`fba147de4e681e4398bcf9862783d8b6`**（`index.html` gzip **554.3 KB**）。**仅本机出品与全量复测全绿（248/248 + 21/21 部件质检 + 2,160 局平衡模拟），严守 D29 未部署、未动线上 `lbsrv`，待牵手看截图批准上线** |
 | 回滚目标 | `release_v2_s3`（v2.0.0 冬季新赛季全量版），md5 `3b5fb0ef24cedd15d6485f719fb49f93`（服务器上 `previous` → `releases/20261204-091615`） |
 | 最近一次上线验证 | 2026-12-04 23:06 北京时间（D29 23:00 低峰 `rooms=0`）：4 点 MD5 一致（本地 / 服务器 `current/index.html` / `.md5` / 直连 `<HOST>` HTTP / 直连 `<HOST>` HTTPS 均为 `e7ad7050…`；公开域名除 CF beacon 行外 0 差异）；`/version.json` 返回 `ver: "2.0.1", theme: "winter", glRollout: 0.1`；`/__perf` 返回 `204`；`/api/lb/health` 返回 `ok: true, season: 3`；全部 25 个运行中系统服务（含同机业务服务）MainPID 部署前后完全不变（diff=0）；`healthz ok rooms=0`；正式域名 Playwright 冒烟 6/6 通过（手机 390 + 电脑 1280、v2.0.1 公告自动弹出、FPS 胶囊生效、0 pageerror、静态资源 0 个 4xx/5xx） |
 
@@ -24,6 +25,7 @@
 
 | 版本 | md5 | 状态 |
 |---|---|---|
+| **release_cny1**（**v2.1.0 候选** = `release_rig2` + `[CNY1]` 2027 羊年两段主题 + 新春商店 + 福气铜钱 + 头像框/称号 + 红包/爆竹纯外观子弹 + P1-④ 配色守卫 + v2.1.0 公告） | `fba147de4e681e4398bcf9862783d8b6` | **本机出品待批（D29 未部署）**。本机全量复测 **248/248 + 21/21 部件质检 + 2,160 局平衡模拟全绿**、对比线上 `release_v201` 双向联机 20/20 全绿、0 pageerror（见 `docs/v21_build/README.md`） |
 | ★ **release_v201**（v2.0.1 流畅版 + WebGL 敌弹置顶 = `release_perf3` + `[EBTOP]` 顶层 2D 敌弹补画与 `eb.ek` 字段修复） | `e7ad7050f1f057a65b4f0cf21e95d698` | **线上运行中**（2026-12-04 23:01 上线）。本机复测 **208/208 + 2,160 局平衡模拟全绿**、0 pageerror、正式域名冒烟 6/6（见 `docs/v201_build/README.md`） |
 | **release_perf3**（v2.0.1 PERF3 中间基线 = `release_v2_s3` + 自动 WebGL 10% 灰度放量/3s 自检/远程熔断 + p99/长帧遥测 + 实时帧率显示与 60/跟随屏幕开关 + 预解码 + 合并多余 rAF + swapPop/对象池/TANum 13 字形条/低血缓存/战中零写盘） | `860e04feb05658082c0306a3d96c2ac5` | 已由 `release_v201` 增量覆盖（保留作为 `apply_ebtop.py` 基线） |
 | **release_v2_s3**（v2.0.0 = m6 + hotfix1 + 体检修复 + 零 emoji 手绘图标 + 不停机更新公告 + 冬季动态大厅 + 艺术字体系 + 商店改版 + 前期上手/节奏 + 6 件羁绊/20 原创道具 + 6 新原创规则角色/危险 0–5/辅助滑块/S3 榜） | `3b5fb0ef24cedd15d6485f719fb49f93` | **线上回滚点**（`previous`，2026-12-04 17:16 上线，见 `docs/v2_build/README.md`） |
@@ -33,9 +35,9 @@
 
 可复现补丁链（中间目录不进仓库，见 `.gitignore` 与 `docs/v2_build/README.md`）：
 - M1 链：`titlefx2 (3f05d9cc…)` → `merged_v1 (d47c4c5f…)` → `bugfix1 (6faa2bd2…)` → `hotfix1 (ccff9955…)`。
-- v2/S3 链：`m6 (fe241518…)` → `m6_hf1 (bb424439…)` → `m7_audit (6830221c…)` → `icon1 (57ba5015…)` → `pn1 (c7df0c03…)` → `theme1 (4b0d76eb…)` → `ta1 (72715a9d…)` → `v1_1 (2548ecf0…)` → `m7a (4c22caba…)` → `m7b (f4b8403d…)` → `release_v2_s3 (3b5fb0ef…)`（回滚点）→ `release_perf3 (860e04fe…)` → **`release_v201 (e7ad7050…)`**（线上）。
+- v2/S3/v2.1 链：`m6 (fe241518…)` → … → `release_v2_s3 (3b5fb0ef…)`（回滚点）→ `release_perf3 (860e04fe…)` → **`release_v201 (e7ad7050…)`**（线上）→ `release_rig2 (593d1f8f…)`（中间，ignored）→ **`release_cny1 (fba147de…)`**（v2.1.0 候选）。
 
-美术资源：子弹和弹壳切图在 `art_bullets_shells/final/`（整组 md5 `4813d505c17ccc8cf06fe18fb8c58a8f`）；手绘界面/道具/角色切图 54 枚（108 张 `@1x/@2x .webp`）在 `release_v2_s3/icons/` 与 `art/`；**RIG2 9 层部件全量 21 组资产**（15 特工 + 商人 + 共享身体 + 16 道具装备 + 羊年皮肤 + 新春大厅装饰，21/21 贴合自动质检 0 errors）在 `art_src/rig2/out/`。
+美术资源：子弹和弹壳切图在 `art_bullets_shells/final/`（整组 md5 `4813d505c17ccc8cf06fe18fb8c58a8f`）；手绘界面/道具/角色切图 54 枚（108 张 `@1x/@2x .webp`）在 `release_v2_s3/icons/` 与 `art/`；**RIG2 9 层部件全量 21 组资产**（15 特工 + 商人 + 共享身体 + 16 道具装备 + 羊年皮肤 + 新春大厅装饰，21/21 贴合自动质检 0 errors）在 `art_src/rig2/out/`；原创程序化新春音频许可声明见 `docs/cny1_audio_licenses.md`。
 
 ## 3. 总路线（2026-12-03 – 2026-12-04 牵手批准）
 
@@ -164,24 +166,27 @@
 - **ssh 下发 nginx 配置时 `$变量` 会被 shell 提前展开（2026-12-04 修复）**：15:47 上线 `/__perf` 时 `log_format potato_perf '$time_iso8601 $args';` 被展开成 `' '`，导致 12/04 15:47–18:37 期间帧率日志全是空行（接口 204 正常、玩家无感）。修复：备份到 `/root/potato-perf.conf.bak-<时间戳>`，用**单引号 heredoc**（`<<'EOF'`）整段下发，写入后 `grep -F` 回读校验含 `$time_iso8601 $args`，`nginx -t` 通过再 `reload`，并用全部 running 服务的 MainPID 快照前后对比（25 个服务全不变）。**以后凡是经 ssh 下发含 `$` 的配置，必须用 `<<'EOF'` 并回读校验。** 日志里 `v=fixcheck*` 是验证用测试行，统计时忽略。
 - **WebGL 双层渲染下敌弹层级（2026-12-04 23:01 已由 `release_v201` `[EBTOP]` 修复并上线）**：2D 模式敌弹画在玩家/敌人之后；GL 模式原敌弹全在下层 GL 画布，导致敌弹临近玩家或出膛时被顶层 2D 玩家/Boss 挡住。`tools/apply_ebtop.py` 在 GL 顶层 2D 画布补画可能被挡住的敌弹（优先玩家/队友 52px 内，其次 Boss/顶层精英半径+28px 内，封顶 24 颗/帧，`?ebtop=0`），并顺手修复 `PIXI1.renderFrame` 误读 `eb.fromKind`（实际字段 `eb.ek`）的真 bug。
 - **S3 数值调平防回归**：用 `tools/m7test/balance_sim_s3.py`（2,160 局）校验 15 角色 D1 胜率（35–65%）与危险 0–5 曲线；此前吸血土豆 `-20%` 血量叠加 16 基础血仅 16.7% 胜率，而豆苗/站桩/和平过高（87–96%），已调至全员 37.5–62.5%、平均阵亡波次 8.15。
+- **RIG2 与 CNY1 整合防坑（v2.1.0）**：① `test_audit.py` P1-6 严守 `index.html` gzip ≤ 600 KB，新大模块务必外置 JS（`rig2/rig2-bridge.js`、`cny/cny1-core.js`、`cny/cny1-audio.js`），`release_cny1/index.html` gzip 仅 554.3 KB；② `?cny1=0` 必须在 `apply()` 顶部提前返回，防止被 `THEME1.apply()` 联动调用时注入隐藏 DOM；③ 大厅红灯笼须下移至 `.best-record` 下方（`top: 46–52px`），且在 `#titleOverlay[data-view="select"]` 选角视图隐藏灯笼与春联，避免压盖角色卡片；④ 联机房 `renderLobbyCharPicker()` 与右侧选角详情 `#lfSelHead` 须同步切换 RIG2 立绘并监听 `cny_cosmetics` 图集加载完成刷新缓存；⑤ `test_perf1.py` 复测 PERF3 及之后版本须传 `M2_VER=v2.0.1-perf3`。
 
-## 9. 测试与统计工具（M1–V2/S3）
+## 9. 测试与统计工具（M1–v2.1）
 - `tools/m1test/serve_m1.sh`：本地中继 8787 + 8091–8099 各版本预览；`roomcap_devserver.mjs` 支持任意 `release_*` 与 `/__perf` 返回 204。
 - `tools/m1test/`：`repro_bugfix1.py`、`regress_m1.py`、`coop_matrix.py`、`perf_bench.py` 均支持环境变量 `M1_DOC_DIR`、`M1_NEW`、`M1_BEFORE`、`M1_OLD` 复用于后续版本。
-- `tools/m2test/`：`test_perf1.py`（28 项专项）、`bench_perf1.py`（手机第 15 波 + slow15 对照）、`bench_desktop.py`（电脑 1440/1920 60fps 专项 13 项）。
-- `tools/m3test/`：`test_pixi1.py`（29 项 M3 专项：D23 默认关闭、PixiJS WebGL 批处理与对象池、2D/GL 视觉差异、`WEBGL_lose_context`、`/__perf` gl 字段、CAM1、READ1、`?pixi1=0`）。
+- `tools/m2test/`：`test_perf1.py`（28 项专项，PERF3 起传 `M2_VER=v2.0.1-perf3`）、`bench_perf1.py`（手机第 15 波 + slow15 对照）、`bench_desktop.py`（电脑 1440/1920 60fps 专项）。
+- `tools/m3test/`：`test_pixi1.py`（29 项 M3 专项：PixiJS WebGL 批处理与对象池、2D/GL 视觉差异、`WEBGL_lose_context`、`/__perf` gl 字段、CAM1、READ1、`?pixi1=0`）。
 - `tools/m4test/`：`test_gfx2.py`（15 项 M4 专项：Q2 自动降档与锁档、11 怪物序列帧 2D/GL 绘制与死亡动画、4 场景地表烘焙、2D 局部光源、GL ADD/Bloom、FEEL2、HUD2、`?gfxm4=0`）。
 - `tools/m5test/`：`balance_sim.py`（S1 vs S2 平衡模拟）、`test_lbsrv_s2.py`（6 项 lbsrv S1/S2 隔离）、`test_s2.py`（14 项 M5 专项）。
 - `tools/m6test/`：`test_lbsrv_daily.py`（6 项 `/api/lb/daily` 3 次上限/防作弊/周榜隔离）、`test_m6.py`（11 项 M6 专项：每日挑战、图鉴与徽章、30 项成就页签、联机战术标记、`?m6=0`）。
 - `tools/icon1test/`：`no_emoji.py`（手机 390 + 电脑 1280 全界面 DOM + Canvas 零违规 emoji 守卫）。
-- `tools/m7test/`：`test_compat.py`（8 项老内核无 `roundRect` 兼容）、`test_audit.py`（9 项每日计分对齐/周榜隔离/50 局双 RNG 确定性/首屏 4G 体积）、`test_pn1.py`（10 项木牌三态公告与 `version.json` 轮询）、`test_theme1.py`（8 项冬季日期窗口/设置与远程开关/战斗零开销）、`test_ta_shop2.py`（7 项艺术字与商店改版/手机常驻三行属性/桌面 880px）、`test_m7a.py`（7 项前期缓坡/单人 2×/DPS 浮层）、`test_m7b.py`（5 项 8 标签 6 件质变与 20 原创道具图标）、`test_m8_s3.py`（8 项 15 角色规则/6 新立绘/危险 0–5/旧星迁移/辅助滑块/大嗓门 W15 性能）、`balance_sim_s3.py`（2,160 局 S3 平衡模拟）、`test_lbsrv_v2.py`（8 项 S3/危险 0–5/辅助禁榜/每日 `mutId` 计分）。
+- `tools/m7test/`：`test_compat.py`（8 项老内核无 `roundRect` 兼容）、`test_audit.py`（9 项每日计分对齐/周榜隔离/50 局双 RNG 确定性/首屏 4G 体积）、`test_pn1.py`（10 项木牌三态公告与 `version.json` 轮询）、`test_theme1.py`（8 项冬季日期窗口/设置与远程开关/战斗零开销）、`test_ta_shop2.py`（7 项艺术字与商店改版/手机常驻三行属性/桌面 880px）、`test_m7a.py`（7 项前期缓坡/单人 2×/DPS 浮层）、`test_m7b.py`（5 项 8 标签 6 件质变与 20 原创道具图标）、`test_m8_s3.py`（8 项 15 角色规则/6 新立绘/危险 0–5/旧星迁移/辅助滑块/大嗓门 W15 性能）、`balance_sim_s3.py`（2,160 局 S3 平衡模拟）、`test_lbsrv_v2.py`（10 项 S3/危险 0–5/辅助禁榜/每日 `mutId` 计分/D38 头像框称号白名单）。
 - `tools/perf3test/test_perf3.py` & `test_ebtop.py`：v2.0.1 流畅版 16 项专项 + WebGL 敌弹置顶 7 项专项（含像素级验证、24 颗硬封顶与玩家优先、`?ebtop=0` 回退）。
-- `tools/gen_rig2_manifest.py`、`tools/rig2_cut.py` 与 `tools/rig2test/check_parts.py`：RIG2 9 层部件设定表自动生成清单、模板贴身服装提取（拓扑去裸肤+共享身体描边）、去白底/反白边、512 图集打包与 4 项服装贴合自动质检；`rig2/potato-rig2.js` 为 9 层程序动画引擎（脚底原点、面积守恒呼吸、0.12s 步态平滑过渡、跨图集叠穿）。
+- `tools/gen_rig2_manifest.py`、`tools/rig2_cut.py`、`tools/apply_rig2.py`、`tools/rig2test/check_parts.py` & `test_rig2.py`：RIG2 9 层部件设定表生成、贴身服装提取、补丁构建与 21 组资产质检 + 14 项运行时专项。
+- `tools/apply_cny1.py`、`tools/cny1test/test_cny1.py` & `color_guard.py`：2027 丁未羊年两段主题/纯免费新春商店/武器外观/D38 头像框称号补丁构建 + 16 项功能专项 + 8 组 P1-④ 功能色对比度守卫。
 - `tools/build_patchnotes.py`：由 `patch_notes/notes.json` 生成 `version.json`（含 `glRollout`）并校验玩家可读文案格式。
 - `tools/perf_report.py`：解析本地或 SSH 只读拉取的 `potato_perf.log` 生成帧率汇总与 D27 WebGL 灰度放量判定报告。
 - 语法检查：`node tools/syntax_check.mjs <index.html>`。
 
 ## 10. 变更日志
+- 2026-12-05 00:22 北京时间：**v2.1.0 候选（`release_cny1`，md5 `fba147de…`，gzip 554.3 KB）本机出品与全量独立复测 100% 全绿（严守 D29 未部署、未动线上 `lbsrv`）**。基于线上 `release_v201` 经 `tools/apply_rig2.py` → `tools/apply_cny1.py` 完整交付：① RIG2 9 层贴身部件系统全面上线全员 15 特工 + 商人 + 16 局内道具叠穿 + D33 浮动小手球 + D34 优先道具/皮肤开关 + P1-①/②/③ 脚底原点/平滑步态/2D+GL 零分配 y 排序与影子垫底/暴击飘字弹跳 + 联机可选 `ap`/`eq`；② CNY1 2027 丁未羊年两段主题（瑞雪迎春 / 红火新春 / 除夕烟花夜与铜钱 ×2 / 兑换延展）+ 纯免费新春商店（8 分页实时试穿、老玩家成就补发、吉羊套餐赠金色烟花拖尾、金羊肤色、红包/爆竹纯外观子弹零数值差）+ D38 联机房/排行榜头像框与称号（含本地 `lbsrv_build` 白名单升级）+ D41 原创五声音阶新春 BGM 与兑换音效 + P1-④ 低对比暖褐地表暗纹；③ 本机全量复测 **248/248 + 21/21 部件质检 + 2,160 局平衡模拟全绿**（含 `release_cny1` vs 线上 `release_v201` 双向联机 20/20、P1-④ 8/8 敌弹 ΔE 73.1–86.6、0 pageerror、0 违规 emoji），全套实机截图经肉眼复核并精修 5 处细节后归档至 `docs/v21_build/README.md`，待牵手看图亲口批准后再上线。
 - 2026-12-04 23:12 北京时间：**v2.0.1（`release_v201`，md5 `e7ad7050…`）正式低峰上线全绿 + RIG2 全量 21 组贴身部件资产量产过检**。① `tools/apply_ebtop.py` 基于 `release_perf3` 补齐 WebGL 敌弹置顶（`[EBTOP]`，`?ebtop=0`）并修好 `PIXI1` 敌弹字段 bug；本机 208/208 + 2,160 局平衡模拟全绿；23:01 CST 低峰（`rooms=0`）部署至 `/srv/potato/releases/20261204-150103`，`previous` → `release_v2_s3`，4 点 MD5 一致、全部 25 个运行中服务（含同机业务服务）MainPID 未变、正式域名 Playwright 冒烟 6/6 全绿（0 pageerror、0 4xx/5xx）。② 按牵手批复 Option B（共享统一光头身体 + 模板贴身重画 + 10% 露小肚皮）完成全部 15 特工 + 商人 + 羊年皮肤 + 16 道具外观 + 新春大厅装饰共 21 组资产并升级 `rig2/potato-rig2.js` 与 `check_parts.py`，达成 **21/21 ALL PASS（0 errors）**，即将整合 `release_rig2` 与 `release_cny1`（v2.1.0 仅本机出品与复测，严守 D29 不上线）。
 - 2026-12-04 21:40 北京时间：评审外部「6 模块视觉/打击感规范」（标题 Godot 4）。对照 `release_perf3` 约 70% 已实现；不采纳换引擎/单图角色/过猛数值；发现 P0「GL 模式敌弹被玩家/Boss 盖住」，建议并入 v2.0.1 再上线；P1（RIG2 脚底原点+平滑过渡、敌人 y 排序+影子垫底、暴击飘字弹跳、新春功能色保护）拟入 v2.1.0。待牵手拍板，未改代码、未动服务器。
 - 2026-12-04 20:32 北京时间：**v2.0.1 流畅版（`release_perf3`，md5 `860e04fe…`）本机出品全绿 + RIG2 美术关卡样张就绪**。① `tools/apply_perf3.py` 基于 `release_v2_s3` 产出 `release_perf3`（自动 WebGL 10% 灰度放量 + 3s 自检 + `version.json` `glRollout` 远程熔断、p99/长帧/刷新率/画质/角色/退回原因遥测、暂停与设置双开关、左下角无遮挡实时帧率胶囊、234 贴图开战预解码、合并 `ANIMFW` 心跳与 `cb1Loop` 多余 rAF、swap-and-pop + 对象池 + `TANum` 13 字形条 + 低血红晕缓存 + 战中核心存档零写盘 + D39 高刷自适应与 60fps 稳锁）；独立复测 **201/201 + 2,160 局平衡模拟全绿**、0 pageerror、0 静态 4xx/5xx（未上线，按 D29 待低峰 23:00 后或牵手同意）。② 按牵手批准的参考图方案产出美术关卡 4 组设定表（共享身体基准 + 全能土豆 + 独臂土豆 + 追击小怪），经 `tools/rig2_cut.py` + `tools/rig2test/check_parts.py` 全部 PASS（0.0% 白边，单角色 `@2x` 图集 27–48KB），并用 `rig2/potato-rig2.js` 渲染出 7 态连拍与手机 390/电脑 1280 实机比例预览待牵手验收。

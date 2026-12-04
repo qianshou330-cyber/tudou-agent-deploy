@@ -1,0 +1,243 @@
+{
+  "id": "pacifist",
+  "kind": "hero",
+  "name": "和平土豆",
+  "squad": "iceblue",
+  "defaultSkin": "normal",
+  "rigSpace": 240,
+  "scale2x": 2,
+  "refBodyW": 148,
+  "oneArm": false,
+  "atlas": {
+    "w": 384,
+    "h": 368,
+    "2x": "atlas_2x.webp",
+    "1x": "atlas_1x.webp"
+  },
+  "layersOrder": [
+    "back",
+    "hair_back",
+    "foot_l",
+    "foot_r",
+    "body",
+    "clothes",
+    "face",
+    "face_acc",
+    "hair_front",
+    "head_acc",
+    "hands"
+  ],
+  "frames": {
+    "body": {
+      "x": 4,
+      "y": 4,
+      "w": 148,
+      "h": 168,
+      "layer": "body",
+      "anchor": [
+        0.5,
+        0.52
+      ],
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "hair_front": {
+      "x": 156,
+      "y": 4,
+      "w": 132,
+      "h": 128,
+      "layer": "hair_front",
+      "anchor": [
+        0.5,
+        0.54
+      ],
+      "offset": [
+        0,
+        -52
+      ]
+    },
+    "clothes": {
+      "x": 4,
+      "y": 176,
+      "w": 148,
+      "h": 96,
+      "layer": "clothes",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0.0,
+        14.64
+      ],
+      "allowSleeves": false
+    },
+    "foot_l": {
+      "x": 156,
+      "y": 176,
+      "w": 54,
+      "h": 56,
+      "layer": "foot_l",
+      "anchor": [
+        0.5,
+        0.35
+      ],
+      "offset": [
+        -30,
+        80
+      ]
+    },
+    "foot_r": {
+      "x": 214,
+      "y": 176,
+      "w": 54,
+      "h": 56,
+      "layer": "foot_r",
+      "anchor": [
+        0.5,
+        0.35
+      ],
+      "offset": [
+        30,
+        80
+      ]
+    },
+    "hand_l": {
+      "x": 272,
+      "y": 176,
+      "w": 38,
+      "h": 46,
+      "layer": "hands",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        -90,
+        22
+      ]
+    },
+    "hand_r": {
+      "x": 314,
+      "y": 176,
+      "w": 38,
+      "h": 46,
+      "layer": "hands",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        90,
+        22
+      ]
+    },
+    "head_acc": {
+      "x": 4,
+      "y": 276,
+      "w": 58,
+      "h": 44,
+      "layer": "head_acc",
+      "anchor": [
+        0.5,
+        0.7
+      ],
+      "offset": [
+        -68,
+        -24
+      ]
+    },
+    "face_normal": {
+      "x": 66,
+      "y": 276,
+      "w": 58,
+      "h": 40,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -33
+      ]
+    },
+    "face_crit": {
+      "x": 128,
+      "y": 276,
+      "w": 50,
+      "h": 40,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -33
+      ]
+    },
+    "face_sweat": {
+      "x": 182,
+      "y": 276,
+      "w": 54,
+      "h": 38,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -33
+      ]
+    },
+    "face_hurt": {
+      "x": 240,
+      "y": 276,
+      "w": 46,
+      "h": 36,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -33
+      ]
+    },
+    "face_happy": {
+      "x": 290,
+      "y": 276,
+      "w": 52,
+      "h": 30,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -33
+      ]
+    },
+    "face_ko": {
+      "x": 4,
+      "y": 324,
+      "w": 44,
+      "h": 26,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -33
+      ]
+    }
+  }
+}

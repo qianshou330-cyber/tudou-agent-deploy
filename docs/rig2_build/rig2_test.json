@@ -1,0 +1,240 @@
+{
+ "name": "rig2_test",
+ "time_bj": "2026-12-04 23:28:10",
+ "n": 14,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "RIG2 选角页 15 名特工全部渲染部件立绘与小队标签（10 街头校园 + 5 冰蓝机宠）",
+   "pass": true,
+   "info": {
+    "on": true,
+    "nCards": 15,
+    "rigImgs": 15,
+    "street": 10,
+    "iceblue": 5,
+    "loaded": 18
+   }
+  },
+  {
+   "name": "RIG2 开启时禁止下载 81MB 旧 anim/ 序列帧资源（0 请求）",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "1280 选角页 0 pageerror、0 静态 4xx/5xx",
+   "pass": true,
+   "info": {
+    "errs": [],
+    "bad": []
+   }
+  },
+  {
+   "name": "D34 设置开关「外观显示：优先道具/皮肤」可切换并持久化",
+   "pass": true,
+   "info": {
+    "prio": true,
+    "ls": "1",
+    "txt": "外观显示：优先皮肤"
+   }
+  },
+  {
+   "name": "D33 全能土豆 6 武器渲染 6 只浮动小手球",
+   "pass": true,
+   "info": {
+    "draws": 122,
+    "lastCharId": "balanced",
+    "lastHandCount": 6,
+    "lastSlots": {
+     "back": "item_turret_mount",
+     "clothes": "item_lead_vest",
+     "face_acc": "item_berserk_mask",
+     "head_acc": "item_clover_clip",
+     "foot_l": "item_fire_boot_l",
+     "skinTint": "frost"
+    },
+    "ysortCalls": 38,
+    "itemFirstClothes": "item_lead_vest",
+    "skinFirstClothes": "cny_tangzhuang",
+    "itemFirstTint": "frost",
+    "skinFirstTint": "gold",
+    "tieClothes": "mash_armor",
+    "hiClothes": "lead_vest"
+   }
+  },
+  {
+   "name": "D34 16 件局内道具按 9 层挂载（高品阶优先 + 同品阶后捡优先）",
+   "pass": true,
+   "info": {
+    "draws": 122,
+    "lastCharId": "balanced",
+    "lastHandCount": 6,
+    "lastSlots": {
+     "back": "item_turret_mount",
+     "clothes": "item_lead_vest",
+     "face_acc": "item_berserk_mask",
+     "head_acc": "item_clover_clip",
+     "foot_l": "item_fire_boot_l",
+     "skinTint": "frost"
+    },
+    "ysortCalls": 38,
+    "itemFirstClothes": "item_lead_vest",
+    "skinFirstClothes": "cny_tangzhuang",
+    "itemFirstTint": "frost",
+    "skinFirstTint": "gold",
+    "tieClothes": "mash_armor",
+    "hiClothes": "lead_vest"
+   }
+  },
+  {
+   "name": "D34 「优先显示道具」vs「优先显示皮肤」切换准确生效",
+   "pass": true,
+   "info": {
+    "draws": 122,
+    "lastCharId": "balanced",
+    "lastHandCount": 6,
+    "lastSlots": {
+     "back": "item_turret_mount",
+     "clothes": "item_lead_vest",
+     "face_acc": "item_berserk_mask",
+     "head_acc": "item_clover_clip",
+     "foot_l": "item_fire_boot_l",
+     "skinTint": "frost"
+    },
+    "ysortCalls": 38,
+    "itemFirstClothes": "item_lead_vest",
+    "skinFirstClothes": "cny_tangzhuang",
+    "itemFirstTint": "frost",
+    "skinFirstTint": "gold",
+    "tieClothes": "mash_armor",
+    "hiClothes": "lead_vest"
+   }
+  },
+  {
+   "name": "全部 15 名特工（含 S3 6 新角）均走 RIG2 渲染，独臂严格 1 手、空手角色 2 手",
+   "pass": true,
+   "info": {
+    "okCount": 15,
+    "onearm": {
+     "ok": true,
+     "hands": 1
+    },
+    "ironhead": {
+     "ok": true,
+     "hands": 2
+    },
+    "balanced": {
+     "ok": true,
+     "hands": 3
+    }
+   }
+  },
+  {
+   "name": "P1-① 脚底原点(98) + 待机↔走路 0.12s 平滑过渡",
+   "pass": true,
+   "info": {
+    "pivotY": 98,
+    "w1": 0.33,
+    "w2": 1,
+    "w3": 0.5,
+    "w4": 0,
+    "sorted": [
+     -200,
+     -50,
+     120,
+     120,
+     300
+    ],
+    "ysortCalls": 41,
+    "scEarly": 1.38,
+    "scMid": 1.12,
+    "scLate": 1,
+    "scNorm": 1
+   }
+  },
+  {
+   "name": "P1-② 敌人零分配 y-sort 插入排序在战斗中持续执行且严格升序",
+   "pass": true,
+   "info": {
+    "pivotY": 98,
+    "w1": 0.33,
+    "w2": 1,
+    "w3": 0.5,
+    "w4": 0,
+    "sorted": [
+     -200,
+     -50,
+     120,
+     120,
+     300
+    ],
+    "ysortCalls": 41,
+    "scEarly": 1.38,
+    "scMid": 1.12,
+    "scLate": 1,
+    "scNorm": 1
+   }
+  },
+  {
+   "name": "P1-③ 暴击飘字前 80ms 执行 1.5x -> 1.0x 弹性缩放，非暴击不变",
+   "pass": true,
+   "info": {
+    "pivotY": 98,
+    "w1": 0.33,
+    "w2": 1,
+    "w3": 0.5,
+    "w4": 0,
+    "sorted": [
+     -200,
+     -50,
+     120,
+     120,
+     300
+    ],
+    "ysortCalls": 41,
+    "scEarly": 1.38,
+    "scMid": 1.12,
+    "scLate": 1,
+    "scNorm": 1
+   }
+  },
+  {
+   "name": "波间商人 RIG2 渲染 + 结算页 RIG2 动态胜利姿势就绪",
+   "pass": true,
+   "info": {
+    "m": {
+     "okM": true,
+     "mDraws": 155
+    },
+    "end": {
+     "r2Pose": "block",
+     "cls": true
+    }
+   }
+  },
+  {
+   "name": "手机 390 全流程 0 pageerror、0 静态 4xx/5xx、0 旧 anim/ 请求",
+   "pass": true,
+   "info": {
+    "errs": [],
+    "bad": [],
+    "anim": []
+   }
+  },
+  {
+   "name": "?rig2=0 一键关闭回退旧系统且 0 pageerror",
+   "pass": true,
+   "info": {
+    "st": {
+     "r2On": false,
+     "animfwOn": true
+    },
+    "errs": []
+   }
+  }
+ ],
+ "errors": {},
+ "extra": {},
+ "sec": 23.9
+}

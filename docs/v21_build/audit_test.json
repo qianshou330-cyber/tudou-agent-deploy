@@ -1,0 +1,107 @@
+{
+ "name": "audit_test",
+ "time_bj": "2026-12-04 23:55:06",
+ "n": 9,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "P1-6 index.html gzip 体积 ≤600 KB（原 2480 KB）",
+   "pass": true,
+   "info": {
+    "raw_kb": 1632,
+    "gz_kb": 554
+   }
+  },
+  {
+   "name": "P1-6 外置静态资源零 404/5xx",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "P1-3 50 局双随机数流确定性：穿插 5000 次原生 Math.random() 玩法随机流 100% 一致",
+   "pass": true,
+   "info": {
+    "ok": true,
+    "runs": 50,
+    "mismatches": 0
+   }
+  },
+  {
+   "name": "P1-2 每日挑战局 lbCollectRun 返回 null（绝不污染周榜）",
+   "pass": true,
+   "info": {
+    "isDaily": true,
+    "weeklyPayload": null,
+    "muts": [
+     "mut_swift"
+    ],
+    "rngActive": true
+   }
+  },
+  {
+   "name": "P1-1 每日挑战提交携带 mutId 字段",
+   "pass": true,
+   "info": [
+    {
+     "playerId": "p_72cb7cd0-8515-474a-85ed-c236f0b8adda",
+     "date": "2026-12-04",
+     "runId": "daily-2026-12-04-1796399691992-400256",
+     "wave": 5,
+     "kills": 100,
+     "durationSec": 60,
+     "diff": 1,
+     "charId": "ranger",
+     "mutId": "mut_swift",
+     "cleared20": false,
+     "frame": "",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "name": "P1-2 普通单人局 lbCollectRun 照常返回周榜 payload",
+   "pass": true,
+   "info": {
+    "runId": "681a42ed-8245-43db-a8b3-68410b45a15c",
+    "mode": "solo",
+    "wave": 5,
+    "kills": 0,
+    "durationSec": 1,
+    "diff": 1,
+    "humanCount": 1,
+    "cleared20": false,
+    "endedAt": 1796399697982,
+    "frame": "",
+    "title": "",
+    "sv": 3,
+    "danger": 1,
+    "assistMod": false
+   }
+  },
+  {
+   "name": "audit 主流程 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "P1-6 模拟 4G（gzip，同线上 nginx）首屏可玩时间 ≤4.0s",
+   "pass": true,
+   "info": {
+    "sec": 3.75
+   }
+  },
+  {
+   "name": "?noaudit=1 关闭开关生效",
+   "pass": true,
+   "info": {
+    "on": false,
+    "dualStream": false,
+    "collectWeekly": null
+   }
+  }
+ ],
+ "errors": {},
+ "extra": {},
+ "sec": 22.1
+}
