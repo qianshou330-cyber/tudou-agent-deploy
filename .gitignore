@@ -14,3 +14,7 @@ __pycache__/
 docs/bugfix1_build/**/*.png
 docs/perf1_build/**/*.png
 docs/perf2_build/**/*.png
+docs/pixi1_build/**/*.png
+docs/gfx2_build/**/*.png
+docs/s2_build/**/*.png
+docs/m6_build/**/*.png

@@ -1,0 +1,300 @@
+{
+ "name": "test_pixi1",
+ "time_bj": "2026-12-04 13:06:14",
+ "n": 29,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "D23 默认关闭(m390): 0 个 pixi/atlas 请求且无 #glCanvas",
+   "pass": true,
+   "info": {
+    "reqs": [],
+    "st": {
+     "on": true,
+     "glActive": false,
+     "glState": 0,
+     "hasGlCanvas": false,
+     "zoom": 0.58,
+     "bv": "px1-20261204"
+    }
+   }
+  },
+  {
+   "name": "default_m390: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "D23 默认关闭(d1280): 0 个 pixi/atlas 请求且无 #glCanvas",
+   "pass": true,
+   "info": {
+    "reqs": [],
+    "st": {
+     "on": true,
+     "glActive": false,
+     "glState": 0,
+     "hasGlCanvas": false,
+     "zoom": 1.053,
+     "bv": "px1-20261204"
+    }
+   }
+  },
+  {
+   "name": "default_d1280: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "PixiJS WebGL(m390): 本地加载成功且图集完整",
+   "pass": true,
+   "info": {
+    "reqs": [
+     "http://127.0.0.1:8096/vendor/pixi-8.23.0.min.js",
+     "http://127.0.0.1:8096/atlas/m3_world.json",
+     "http://127.0.0.1:8096/atlas/m3_world_0.webp"
+    ],
+    "ver": "8.23.0",
+    "frames": 89,
+    "errors": []
+   }
+  },
+  {
+   "name": "PixiJS WebGL(m390): 第 15 波 Draw Call <= 20 且批处理绘制正常",
+   "pass": true,
+   "info": {
+    "dc": 1,
+    "maxDc": 1,
+    "sprites": 37,
+    "enemies": 14,
+    "hud": "FPS 11  P95 233ms\nDPR 1.00(lock) W15\nE14 B1 P2 GL:1dc"
+   }
+  },
+  {
+   "name": "gl_m390: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "PixiJS WebGL(d1280): 本地加载成功且图集完整",
+   "pass": true,
+   "info": {
+    "reqs": [
+     "http://127.0.0.1:8096/vendor/pixi-8.23.0.min.js",
+     "http://127.0.0.1:8096/atlas/m3_world.json",
+     "http://127.0.0.1:8096/atlas/m3_world_0.webp"
+    ],
+    "ver": "8.23.0",
+    "frames": 89,
+    "errors": []
+   }
+  },
+  {
+   "name": "PixiJS WebGL(d1280): 第 15 波 Draw Call <= 20 且批处理绘制正常",
+   "pass": true,
+   "info": {
+    "dc": 1,
+    "maxDc": 1,
+    "sprites": 56,
+    "enemies": 17,
+    "hud": "FPS 20  P95 167ms\nDPR 1.00(lock) W15\nE15 B0 P2 GL:1dc"
+   }
+  },
+  {
+   "name": "对象池无泄漏：连续切 5 个波次池总量有界(<=960)且 DC<=20",
+   "pass": true,
+   "info": [
+    {
+     "pool": 150,
+     "peak": 150,
+     "dc": 1
+    },
+    {
+     "pool": 150,
+     "peak": 150,
+     "dc": 1
+    },
+    {
+     "pool": 150,
+     "peak": 150,
+     "dc": 1
+    },
+    {
+     "pool": 150,
+     "peak": 150,
+     "dc": 1
+    },
+    {
+     "pool": 150,
+     "peak": 150,
+     "dc": 1
+    }
+   ]
+  },
+  {
+   "name": "gl_d1280: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "vis_2d: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "vis_gl: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "GL vs 2D 画面一致性：感知差异 < 3% 且 MAE < 4",
+   "pass": true,
+   "info": {
+    "diff_pct": 2.022,
+    "mae": 1.311
+   }
+  },
+  {
+   "name": "WEBGL_lose_context：自动回退 2D、隐藏 #glCanvas 并弹提示",
+   "pass": true,
+   "info": {
+    "glActive": false,
+    "glState": 2,
+    "fellBack": true,
+    "reason": "webglcontextlost",
+    "ctxLost": 1,
+    "glDisp": "none",
+    "gcBg": "rgb(23, 26, 36)",
+    "toastTxt": "图形加速已切换为兼容模式"
+   }
+  },
+  {
+   "name": "/__perf 上报 gl 字段：运行中 gl=1，回退后 gl=2",
+   "pass": true,
+   "info": {
+    "gl_vals": [
+     "1",
+     "2"
+    ],
+    "reqs": [
+     "http://127.0.0.1:8096/__perf?v=px1-20261204&w=5&fa=38&f5=50&d=1&ne=0&c=2&m=8&sw=s&ua=desktop&gl=1",
+     "http://127.0.0.1:8096/__perf?v=px1-20261204&w=6&fa=8&f5=233&d=1&ne=10&c=2&m=8&sw=s&ua=desktop&gl=2"
+    ]
+   }
+  },
+  {
+   "name": "ctx_loss: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "CAM1 统一视野(m390): zoom ≈ 0.58",
+   "pass": true,
+   "info": {
+    "zoom": 0.58
+   }
+  },
+  {
+   "name": "CAM1 缩放后点击宝箱：世界坐标反算准确命中",
+   "pass": true,
+   "info": {
+    "x": 299.4,
+    "y": 474.2,
+    "cid": 987654
+   }
+  },
+  {
+   "name": "CAM1 经典视野切换：#pauseViewBtn 生效并写入 tudou_agent_view_v1",
+   "pass": true,
+   "info": {
+    "before": "视野：统一（推荐）",
+    "after": "视野：经典 1:1",
+    "state": {
+     "z": 1,
+     "ls": "classic"
+    }
+   }
+  },
+  {
+   "name": "CAM1 刷新保持经典视野偏好",
+   "pass": true,
+   "info": {
+    "z": 1,
+    "classic": true
+   }
+  },
+  {
+   "name": "cam_m390: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "CAM1 统一视野(d1280): zoom ≈ 1.05",
+   "pass": true,
+   "info": {
+    "zoom": 1.053
+   }
+  },
+  {
+   "name": "cam_d1280: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "READ1 G2 精英血条上限 ≤4 且普通怪仅 2s 受伤显示",
+   "pass": true,
+   "info": {
+    "eliteBars": 4,
+    "normalBars": 1,
+    "silDraws": 1,
+    "ringDraws": 20
+   }
+  },
+  {
+   "name": "READ1 G1 主角脚下定位环与 2D 重叠剪影触发",
+   "pass": true,
+   "info": {
+    "eliteBars": 4,
+    "normalBars": 1,
+    "silDraws": 1,
+    "ringDraws": 20
+   }
+  },
+  {
+   "name": "read1_w15: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "?pixi1=0 主开关：全关闭且 zoom=1、不启 GL",
+   "pass": true,
+   "info": {
+    "on": false,
+    "glActive": false,
+    "camOn": false,
+    "zoom": 1,
+    "readOn": false
+   }
+  },
+  {
+   "name": "pixi1_off: 0 pageerror",
+   "pass": true,
+   "info": null
+  }
+ ],
+ "errors": {
+  "default_m390": [],
+  "default_d1280": [],
+  "gl_m390": [],
+  "gl_d1280": [],
+  "vis_2d": [],
+  "vis_gl": [],
+  "ctx_loss": [],
+  "cam_m390": [],
+  "cam_d1280": [],
+  "read1_w15": [],
+  "pixi1_off": []
+ },
+ "extra": {},
+ "sec": 419.5
+}
