@@ -3,7 +3,7 @@
 > 新会话或上下文被压缩后，**先 `git pull`，再完整读完本文件和 [AGENTS.md](AGENTS.md)**，然后再动手。
 > 有新结论、踩到新坑、出了新版本、上线或回滚之后，**马上更新本文件**，提交并推送到 main。
 > 本文件公开：**不写**服务器地址、域名、密码、私钥、token、LB 密钥，也不写同机其他服务的名称。
-> 最后更新：2026-12-04 20:35 北京时间
+> 最后更新：2026-12-04 21:42 北京时间
 
 ## 1. 项目一句话
 - **是什么**：ALLIN 科技的 H5 生存射击游戏，手机竖屏为主，电脑也能玩。
@@ -161,6 +161,7 @@
 - **大厅按钮顺序、暂停菜单容器与客机 UI 显隐（M6）**：① `lobbyflow` 大厅 `.title-actions` 使用 CSS Grid `order`（1–4 为单人/联机/任务/设置），新增大厅按钮须显式设 `order: 5/6` 才不会挤到主按钮上方；② `#pauseOverlay` 按钮容器是 `.btn-stack`（非 `.modal-actions`）；③ 联机客机不执行 `startWave()`，联机专属控件（如 `#m6PingBtn`）须在共享渲染/帧更新里用脏检查同步显隐。
 - **商店改版、更新公告与 S3 注入踩坑（v2.0.0）**：① 禁止用正则直接改 `innerHTML` 去括号（会破坏 `onerror="if(!this.dataset.fb)"` 与 `data:` URI），一律遍历文本节点（`cleanTextNodes()`）；② 手机端「特工属性」常驻判定 `fitStats()` 须检查 `.active` 并用不受 `cardSpringIn` 缩放影响的 `offsetTop`/`offsetHeight`，且在入场动画结束（340ms）后复核；③ `HAND_DRAWN_URLS` 在 `ITEMS` 之后声明，新增道具图标注册须拆出 `M7B.registerIcons()` 挂在 `const HAND_DRAWN_IMGS = {};` 之前避免 TDZ；④ 更新公告 `PN1.isLobbyIdle()` 必须同时要求 `state === 'title'`、非选角页（`data-view !== 'select'`）且无打开中的 `.lf-sheet`/弹窗，否则会在进选角页或联机房时误弹；⑤ 源站直连 HTTPS 用 Cloudflare Origin 证书，4 点 MD5 核验直连 HTTPS 需加 `-k`（公开正式域名走 CF 受信任 TLS）。
 - **ssh 下发 nginx 配置时 `$变量` 会被 shell 提前展开（2026-12-04 修复）**：15:47 上线 `/__perf` 时 `log_format potato_perf '$time_iso8601 $args';` 被展开成 `' '`，导致 12/04 15:47–18:37 期间帧率日志全是空行（接口 204 正常、玩家无感）。修复：备份到 `/root/potato-perf.conf.bak-<时间戳>`，用**单引号 heredoc**（`<<'EOF'`）整段下发，写入后 `grep -F` 回读校验含 `$time_iso8601 $args`，`nginx -t` 通过再 `reload`，并用全部 running 服务的 MainPID 快照前后对比（25 个服务全不变）。**以后凡是经 ssh 下发含 `$` 的配置，必须用 `<<'EOF'` 并回读校验。** 日志里 `v=fixcheck*` 是验证用测试行，统计时忽略。
+- **WebGL 双层渲染下敌弹层级（2026-12-04 21:40 评审发现，待修）**：2D 模式敌弹画在玩家/敌人之后（正确）；但 GL 模式敌弹在下层 GL 画布（`PIXI1.renderFrame` 第 7 段），玩家/队友/Boss/BOSSANIM 精英/武器小手在上层 2D 画布 → **敌弹临近命中时被玩家身体盖住、Boss 弹幕出膛时藏在 Boss 身下**。v2.0.1 自动 GL 灰度会暴露此问题；方案：GL 模式在 2D 顶层只补画玩家 48px 内 / Boss·精英身上的敌弹（≤24 颗/帧，`?ebtop=0`）。另：两套渲染敌人均未按 y 排序；AnimUpgrade 震屏启用时 `game.shake` 不再生效（玩家受伤无震屏）。
 - **S3 数值调平防回归**：用 `tools/m7test/balance_sim_s3.py`（2,160 局）校验 15 角色 D1 胜率（35–65%）与危险 0–5 曲线；此前吸血土豆 `-20%` 血量叠加 16 基础血仅 16.7% 胜率，而豆苗/站桩/和平过高（87–96%），已调至全员 37.5–62.5%、平均阵亡波次 8.15。
 
 ## 9. 测试与统计工具（M1–V2/S3）
@@ -180,6 +181,7 @@
 - 语法检查：`node tools/syntax_check.mjs <index.html>`。
 
 ## 10. 变更日志
+- 2026-12-04 21:40 北京时间：评审外部「6 模块视觉/打击感规范」（标题 Godot 4）。对照 `release_perf3` 约 70% 已实现；不采纳换引擎/单图角色/过猛数值；发现 P0「GL 模式敌弹被玩家/Boss 盖住」，建议并入 v2.0.1 再上线；P1（RIG2 脚底原点+平滑过渡、敌人 y 排序+影子垫底、暴击飘字弹跳、新春功能色保护）拟入 v2.1.0。待牵手拍板，未改代码、未动服务器。
 - 2026-12-04 20:32 北京时间：**v2.0.1 流畅版（`release_perf3`，md5 `860e04fe…`）本机出品全绿 + RIG2 美术关卡样张就绪**。① `tools/apply_perf3.py` 基于 `release_v2_s3` 产出 `release_perf3`（自动 WebGL 10% 灰度放量 + 3s 自检 + `version.json` `glRollout` 远程熔断、p99/长帧/刷新率/画质/角色/退回原因遥测、暂停与设置双开关、左下角无遮挡实时帧率胶囊、234 贴图开战预解码、合并 `ANIMFW` 心跳与 `cb1Loop` 多余 rAF、swap-and-pop + 对象池 + `TANum` 13 字形条 + 低血红晕缓存 + 战中核心存档零写盘 + D39 高刷自适应与 60fps 稳锁）；独立复测 **201/201 + 2,160 局平衡模拟全绿**、0 pageerror、0 静态 4xx/5xx（未上线，按 D29 待低峰 23:00 后或牵手同意）。② 按牵手批准的参考图方案产出美术关卡 4 组设定表（共享身体基准 + 全能土豆 + 独臂土豆 + 追击小怪），经 `tools/rig2_cut.py` + `tools/rig2test/check_parts.py` 全部 PASS（0.0% 白边，单角色 `@2x` 图集 27–48KB），并用 `rig2/potato-rig2.js` 渲染出 7 态连拍与手机 390/电脑 1280 实机比例预览待牵手验收。
 - 2026-12-04 18:38 北京时间：**修复线上帧率统计日志格式**（牵手批准）。`/etc/nginx/conf.d/potato-perf.conf` 恢复为 `log_format potato_perf '$time_iso8601 $args';`，`nginx -t` 通过后 reload；本机与正式域名 HTTPS 各发 1 条测试上报均 204 且已正确落日志；nginx / relay / lbsrv active，全部 25 个运行中服务 MainPID 前后一致。v2.1 方案（PERF3 60 帧 + RIG2 9 层部件角色 + CNY1 羊年新春/新春商店）正在与牵手逐项确认。
 - 2026-12-04 17:23 北京时间：**v2.0.0 冬季新赛季全量版（`release_v2_s3` + `lbsrv` S3）正式上线**。按牵手「7 份方案全部按推荐，好了自动部署」授权，基于 `release_m6` 依次建成可复现补丁链并上线至 `/srv/potato/releases/20261204-091615`（md5 `3b5fb0ef…`），`previous` 指向 `release_hotfix1`（`20261204-074727`，md5 `ccff9955…`，可一键回滚）；`lbsrv` 备份旧 SQLite 后升级至 `season: 3` 并自动迁移表结构。上线前本机复测 **239 项 + 2,160 局 S3 平衡模拟全绿**、0 pageerror；上线后 4 点 MD5 全一致、`/version.json` / `/__perf` 204 / `/api/lb/health`（`season: 3`）/ `/fonts/ta-num.woff2` 全部生效、同机业务服务 MainPID 未变、`healthz ok rooms=0`、正式域名 Playwright 冒烟 7/7 通过（0 pageerror、静态资源 0 个 4xx/5xx）。同步完成 `AGENTS.md`（P2-6）与 `docs/v2_build/README.md` 归档。
