@@ -18,7 +18,8 @@ EXPECT_VER = os.environ.get('M2_VER', 'pf1-20261203')
 OUT = ROOT / os.environ.get('M1_DOC_DIR', 'docs/perf1_build') / 'm2'
 SH = OUT / 'shots'
 R = Rec(OUT, 'test_perf1')
-ALLOWED_KEYS = {'v', 'w', 'fa', 'f5', 'd', 'ne', 'c', 'm', 'sw', 'ua', 'gl'}
+BASE_KEYS = {'v', 'w', 'fa', 'f5', 'd', 'ne', 'c', 'm', 'sw', 'ua', 'gl'}
+ALLOWED_KEYS = BASE_KEYS | {'f9', 'lf', 'hz', 'qt', 'ch', 'gr', 'fc'}
 
 
 def u(extra=''):
@@ -191,7 +192,7 @@ def test_beacon(b):
 
     qs_list = [urllib.parse.urlsplit(r['url']).query for r in reqs]
     parsed = [urllib.parse.parse_qs(q) for q in qs_list]
-    keys_ok = all(set(p.keys()) == ALLOWED_KEYS for p in parsed) and len(parsed) == 4
+    keys_ok = all(BASE_KEYS.issubset(set(p.keys())) and set(p.keys()).issubset(ALLOWED_KEYS) for p in parsed) and len(parsed) == 4
     waves = [int(p['w'][0]) for p in parsed] if parsed else []
     vals_ok = all(
         p['v'][0] == EXPECT_VER and p['ua'][0] in ('wechat', 'android', 'ios', 'desktop')

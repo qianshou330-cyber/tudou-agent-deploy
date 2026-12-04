@@ -1,0 +1,240 @@
+{
+  "id": "onearm",
+  "kind": "hero",
+  "name": "独臂土豆",
+  "rigSpace": 240,
+  "scale2x": 2,
+  "refBodyW": 148,
+  "oneArm": true,
+  "atlas": {
+    "w": 384,
+    "h": 400,
+    "2x": "atlas_2x.webp",
+    "1x": "atlas_1x.webp"
+  },
+  "layersOrder": [
+    "back",
+    "hair_back",
+    "body",
+    "foot_l",
+    "foot_r",
+    "clothes",
+    "face",
+    "face_acc",
+    "hair_front",
+    "head_acc",
+    "hands"
+  ],
+  "frames": {
+    "body": {
+      "x": 4,
+      "y": 4,
+      "w": 148,
+      "h": 168,
+      "layer": "body",
+      "anchor": [
+        0.5,
+        0.52
+      ],
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "hair_front": {
+      "x": 156,
+      "y": 4,
+      "w": 162,
+      "h": 116,
+      "layer": "hair_front",
+      "anchor": [
+        0.5,
+        0.65
+      ],
+      "offset": [
+        2,
+        -62
+      ]
+    },
+    "clothes": {
+      "x": 4,
+      "y": 176,
+      "w": 112,
+      "h": 116,
+      "layer": "clothes",
+      "anchor": [
+        0.5,
+        0.34
+      ],
+      "offset": [
+        0,
+        38
+      ]
+    },
+    "face_sweat": {
+      "x": 120,
+      "y": 176,
+      "w": 74,
+      "h": 62,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -28
+      ]
+    },
+    "hand_r": {
+      "x": 198,
+      "y": 176,
+      "w": 52,
+      "h": 60,
+      "layer": "hands",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        90,
+        26
+      ]
+    },
+    "face_crit": {
+      "x": 254,
+      "y": 176,
+      "w": 70,
+      "h": 54,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -28
+      ]
+    },
+    "face_happy": {
+      "x": 4,
+      "y": 296,
+      "w": 62,
+      "h": 54,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -28
+      ]
+    },
+    "face_normal": {
+      "x": 70,
+      "y": 296,
+      "w": 72,
+      "h": 52,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -28
+      ]
+    },
+    "foot_l": {
+      "x": 146,
+      "y": 296,
+      "w": 68,
+      "h": 50,
+      "layer": "foot_l",
+      "anchor": [
+        0.5,
+        0.35
+      ],
+      "offset": [
+        -32,
+        94
+      ]
+    },
+    "foot_r": {
+      "x": 218,
+      "y": 296,
+      "w": 68,
+      "h": 50,
+      "layer": "foot_r",
+      "anchor": [
+        0.5,
+        0.35
+      ],
+      "offset": [
+        32,
+        94
+      ]
+    },
+    "face_hurt": {
+      "x": 290,
+      "y": 296,
+      "w": 56,
+      "h": 44,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -28
+      ]
+    },
+    "face_ko": {
+      "x": 4,
+      "y": 354,
+      "w": 58,
+      "h": 40,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -28
+      ]
+    },
+    "bracer": {
+      "x": 66,
+      "y": 354,
+      "w": 34,
+      "h": 30,
+      "layer": "back",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        -64,
+        46
+      ]
+    },
+    "face_acc": {
+      "x": 104,
+      "y": 354,
+      "w": 22,
+      "h": 22,
+      "layer": "face_acc",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        42,
+        -2
+      ]
+    }
+  }
+}

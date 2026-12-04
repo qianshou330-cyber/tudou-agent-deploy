@@ -1,0 +1,180 @@
+{
+  "id": "chaser",
+  "kind": "monster",
+  "name": "追击小怪",
+  "rigSpace": 240,
+  "scale2x": 2,
+  "refBodyW": 148,
+  "oneArm": false,
+  "atlas": {
+    "w": 256,
+    "h": 464,
+    "2x": "atlas_2x.webp",
+    "1x": "atlas_1x.webp"
+  },
+  "layersOrder": [
+    "back",
+    "hair_back",
+    "body",
+    "foot_l",
+    "foot_r",
+    "clothes",
+    "face",
+    "face_acc",
+    "hair_front",
+    "head_acc",
+    "hands"
+  ],
+  "frames": {
+    "body": {
+      "x": 4,
+      "y": 4,
+      "w": 148,
+      "h": 160,
+      "layer": "body",
+      "anchor": [
+        0.5,
+        0.52
+      ],
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "head_acc": {
+      "x": 4,
+      "y": 168,
+      "w": 144,
+      "h": 104,
+      "layer": "head_acc",
+      "anchor": [
+        0.5,
+        0.68
+      ],
+      "offset": [
+        0,
+        -54
+      ]
+    },
+    "back": {
+      "x": 152,
+      "y": 168,
+      "w": 76,
+      "h": 76,
+      "layer": "back",
+      "anchor": [
+        0.25,
+        0.5
+      ],
+      "offset": [
+        52,
+        -8
+      ]
+    },
+    "face_normal": {
+      "x": 4,
+      "y": 276,
+      "w": 88,
+      "h": 72,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -10
+      ]
+    },
+    "face_ko": {
+      "x": 96,
+      "y": 276,
+      "w": 82,
+      "h": 64,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -10
+      ]
+    },
+    "face_hurt": {
+      "x": 4,
+      "y": 352,
+      "w": 84,
+      "h": 56,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -10
+      ]
+    },
+    "hand_l": {
+      "x": 92,
+      "y": 352,
+      "w": 52,
+      "h": 56,
+      "layer": "hands",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        -84,
+        18
+      ]
+    },
+    "hand_r": {
+      "x": 148,
+      "y": 352,
+      "w": 52,
+      "h": 56,
+      "layer": "hands",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        84,
+        18
+      ]
+    },
+    "foot_l": {
+      "x": 204,
+      "y": 352,
+      "w": 48,
+      "h": 46,
+      "layer": "foot_l",
+      "anchor": [
+        0.5,
+        0.3
+      ],
+      "offset": [
+        -32,
+        86
+      ]
+    },
+    "foot_r": {
+      "x": 4,
+      "y": 412,
+      "w": 48,
+      "h": 46,
+      "layer": "foot_r",
+      "anchor": [
+        0.5,
+        0.3
+      ],
+      "offset": [
+        32,
+        86
+      ]
+    }
+  }
+}

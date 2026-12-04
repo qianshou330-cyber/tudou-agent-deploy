@@ -74,7 +74,8 @@ with sync_playwright() as p:
     R.check('G2 6件科技无人机 & 商店套装预览角标',
             mech['hasTech6'] and mech['droneAdded'] >= 1 and len(mech['chips']) >= 1, mech)
     R.check('G3 触发道具（赌徒骰/汽水/招财猫/肾上腺素/远古图腾/地雷）全部生效',
-            mech['hpAfterTotem'] == 17 and bool(mech['gambleTxt']) and mech['sodaTimer'] > 1.5 and mech['dynDmg'] >= 10 and mech['dynAs'] >= 65 and mech['mines'] >= 1,
+            mech['hpAfterTotem'] == 17 and bool(mech['gambleTxt']) and mech['sodaTimer'] > 1.5 and mech['dynDmg'] >= 10
+            and mech['dynAs'] >= (60 if '攻速-5' in (mech['gambleTxt'] or '') else 65) and mech['mines'] >= 1,
             mech)
     R.check('M7b 0 pageerror 且图标 0 个 404', len(errs) == 0 and len(bad_res) == 0, {'errs': errs[:3], 'bad': bad_res[:3]})
     ctx.close()

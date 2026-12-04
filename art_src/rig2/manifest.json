@@ -1,0 +1,86 @@
+{
+  "version": "rig2-artgate-1",
+  "refBodyW2x": 148,
+  "sheets": [
+    {
+      "id": "shared_base",
+      "kind": "shared",
+      "name": "共享身体基准",
+      "raw": "raw/shared_base.jpg",
+      "parts": {
+        "body":   { "layer": "body",   "crop": [260, 80, 760, 610], "anchor": [0.5, 0.52], "offset": [0, 0] },
+        "hand_l": { "layer": "hands",  "crop": [90, 595, 260, 770], "anchor": [0.5, 0.5],  "offset": [-92, 18] },
+        "hand_r": { "layer": "hands",  "crop": [770, 595, 940, 770],"anchor": [0.5, 0.5],  "offset": [92, 18] },
+        "foot_l": { "layer": "foot_l", "crop": [245, 750, 495, 945],"anchor": [0.5, 0.35], "offset": [-34, 82] },
+        "foot_r": { "layer": "foot_r", "crop": [545, 750, 800, 945],"anchor": [0.5, 0.35], "offset": [34, 82] }
+      }
+    },
+    {
+      "id": "balanced",
+      "kind": "hero",
+      "name": "全能土豆",
+      "raw": "raw/balanced.jpg",
+      "oneArm": false,
+      "parts": {
+        "body":        { "layer": "body",       "crop": [35, 45, 358, 405],   "anchor": [0.5, 0.52], "offset": [0, 0] },
+        "hair_back":   { "layer": "hair_back",  "crop": [358, 45, 672, 405],  "anchor": [0.5, 0.45], "offset": [0, -14], "mul": 1.12 },
+        "hair_front":  { "layer": "hair_front", "crop": [672, 45, 995, 405],  "anchor": [0.5, 0.44], "offset": [0, -18], "mul": 1.10, "hollow_center": true, "hollow_x": 0.5, "hollow_y": 0.62, "open_chin_bridge": true, "chin_y": 0.72, "chin_x0": 0.27, "chin_x1": 0.73 },
+        "face_normal": { "layer": "face",       "crop": [48, 430, 222, 565],  "anchor": [0.5, 0.5],  "offset": [0, -24], "mul": 0.96 },
+        "face_hurt":   { "layer": "face",       "crop": [224, 430, 372, 565], "anchor": [0.5, 0.5],  "offset": [0, -24], "mul": 0.96 },
+        "face_crit":   { "layer": "face",       "crop": [374, 430, 532, 565], "anchor": [0.5, 0.5],  "offset": [0, -24], "mul": 0.96 },
+        "face_happy":  { "layer": "face",       "crop": [532, 430, 694, 565], "anchor": [0.5, 0.5],  "offset": [0, -24], "mul": 0.96 },
+        "face_sweat":  { "layer": "face",       "crop": [694, 430, 852, 565], "anchor": [0.5, 0.5],  "offset": [0, -24], "mul": 0.96 },
+        "face_ko":     { "layer": "face",       "crop": [852, 430, 992, 565], "anchor": [0.5, 0.5],  "offset": [0, -24], "mul": 0.96 },
+        "clothes":     { "layer": "clothes",    "crop": [94, 588, 454, 854],  "anchor": [0.5, 0.36], "offset": [0, 38],  "mul": 0.78, "trim_belly": true },
+        "badge":       { "layer": "head_acc",   "crop": [620, 650, 730, 775], "anchor": [0.5, 0.5],  "offset": [26, 48], "mul": 0.70 },
+        "hand_peace":  { "layer": "hands",      "crop": [795, 620, 935, 780], "anchor": [0.5, 0.5],  "offset": [94, -14], "mul": 0.92 },
+        "hand_l":      { "layer": "hands",      "crop": [30, 852, 165, 990],  "anchor": [0.5, 0.5],  "offset": [-90, 26], "mul": 0.90 },
+        "hand_r":      { "layer": "hands",      "crop": [390, 840, 525, 990], "anchor": [0.5, 0.5],  "offset": [90, 26],  "mul": 0.90 },
+        "foot_l":      { "layer": "foot_l",     "crop": [540, 820, 755, 990], "anchor": [0.5, 0.35], "offset": [-32, 92], "mul": 0.70 },
+        "foot_r":      { "layer": "foot_r",     "crop": [770, 820, 990, 990], "anchor": [0.5, 0.35], "offset": [32, 92],  "mul": 0.70 }
+      }
+    },
+    {
+      "id": "onearm",
+      "kind": "hero",
+      "name": "独臂土豆",
+      "raw": "raw/onearm.jpg",
+      "oneArm": true,
+      "parts": {
+        "body":        { "layer": "body",       "crop": [185, 50, 500, 395],  "anchor": [0.5, 0.52], "offset": [0, 0] },
+        "hair_front":  { "layer": "hair_front", "crop": [505, 55, 835, 315],  "anchor": [0.5, 0.65], "offset": [2, -62], "mul": 1.04 },
+        "face_normal": { "layer": "face",       "crop": [25, 400, 205, 545],  "anchor": [0.5, 0.5],  "offset": [0, -28], "mul": 0.88 },
+        "face_hurt":   { "layer": "face",       "crop": [206, 400, 350, 545], "anchor": [0.5, 0.5],  "offset": [0, -28], "mul": 0.88 },
+        "face_crit":   { "layer": "face",       "crop": [352, 400, 520, 545], "anchor": [0.5, 0.5],  "offset": [0, -28], "mul": 0.88 },
+        "face_happy":  { "layer": "face",       "crop": [520, 400, 675, 545], "anchor": [0.5, 0.5],  "offset": [0, -28], "mul": 0.88 },
+        "face_sweat":  { "layer": "face",       "crop": [676, 395, 852, 545], "anchor": [0.5, 0.5],  "offset": [0, -28], "mul": 0.88 },
+        "face_ko":     { "layer": "face",       "crop": [852, 400, 998, 545], "anchor": [0.5, 0.5],  "offset": [0, -28], "mul": 0.88 },
+        "clothes":     { "layer": "clothes",    "crop": [75, 565, 405, 960],  "anchor": [0.5, 0.34], "offset": [0, 38],  "mul": 0.68, "trim_belly": true },
+        "face_acc":    { "layer": "face_acc",   "crop": [595, 605, 720, 735], "anchor": [0.5, 0.5],  "offset": [42, -2], "mul": 0.46 },
+        "bracer":      { "layer": "back",       "crop": [770, 595, 945, 750], "anchor": [0.5, 0.5],  "offset": [-64, 46], "mul": 0.48 },
+        "hand_r":      { "layer": "hands",      "crop": [410, 785, 565, 960], "anchor": [0.5, 0.5],  "offset": [90, 26], "mul": 0.82 },
+        "foot_l":      { "layer": "foot_l",     "crop": [565, 775, 782, 955], "anchor": [0.5, 0.35], "offset": [-32, 94], "mul": 0.66 },
+        "foot_r":      { "layer": "foot_r",     "crop": [782, 775, 995, 955], "anchor": [0.5, 0.35], "offset": [32, 94],  "mul": 0.66 }
+      }
+    },
+    {
+      "id": "chaser",
+      "kind": "monster",
+      "name": "追击小怪",
+      "raw": "raw/chaser.jpg",
+      "oneArm": false,
+      "parts": {
+        "body":        { "layer": "body",     "crop": [55, 55, 380, 400],   "anchor": [0.5, 0.52], "offset": [0, 0] },
+        "head_acc":    { "layer": "head_acc", "crop": [405, 100, 710, 335], "anchor": [0.5, 0.68], "offset": [0, -54], "mul": 1.05 },
+        "back":        { "layer": "back",     "crop": [790, 150, 975, 340], "anchor": [0.25, 0.5], "offset": [52, -8], "mul": 1.00 },
+        "face_normal": { "layer": "face",     "crop": [105, 485, 345, 675], "anchor": [0.5, 0.5],  "offset": [0, -10], "mul": 0.90 },
+        "face_hurt":   { "layer": "face",     "crop": [435, 485, 665, 675], "anchor": [0.5, 0.5],  "offset": [0, -10], "mul": 0.90 },
+        "face_ko":     { "layer": "face",     "crop": [730, 485, 950, 675], "anchor": [0.5, 0.5],  "offset": [0, -10], "mul": 0.90 },
+        "hand_l":      { "layer": "hands",    "crop": [115, 755, 290, 935], "anchor": [0.5, 0.5],  "offset": [-84, 18], "mul": 0.78 },
+        "hand_r":      { "layer": "hands",    "crop": [325, 755, 495, 935], "anchor": [0.5, 0.5],  "offset": [84, 18],  "mul": 0.78 },
+        "foot_l":      { "layer": "foot_l",   "crop": [565, 770, 725, 925], "anchor": [0.5, 0.3],  "offset": [-32, 86], "mul": 0.80 },
+        "foot_r":      { "layer": "foot_r",   "crop": [770, 770, 925, 925], "anchor": [0.5, 0.3],  "offset": [32, 86],  "mul": 0.80 }
+      }
+    }
+  ]
+}

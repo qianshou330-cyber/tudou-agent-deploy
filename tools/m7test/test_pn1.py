@@ -56,8 +56,9 @@ with sync_playwright() as p:
     pg.wait_for_timeout(150)
     pg.evaluate("() => { const h = document.getElementById('pnHistBtn'); h && h.click(); }")
     pg.wait_for_timeout(150)
+    exp_past = 'v' + json.loads((ROOT / 'patch_notes' / 'notes.json').read_text(encoding='utf-8'))['versions'][1]['ver']
     past_ver = pg.evaluate("() => document.querySelector('.pn-sub b') && document.querySelector('.pn-sub b').textContent")
-    R.check('切换往期公告展示 v1.0.1', past_ver == 'v1.0.1', past_ver)
+    R.check(f'切换往期公告展示 {exp_past}', past_ver == exp_past, {'got': past_ver, 'exp': exp_past})
     pg.keyboard.press('Escape')
     pg.wait_for_timeout(200)
     closed = pg.evaluate("() => !document.getElementById('pnOverlay') && localStorage.getItem('tudou_pn_seen') === window.__pn1.version")

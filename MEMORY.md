@@ -3,7 +3,7 @@
 > 新会话或上下文被压缩后，**先 `git pull`，再完整读完本文件和 [AGENTS.md](AGENTS.md)**，然后再动手。
 > 有新结论、踩到新坑、出了新版本、上线或回滚之后，**马上更新本文件**，提交并推送到 main。
 > 本文件公开：**不写**服务器地址、域名、密码、私钥、token、LB 密钥，也不写同机其他服务的名称。
-> 最后更新：2026-12-04 19:05 北京时间
+> 最后更新：2026-12-04 20:35 北京时间
 
 ## 1. 项目一句话
 - **是什么**：ALLIN 科技的 H5 生存射击游戏，手机竖屏为主，电脑也能玩。
@@ -24,6 +24,7 @@
 
 | 版本 | md5 | 状态 |
 |---|---|---|
+| **release_perf3**（v2.0.1 流畅版 = `release_v2_s3` + 自动 WebGL 10% 灰度放量/3s 自检/远程熔断 + p99/长帧遥测 + 实时帧率显示与 60/跟随屏幕开关 + 预解码 + 合并多余 rAF + swapPop/对象池/TANum 13 字形条/低血缓存/战中零写盘） | `860e04feb05658082c0306a3d96c2ac5` | **本机出品、待上线**（2026-12-04 20:32）。本机复测 **201/201 + 2,160 局平衡模拟全绿**、0 pageerror、0 静态 4xx/5xx（见 `docs/perf3_build/README.md`）。按 D29 待 23:00 后低峰或牵手同意后部署 |
 | ★ **release_v2_s3**（v2.0.0 = m6 + hotfix1 + 体检修复 + 零 emoji 手绘图标 + 不停机更新公告 + 冬季动态大厅 + 艺术字体系 + 商店改版 + 前期上手/节奏 + 6 件羁绊/20 原创道具 + 6 新原创规则角色/危险 0–5/辅助滑块/S3 榜） | `3b5fb0ef24cedd15d6485f719fb49f93` | **线上运行中**（2026-12-04 17:16 上线）。本机复测 **239 项 + 2,160 局平衡模拟全绿**、0 pageerror、正式域名冒烟 7/7（见 `docs/v2_build/README.md`） |
 | **release_hotfix1**（bugfix1 + 老内核 `roundRect` 补丁 + 渲染异常保护 + nginx `/__perf`） | `ccff99557e92e2fccd1f1438c3deaf03` | **线上回滚点**（`previous`，2026-12-04 15:47 先行上线验证，见 `docs/hotfix1_build/README.md`） |
 | m6（M1–M6 累积基线） | `fe2415186522b68a8b1df5bed60e32e0` | 已由 `release_v2_s3` 增量覆盖（保留作为 v2 补丁链基线） |
@@ -31,7 +32,7 @@
 
 可复现补丁链（中间目录不进仓库，见 `.gitignore` 与 `docs/v2_build/README.md`）：
 - M1 链：`titlefx2 (3f05d9cc…)` → `merged_v1 (d47c4c5f…)` → `bugfix1 (6faa2bd2…)` → `hotfix1 (ccff9955…)`（回滚点）。
-- v2/S3 链：`m6 (fe241518…)` → `m6_hf1 (bb424439…)` → `m7_audit (6830221c…)` → `icon1 (57ba5015…)` → `pn1 (c7df0c03…)` → `theme1 (4b0d76eb…)` → `ta1 (72715a9d…)` → `v1_1 (2548ecf0…)` → `m7a (4c22caba…)` → `m7b (f4b8403d…)` → **`release_v2_s3 (3b5fb0ef…)`**（线上）。
+- v2/S3 链：`m6 (fe241518…)` → `m6_hf1 (bb424439…)` → `m7_audit (6830221c…)` → `icon1 (57ba5015…)` → `pn1 (c7df0c03…)` → `theme1 (4b0d76eb…)` → `ta1 (72715a9d…)` → `v1_1 (2548ecf0…)` → `m7a (4c22caba…)` → `m7b (f4b8403d…)` → **`release_v2_s3 (3b5fb0ef…)`**（线上）→ **`release_perf3 (860e04fe…)`**（v2.0.1 待上线）。
 
 美术资源：子弹和弹壳切图在 `art_bullets_shells/final/`（整组 md5 `4813d505c17ccc8cf06fe18fb8c58a8f`）；手绘界面/道具/角色切图 54 枚（108 张 `@1x/@2x .webp`）在 `release_v2_s3/icons/` 与 `art/`。
 
@@ -172,11 +173,14 @@
 - `tools/m6test/`：`test_lbsrv_daily.py`（6 项 `/api/lb/daily` 3 次上限/防作弊/周榜隔离）、`test_m6.py`（11 项 M6 专项：每日挑战、图鉴与徽章、30 项成就页签、联机战术标记、`?m6=0`）。
 - `tools/icon1test/`：`no_emoji.py`（手机 390 + 电脑 1280 全界面 DOM + Canvas 零违规 emoji 守卫）。
 - `tools/m7test/`：`test_compat.py`（8 项老内核无 `roundRect` 兼容）、`test_audit.py`（9 项每日计分对齐/周榜隔离/50 局双 RNG 确定性/首屏 4G 体积）、`test_pn1.py`（10 项木牌三态公告与 `version.json` 轮询）、`test_theme1.py`（8 项冬季日期窗口/设置与远程开关/战斗零开销）、`test_ta_shop2.py`（7 项艺术字与商店改版/手机常驻三行属性/桌面 880px）、`test_m7a.py`（7 项前期缓坡/单人 2×/DPS 浮层）、`test_m7b.py`（5 项 8 标签 6 件质变与 20 原创道具图标）、`test_m8_s3.py`（8 项 15 角色规则/6 新立绘/危险 0–5/旧星迁移/辅助滑块/大嗓门 W15 性能）、`balance_sim_s3.py`（2,160 局 S3 平衡模拟）、`test_lbsrv_v2.py`（8 项 S3/危险 0–5/辅助禁榜/每日 `mutId` 计分）。
-- `tools/build_patchnotes.py`：由 `patch_notes/notes.json` 生成 `version.json` 并校验玩家可读文案格式。
-- `tools/perf_report.py`：解析本地或 SSH 只读拉取的 `potato_perf.log` 生成帧率汇总 Markdown。
+- `tools/perf3test/test_perf3.py`：v2.0.1 流畅版 16 项专项（自动 GL 分桶与远程熔断、p99/长帧遥测、实时帧率胶囊与双开关、预解码、swapPop/对象池、TANum 13 字形条、低血缓存、战中零写盘、`?perf3=0`、`perf_report.py` D27 单测）。
+- `tools/rig2_cut.py` 与 `tools/rig2test/check_parts.py`：RIG2 9 层部件设定表自动去白底/反白边/衣服去裸肚/统一缩放/512 图集打包与一致性自动质检；`rig2/potato-rig2.js` 为 9 层程序动画引擎。
+- `tools/build_patchnotes.py`：由 `patch_notes/notes.json` 生成 `version.json`（含 `glRollout`）并校验玩家可读文案格式。
+- `tools/perf_report.py`：解析本地或 SSH 只读拉取的 `potato_perf.log` 生成帧率汇总与 D27 WebGL 灰度放量判定报告。
 - 语法检查：`node tools/syntax_check.mjs <index.html>`。
 
 ## 10. 变更日志
+- 2026-12-04 20:32 北京时间：**v2.0.1 流畅版（`release_perf3`，md5 `860e04fe…`）本机出品全绿 + RIG2 美术关卡样张就绪**。① `tools/apply_perf3.py` 基于 `release_v2_s3` 产出 `release_perf3`（自动 WebGL 10% 灰度放量 + 3s 自检 + `version.json` `glRollout` 远程熔断、p99/长帧/刷新率/画质/角色/退回原因遥测、暂停与设置双开关、左下角无遮挡实时帧率胶囊、234 贴图开战预解码、合并 `ANIMFW` 心跳与 `cb1Loop` 多余 rAF、swap-and-pop + 对象池 + `TANum` 13 字形条 + 低血红晕缓存 + 战中核心存档零写盘 + D39 高刷自适应与 60fps 稳锁）；独立复测 **201/201 + 2,160 局平衡模拟全绿**、0 pageerror、0 静态 4xx/5xx（未上线，按 D29 待低峰 23:00 后或牵手同意）。② 按牵手批准的参考图方案产出美术关卡 4 组设定表（共享身体基准 + 全能土豆 + 独臂土豆 + 追击小怪），经 `tools/rig2_cut.py` + `tools/rig2test/check_parts.py` 全部 PASS（0.0% 白边，单角色 `@2x` 图集 27–48KB），并用 `rig2/potato-rig2.js` 渲染出 7 态连拍与手机 390/电脑 1280 实机比例预览待牵手验收。
 - 2026-12-04 18:38 北京时间：**修复线上帧率统计日志格式**（牵手批准）。`/etc/nginx/conf.d/potato-perf.conf` 恢复为 `log_format potato_perf '$time_iso8601 $args';`，`nginx -t` 通过后 reload；本机与正式域名 HTTPS 各发 1 条测试上报均 204 且已正确落日志；nginx / relay / lbsrv active，全部 25 个运行中服务 MainPID 前后一致。v2.1 方案（PERF3 60 帧 + RIG2 9 层部件角色 + CNY1 羊年新春/新春商店）正在与牵手逐项确认。
 - 2026-12-04 17:23 北京时间：**v2.0.0 冬季新赛季全量版（`release_v2_s3` + `lbsrv` S3）正式上线**。按牵手「7 份方案全部按推荐，好了自动部署」授权，基于 `release_m6` 依次建成可复现补丁链并上线至 `/srv/potato/releases/20261204-091615`（md5 `3b5fb0ef…`），`previous` 指向 `release_hotfix1`（`20261204-074727`，md5 `ccff9955…`，可一键回滚）；`lbsrv` 备份旧 SQLite 后升级至 `season: 3` 并自动迁移表结构。上线前本机复测 **239 项 + 2,160 局 S3 平衡模拟全绿**、0 pageerror；上线后 4 点 MD5 全一致、`/version.json` / `/__perf` 204 / `/api/lb/health`（`season: 3`）/ `/fonts/ta-num.woff2` 全部生效、同机业务服务 MainPID 未变、`healthz ok rooms=0`、正式域名 Playwright 冒烟 7/7 通过（0 pageerror、静态资源 0 个 4xx/5xx）。同步完成 `AGENTS.md`（P2-6）与 `docs/v2_build/README.md` 归档。
 - 2026-12-04 15:47 北京时间：**Stage 1 热修先行上线**。`release_hotfix1`（md5 `ccff9955…`：老内核 `roundRect` 兼容补丁 + 渲染异常保护）上线至 `/srv/potato/releases/20261204-074727`，同步在线上 nginx 增量启用 `/__perf`（204、无 IP 日志），同机业务服务 MainPID 未变。

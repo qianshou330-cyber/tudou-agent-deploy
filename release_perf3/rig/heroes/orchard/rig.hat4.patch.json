@@ -1,0 +1,60 @@
+{
+  "_note": "替换型：装备 hat4_orchard 时 ①bone \"hat\" 的 part 指向 \"hat4\"（倒扣花盆；枢轴 (214,92)、z72、父骨骼 face 不变）；②新增 bone \"hat4_leaf\"（parent hat，枢轴=叶柄根部 (214,34)，z73），程序可在待机/跑动时给它 ±6–10° 正弦轻摆（比帽子本身的 1–2° 滞后大一些）。卸下时移除 hat4_leaf。果农 body 头顶完整，无切口，不需要新 body。",
+  "equip": {
+    "swap_bone_part": {
+      "hat": "hat4"
+    },
+    "add_bones": [
+      {
+        "name": "hat4_leaf",
+        "parent": "hat",
+        "pivot": [
+          214.0,
+          34.0
+        ],
+        "part": "hat4_leaf"
+      }
+    ],
+    "points_override": {
+      "headTop": [
+        214.0,
+        20.5
+      ]
+    }
+  },
+  "parts": {
+    "hat4": {
+      "file": "hat4.webp",
+      "x": 138,
+      "y": 32,
+      "w": 148,
+      "h": 86,
+      "pivot": [
+        214.0,
+        92.0
+      ],
+      "z": 72
+    },
+    "hat4_leaf": {
+      "file": "hat4_leaf.webp",
+      "x": 194,
+      "y": 7,
+      "w": 42,
+      "h": 33,
+      "pivot": [
+        214.0,
+        34.0
+      ],
+      "z": 73
+    }
+  },
+  "bone_hat_pivot": [
+    214.0,
+    92.0
+  ],
+  "sway_hint": {
+    "bone": "hat4_leaf",
+    "amp_deg": 8,
+    "period_s": 1.6
+  }
+}

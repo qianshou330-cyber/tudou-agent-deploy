@@ -113,13 +113,16 @@ def render_md(data):
 
 def build_version_json(data):
     top = data['versions'][0]
-    return {
+    out = {
         'ver': top['ver'],
         'date': top['date'],
         'minVer': top.get('minVer'),
         'theme': data.get('theme', 'winter'),
         'headline': strip_tags(top['headline']),
     }
+    if 'glRollout' in data:
+        out['glRollout'] = data['glRollout']
+    return out
 
 
 def main():

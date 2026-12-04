@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
-"""[PERF1] M2 匿名帧率日志汇总工具。
+"""[PERF1/PERF3] 匿名帧率日志汇总与 WebGL 灰度放量判定工具。
 
 用法：
   1) 解析本地日志：python3 tools/perf_report.py --file /path/to/potato_perf.log [--out docs/perf_reports/report.md]
   2) 从服务器只读拉取（需 SECRETS=~/.tudou_secrets）：
      SECRETS=~/.tudou_secrets python3 tools/perf_report.py --ssh [--days 7] [--out docs/perf_reports/YYYY-MM-DD.md]
 
-规则：只输出汇总统计（不保存原始日志、不打印任何主机地址 / IP）。
+规则：只输出汇总统计（不保存原始日志、不打印任何主机地址 / IP）；自动忽略 v=fixcheck* 验证探针行。
 """
 import argparse, collections, datetime, os, pathlib, subprocess, sys, urllib.parse
 
-ALLOWED_KEYS = {'v', 'w', 'fa', 'f5', 'd', 'ne', 'c', 'm', 'sw', 'ua', 'gl'}
+ALLOWED_KEYS = {
+    'v', 'w', 'fa', 'f5', 'd', 'ne', 'c', 'm', 'sw', 'ua', 'gl',
+    # [PERF3] 新增可选遥测字段（向后兼容旧版日志）
+    'f9', 'lf', 'hz', 'qt', 'ch', 'gr', 'fc',
+}
 ALLOWED_UA = {'wechat', 'android', 'ios', 'desktop'}
 ALLOWED_SW = {'s', 'm', 'l'}
+ALLOWED_QT = {'h', 'm', 'l', ''}
 
 
 def bj_now():
@@ -20,7 +25,7 @@ def bj_now():
 
 
 def parse_lines(lines, since_iso=None):
-    rows, bad = [], 0
+    rows, bad, skipped_probe = [], 0, 0
     for raw in lines:
         s = raw.strip()
         if not s:
@@ -32,12 +37,17 @@ def parse_lines(lines, since_iso=None):
         if since_iso and ts < since_iso:
             continue
         q = urllib.parse.parse_qs(qs, keep_blank_values=False)
-        if not q or any(k not in ALLOWED_KEYS for k in q):
+        if not q:
+            bad += 1; continue
+        v_raw = q.get('v', [''])[0][:32]
+        if v_raw.startswith('fixcheck'):
+            skipped_probe += 1; continue
+        if any(k not in ALLOWED_KEYS for k in q):
             bad += 1; continue
         try:
             row = {
                 'ts': ts,
-                'v': q['v'][0][:32],
+                'v': v_raw,
                 'w': int(q['w'][0]),
                 'fa': int(q['fa'][0]),
                 'f5': int(q['f5'][0]),
@@ -48,15 +58,22 @@ def parse_lines(lines, since_iso=None):
                 'sw': q.get('sw', ['s'])[0],
                 'ua': q.get('ua', ['desktop'])[0],
                 'gl': int(q.get('gl', ['0'])[0]),
+                'f9': int(q.get('f9', ['0'])[0]),
+                'lf': int(q.get('lf', ['0'])[0]),
+                'hz': int(q.get('hz', ['60'])[0]),
+                'qt': q.get('qt', [''])[0][:4],
+                'ch': q.get('ch', [''])[0][:24],
+                'gr': q.get('gr', [''])[0][:32],
+                'fc': int(q.get('fc', ['0'])[0]),
             }
         except Exception:
             bad += 1; continue
-        if row['ua'] not in ALLOWED_UA or row['sw'] not in ALLOWED_SW:
+        if row['ua'] not in ALLOWED_UA or row['sw'] not in ALLOWED_SW or row['qt'] not in ALLOWED_QT:
             bad += 1; continue
         if not (0 <= row['fa'] <= 240 and 0 <= row['f5'] <= 2000 and 0 <= row['w'] <= 200):
             bad += 1; continue
         rows.append(row)
-    return rows, bad
+    return rows, bad, skipped_probe
 
 
 def pct(vals, p):
@@ -74,26 +91,31 @@ def group_stats(rows, key_fn):
     for k, arr in sorted(buckets.items(), key=lambda kv: (-len(kv[1]), str(kv[0]))):
         fps = [x['fa'] for x in arr]
         f5 = [x['f5'] for x in arr]
+        f9 = [x['f9'] for x in arr if x['f9'] > 0]
+        lf = [x['lf'] for x in arr]
         dpr = [x['d'] for x in arr]
         lt30 = sum(1 for x in fps if x < 30)
         ge50 = sum(1 for x in fps if x >= 50)
+        ge58 = sum(1 for x in fps if x >= 58)
         out.append({
             'key': k, 'n': len(arr),
             'fps_p10': pct(fps, 0.10), 'fps_p50': pct(fps, 0.50), 'fps_avg': round(sum(fps) / len(fps), 1),
-            'f5_p50': pct(f5, 0.50), 'f5_p90': pct(f5, 0.90),
+            'f5_p50': pct(f5, 0.50), 'f9_p50': pct(f9, 0.50) if f9 else 0,
+            'lf_avg': round(sum(lf) / len(lf), 1),
             'dpr_avg': round(sum(dpr) / len(dpr), 2),
             'lt30_pct': round(lt30 * 100 / len(arr), 1),
             'ge50_pct': round(ge50 * 100 / len(arr), 1),
+            'ge58_pct': round(ge58 * 100 / len(arr), 1),
         })
     return out
 
 
-def render_md(rows, bad, src_label):
+def render_md(rows, bad, skipped_probe, src_label):
     lines = [
         f'# 匿名帧率汇总报告（北京时间 {bj_now()}）',
         '',
         f'- 来源：{src_label}（不含 IP / Cookie / 原始日志）',
-        f'- 有效样本：**{len(rows)}** 条（忽略格式异常 {bad} 条）',
+        f'- 有效样本：**{len(rows)}** 条（忽略异常 {bad} 条，验证探针 {skipped_probe} 条）',
         '',
     ]
     if not rows:
@@ -101,16 +123,45 @@ def render_md(rows, bad, src_label):
         return '\n'.join(lines) + '\n'
 
     def add_tbl(title, key_title, stats):
+        if not stats:
+            return
         lines.append(f'## {title}')
-        lines.append(f'| {key_title} | 样本 | FPS P10 | FPS P50 | FPS 均 | P95帧耗时中位(ms) | 平均DPR | <30fps 占比 | ≥50fps 占比 |')
-        lines.append('|---|---:|---:|---:|---:|---:|---:|---:|---:|')
+        lines.append(f'| {key_title} | 样本 | FPS P10 | FPS P50 | FPS 均 | P95(ms) | P99(ms) | 长帧均(>33ms) | 均DPR | <30% | ≥58% |')
+        lines.append('|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|')
         for s in stats:
-            lines.append(f"| {s['key']} | {s['n']} | {s['fps_p10']} | {s['fps_p50']} | {s['fps_avg']} | {s['f5_p50']} | {s['dpr_avg']} | {s['lt30_pct']}% | {s['ge50_pct']}% |")
+            f9s = str(s['f9_p50']) if s['f9_p50'] else '-'
+            lines.append(f"| {s['key']} | {s['n']} | {s['fps_p10']} | {s['fps_p50']} | {s['fps_avg']} | {s['f5_p50']} | {f9s} | {s['lf_avg']} | {s['dpr_avg']} | {s['lt30_pct']}% | {s['ge58_pct']}% |")
         lines.append('')
 
+    # D27 WebGL 灰度放量判定摘要
+    gl0 = [r for r in rows if r['gl'] == 0]
+    gl1 = [r for r in rows if r['gl'] == 1]
+    gl2 = [r for r in rows if r['gl'] == 2]
+    gl_tried = len(gl1) + len(gl2)
+    fb_rate = round(len(gl2) * 100.0 / gl_tried, 2) if gl_tried else 0.0
+    avg_2d = round(sum(r['fa'] for r in gl0) / len(gl0), 1) if gl0 else 0.0
+    avg_gl = round(sum(r['fa'] for r in gl1) / len(gl1), 1) if gl1 else 0.0
+    lines.append('## WebGL 灰度放量判定（D27）')
+    lines.append(f'- 2D 组：{len(gl0)} 条（均帧 **{avg_2d}**） | GL 生效组：{len(gl1)} 条（均帧 **{avg_gl}**） | GL 退回 2D：{len(gl2)} 条（退回率 **{fb_rate}%**，门槛 <5%）')
+    if gl2:
+        reasons = collections.Counter(r['gr'] or 'unknown' for r in gl2)
+        lines.append('- 退回原因分布：' + '，'.join(f'`{k}`×{v}' for k, v in reasons.most_common(6)))
+    if gl_tried >= 10 and gl0:
+        ok = (avg_gl >= avg_2d) and (fb_rate < 5.0)
+        lines.append(f'- 放量建议：**{"可升一档" if ok else "暂缓/回退"}**（GL 均帧 {avg_gl} vs 2D {avg_2d}，退回率 {fb_rate}%）')
+    else:
+        lines.append('- 放量建议：样本尚不足（需 GL 组 ≥ 10 条后再判定）。')
+    lines.append('')
+
+    gl_lbl = {0: '2D', 1: 'WebGL', 2: 'GL回退2D'}
+    add_tbl('按渲染器（GL vs 2D）', '渲染器', group_stats(rows, lambda r: gl_lbl.get(r['gl'], str(r['gl']))))
     add_tbl('按版本与入口（UA 类）', '版本 / 入口', group_stats(rows, lambda r: f"{r['v']} / {r['ua']}"))
     add_tbl('按波次档', '波次', group_stats(rows, lambda r: 'W15+' if r['w'] >= 15 else ('W10-14' if r['w'] >= 10 else ('W5-9' if r['w'] >= 5 else 'W1-4'))))
-    add_tbl('按入口 × 波次 15+（D12 底线核对）', '入口', group_stats([r for r in rows if r['w'] >= 15], lambda r: r['ua']))
+    add_tbl('按入口 × 波次 15+（60fps 验收线）', '入口', group_stats([r for r in rows if r['w'] >= 15], lambda r: r['ua']))
+    add_tbl('按刷新率与画质档', 'Hz / 画质', group_stats(rows, lambda r: f"{r['hz']}Hz / {r['qt'] or '-'}"))
+    ch_rows = [r for r in rows if r['ch']]
+    if ch_rows:
+        add_tbl('按角色', '角色', group_stats(ch_rows, lambda r: r['ch']))
     add_tbl('按硬件粗档（CPU核 / 内存GB / 屏宽）', '硬件档', group_stats(rows, lambda r: f"c{r['c']}/m{r['m']}/{r['sw']}"))
     return '\n'.join(lines) + '\n'
 
@@ -164,13 +215,13 @@ def main():
         sec = os.environ.get('SECRETS', str(pathlib.Path.home() / '.tudou_secrets'))
         lines = fetch_ssh_lines(sec)
         src_label = f'<HOST>（最近 {a.days} 天）'
-    rows, bad = parse_lines(lines, since_iso=since_iso)
-    md = render_md(rows, bad, src_label)
+    rows, bad, skipped_probe = parse_lines(lines, since_iso=since_iso)
+    md = render_md(rows, bad, skipped_probe, src_label)
     if a.out:
         op = pathlib.Path(a.out)
         op.parent.mkdir(parents=True, exist_ok=True)
         op.write_text(md, encoding='utf-8')
-        print(f'已写入 {op}（有效 {len(rows)} 条，忽略 {bad} 条）')
+        print(f'已写入 {op}（有效 {len(rows)} 条，忽略异常 {bad} 条，探针 {skipped_probe} 条）')
     else:
         print(md)
 
