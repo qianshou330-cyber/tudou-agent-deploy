@@ -1,0 +1,108 @@
+{
+  "n": 6,
+  "n_fail": 0,
+  "items": [
+    {
+      "name": "健康检查含 currentSeason=2 且旧库迁移成功",
+      "pass": true,
+      "info": {
+        "ok": true,
+        "week": "2026-W49",
+        "runs": 5,
+        "season": 2
+      }
+    },
+    {
+      "name": "旧库 runs 自动补列 season/endless_wave 且老数据归入 S1",
+      "pass": true,
+      "info": {
+        "cols": [
+          "run_id",
+          "player_id",
+          "week_id",
+          "day_key",
+          "score",
+          "wave",
+          "kills",
+          "duration_sec",
+          "diff",
+          "human_count",
+          "mode",
+          "city_id",
+          "ended_ms",
+          "created_ms",
+          "season",
+          "endless_wave"
+        ],
+        "s1_rows": 5
+      }
+    },
+    {
+      "name": "S2 提交(sv=2, endlessWave=25, mutMult=1.25) 接受并记录 season=2",
+      "pass": true,
+      "info": {
+        "accepted": true,
+        "score": 57000,
+        "weekScore": 57000,
+        "remainingCap": 243000,
+        "week": "2026-W49",
+        "season": 2,
+        "maxEndlessWave": 25,
+        "credit": false
+      }
+    },
+    {
+      "name": "老客户端无 sv 字段提交完全兼容并默认归入 S1",
+      "pass": true,
+      "info": {
+        "accepted": true,
+        "score": 15000,
+        "weekScore": 40000,
+        "remainingCap": 260000,
+        "week": "2026-W49",
+        "season": 1,
+        "maxEndlessWave": 0,
+        "credit": false
+      }
+    },
+    {
+      "name": "防作弊保留：kill_cap 拦截异常击杀数",
+      "pass": true,
+      "info": {
+        "accepted": false,
+        "reason": "kill_cap"
+      }
+    },
+    {
+      "name": "S1 荣誉榜与 S2 新赛季榜严格隔离且返回 maxEndlessWave",
+      "pass": true,
+      "info": {
+        "b1_cities": [
+          "cn-bj-beijing"
+        ],
+        "b2_cities": [
+          "cn-sh-shanghai"
+        ],
+        "me2": {
+          "cityId": "cn-sh-shanghai",
+          "city": {
+            "id": "cn-sh-shanghai",
+            "name": "上海",
+            "prov": "上海",
+            "nation": "中国"
+          },
+          "contrib": 57000,
+          "personal": 57000,
+          "bestRun": 57000,
+          "maxEndlessWave": 25,
+          "personRank": 1,
+          "gap": 0,
+          "rank": 1,
+          "cityScore": 285000,
+          "gathering": false,
+          "credit": false
+        }
+      }
+    }
+  ]
+}

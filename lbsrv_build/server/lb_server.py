@@ -35,6 +35,8 @@ MAX_DAY = 30
 DIFF_MULT = {0: 1.0, 1: 1.2, 2: 1.45}
 SPAWN_MULT = {0: 1.0, 1: 1.22, 2: 1.38}
 COOP_MULT = {1: 1.0, 2: 0.9, 3: 0.82, 4: 0.75}
+CURRENT_SEASON = int(os.environ.get('LB_SEASON', '2'))
+MAX_MUT_MULT = 3.0
 
 _lock = threading.RLock()
 _mem = {'sub': [], 'newid': []}  # hashed only
@@ -139,7 +141,9 @@ def init_db():
       mode TEXT NOT NULL,
       city_id TEXT NOT NULL,
       ended_ms INTEGER NOT NULL,
-      created_ms INTEGER NOT NULL
+      created_ms INTEGER NOT NULL,
+      season INTEGER NOT NULL DEFAULT 1,
+      endless_wave INTEGER NOT NULL DEFAULT 0
     );
     CREATE INDEX IF NOT EXISTS idx_runs_player_week ON runs(player_id, week_id);
     CREATE INDEX IF NOT EXISTS idx_runs_week_city ON runs(week_id, city_id);
@@ -153,6 +157,13 @@ def init_db():
       PRIMARY KEY (week_id, city_id)
     );
     ''')
+    # Idempotent auto-migration for existing S1 databases (old rows default to season=1)
+    cols = {r[1] for r in con.execute('PRAGMA table_info(runs)').fetchall()}
+    if 'season' not in cols:
+        con.execute('ALTER TABLE runs ADD COLUMN season INTEGER NOT NULL DEFAULT 1')
+    if 'endless_wave' not in cols:
+        con.execute('ALTER TABLE runs ADD COLUMN endless_wave INTEGER NOT NULL DEFAULT 0')
+    con.execute('CREATE INDEX IF NOT EXISTS idx_runs_season_week ON runs(season, week_id, city_id)')
     con.commit()
     con.close()
 
@@ -165,10 +176,13 @@ def day_key(ts_ms):
     return dt.strftime('%Y-%m-%d')
 
 
-def recompute_score(wave, kills, cleared20, diff, human_count):
+def recompute_score(wave, kills, cleared20, diff, human_count, mut_mult=1.0, season=1):
     d = int(diff)
     h = max(1, min(4, int(human_count)))
     raw = (int(wave) * 1000 + int(kills) * 10 + (5000 if cleared20 else 0)) * DIFF_MULT.get(d, 1.0) * COOP_MULT.get(h, 1.0)
+    if int(season) >= 2 and int(wave) > 20:
+        mm = max(1.0, min(MAX_MUT_MULT, float(mut_mult or 1.0)))
+        raw *= mm
     return min(RUN_CAP, int(math.floor(raw)))
 
 
@@ -215,35 +229,44 @@ def daily_contrib(scores):
     return min(DAILY_CAP, int(total))
 
 
-def player_week_stats(con, player_id, week, ts, first_consent_ms, city_id=None):
-    rows = con.execute(
-        'SELECT day_key, score, run_id, ended_ms FROM runs WHERE player_id=? AND week_id=?',
-        (player_id, week)).fetchall()
+def player_week_stats(con, player_id, week, ts, first_consent_ms, city_id=None, season=None):
+    if season in (1, 2):
+        rows = con.execute(
+            'SELECT day_key, score, run_id, ended_ms, endless_wave FROM runs WHERE player_id=? AND week_id=? AND season=?',
+            (player_id, week, int(season))).fetchall()
+    else:
+        rows = con.execute(
+            'SELECT day_key, score, run_id, ended_ms, endless_wave FROM runs WHERE player_id=? AND week_id=?',
+            (player_id, week)).fetchall()
     by_day = {}
     best = 0
+    max_endless = 0
     for r in rows:
         by_day.setdefault(r['day_key'], []).append(r['score'])
         if r['score'] > best:
             best = r['score']
+        ew = int(r['endless_wave'] or 0)
+        if ew > max_endless:
+            max_endless = ew
     in_credit = first_consent_ms and (ts - first_consent_ms) < CREDIT_H * 3600 * 1000
     if in_credit:
         city_part = min(CREDIT_CAP, best) if best else 0
         daily = {k: daily_contrib(v) for k, v in by_day.items()}
         personal = min(WEEKLY_CAP, sum(daily.values()))
-        return {'contrib': city_part, 'personal': personal, 'best': best, 'credit': True, 'runs': len(rows)}
+        return {'contrib': city_part, 'personal': personal, 'best': best, 'credit': True, 'runs': len(rows), 'maxEndlessWave': max_endless}
     daily = {k: daily_contrib(v) for k, v in by_day.items()}
     personal = min(WEEKLY_CAP, sum(daily.values()))
-    return {'contrib': personal, 'personal': personal, 'best': best, 'credit': False, 'runs': len(rows)}
+    return {'contrib': personal, 'personal': personal, 'best': best, 'credit': False, 'runs': len(rows), 'maxEndlessWave': max_endless}
 
 
-def city_board(con, week, ts):
+def city_board(con, week, ts, season=None):
     # all runs this week
     players = con.execute('SELECT player_id, city_id, first_consent_ms, display_name, consent FROM players WHERE consent=1 AND city_id IS NOT NULL').fetchall()
     # also include players who have runs even if we need city from runs
     agg = {}
     people = {}
     for p in players:
-        st = player_week_stats(con, p['player_id'], week, ts, p['first_consent_ms'])
+        st = player_week_stats(con, p['player_id'], week, ts, p['first_consent_ms'], season=season)
         cid = p['city_id']
         if not cid:
             continue
@@ -255,11 +278,15 @@ def city_board(con, week, ts):
                 rec['top1'] = st['contrib']
             people.setdefault(cid, []).append({
                 'player_id': p['player_id'], 'name': p['display_name'] or '特工',
-                'score': st['personal'], 'contrib': st['contrib'], 'best': st['best']
+                'score': st['personal'], 'contrib': st['contrib'], 'best': st['best'],
+                'maxEndlessWave': st.get('maxEndlessWave', 0)
             })
-    # first-reach time: earliest created_ms when city score would equal current? approximate min ended of runs
+    # first-reach time
     for cid in agg:
-        row = con.execute('SELECT MIN(created_ms) AS m FROM runs WHERE week_id=? AND city_id=?', (week, cid)).fetchone()
+        if season in (1, 2):
+            row = con.execute('SELECT MIN(created_ms) AS m FROM runs WHERE week_id=? AND city_id=? AND season=?', (week, cid, int(season))).fetchone()
+        else:
+            row = con.execute('SELECT MIN(created_ms) AS m FROM runs WHERE week_id=? AND city_id=?', (week, cid)).fetchone()
         agg[cid]['reach_ms'] = row['m'] if row else 0
     listed, gathering = [], []
     for cid, rec in agg.items():
@@ -316,7 +343,7 @@ def handle_get(handler, path, qs, ts):
         con = db()
         n = con.execute('SELECT COUNT(*) c FROM runs').fetchone()['c']
         con.close()
-        return json_ok(handler, {'ok': True, 'week': week, 'runs': n})
+        return json_ok(handler, {'ok': True, 'week': week, 'runs': n, 'season': CURRENT_SEASON})
     if path.startswith('/api/lb/cities'):
         q = (qs.get('q') or [''])[0].strip()
         rows = _cities
@@ -360,13 +387,15 @@ def handle_get(handler, path, qs, ts):
         want_week = (qs.get('week') or [week])[0]
         pid = (qs.get('playerId') or [''])[0]
         tab = (qs.get('tab') or ['global'])[0]
+        season_q = (qs.get('season') or [''])[0].strip().lower()
+        season = 1 if season_q == '1' else (2 if season_q == '2' else None)
         con = db()
-        listed, gathering, people = city_board(con, want_week, ts)
+        listed, gathering, people = city_board(con, want_week, ts, season=season)
         me = None
         p = get_player(con, pid) if pid else None
         if p and p['city_id']:
             cid = p['city_id']
-            st = player_week_stats(con, pid, want_week, ts, p['first_consent_ms'])
+            st = player_week_stats(con, pid, want_week, ts, p['first_consent_ms'], season=season)
             # person rank
             plist = sorted(people.get(cid) or [], key=lambda x: (-x['contrib'], -x['best']))
             pr = next((i + 1 for i, x in enumerate(plist) if x['player_id'] == pid), None)
@@ -377,7 +406,8 @@ def handle_get(handler, path, qs, ts):
             me = {
                 'cityId': cid, 'city': _city_by_id.get(cid), 'contrib': st['contrib'],
                 'personal': st['personal'] if 'personal' in st else st['contrib'],
-                'bestRun': st['best'], 'personRank': pr, 'gap': gap,
+                'bestRun': st['best'], 'maxEndlessWave': st.get('maxEndlessWave', 0),
+                'personRank': pr, 'gap': gap,
                 'rank': city_row['rank'] if city_row and 'rank' in city_row else None,
                 'cityScore': city_row['score'] if city_row else 0,
                 'gathering': city_row is not None and 'rank' not in city_row,
@@ -385,10 +415,13 @@ def handle_get(handler, path, qs, ts):
             }
         hist = []
         if pid:
-            weeks = con.execute('SELECT DISTINCT week_id FROM runs WHERE player_id=? ORDER BY week_id DESC LIMIT 16', (pid,)).fetchall()
+            if season in (1, 2):
+                weeks = con.execute('SELECT DISTINCT week_id FROM runs WHERE player_id=? AND season=? ORDER BY week_id DESC LIMIT 16', (pid, season)).fetchall()
+            else:
+                weeks = con.execute('SELECT DISTINCT week_id FROM runs WHERE player_id=? ORDER BY week_id DESC LIMIT 16', (pid,)).fetchall()
             for w in weeks:
-                stw = player_week_stats(con, pid, w['week_id'], ts, p['first_consent_ms'] if p else 0)
-                hist.append({'week': w['week_id'], 'contrib': stw['contrib'], 'best': stw['best']})
+                stw = player_week_stats(con, pid, w['week_id'], ts, p['first_consent_ms'] if p else 0, season=season)
+                hist.append({'week': w['week_id'], 'contrib': stw['contrib'], 'best': stw['best'], 'maxEndlessWave': stw.get('maxEndlessWave', 0)})
         wends = week_id(ts)[2] if want_week == week else None
         if wends is None:
             # approximate
@@ -401,15 +434,17 @@ def handle_get(handler, path, qs, ts):
             dt = datetime.fromtimestamp(ts / 1000, tz=timezone(timedelta(hours=8)))
             prev = dt - timedelta(days=7)
             prev_w, _, _ = week_id(int(prev.timestamp() * 1000))
-            listed_p, _, people_p = city_board(con, prev_w, int(prev.timestamp() * 1000))
-            st_p = player_week_stats(con, pid, prev_w, int(prev.timestamp() * 1000), p['first_consent_ms'] if p else 0)
+            listed_p, _, people_p = city_board(con, prev_w, int(prev.timestamp() * 1000), season=season)
+            st_p = player_week_stats(con, pid, prev_w, int(prev.timestamp() * 1000), p['first_consent_ms'] if p else 0, season=season)
             crow = next((x for x in listed_p if x['id'] == me['cityId']), None)
             settle = {'week': prev_w, 'city': _city_by_id.get(me['cityId']), 'rank': crow['rank'] if crow else None,
-                      'cityScore': crow['score'] if crow else 0, 'contrib': st_p['contrib'], 'best': st_p['best']}
+                      'cityScore': crow['score'] if crow else 0, 'contrib': st_p['contrib'], 'best': st_p['best'],
+                      'maxEndlessWave': st_p.get('maxEndlessWave', 0)}
         con.close()
         # hide batch2 unless asked (frontend won't show; API still can compute later)
         return json_ok(handler, {
             'mock': False, 'week': want_week, 'endsAt': wends,
+            'season': season, 'currentSeason': CURRENT_SEASON,
             'global': listed, 'gathering': gathering,
             'people': people.get(me['cityId'], []) if me else [],
             'me': me, 'history': hist, 'settle': settle, 'tab': tab
@@ -510,19 +545,27 @@ def handle_post(handler, path, ts, ip_raw):
             ok, why = rate_ok(h_ip, h_pref, pid, is_new, ts)
             if not ok:
                 return json_ok(handler, {'accepted': False, 'reason': why}, 429)
-            score = recompute_score(wave, kills, cleared, diff, humans)
+            sv_raw = body.get('sv')
+            sv = 2 if (sv_raw is not None and int(sv_raw) >= 2) else 1
+            endless_wave = max(0, min(MAX_WAVE, int(body.get('endlessWave') or (wave if wave > 20 else 0))))
+            try:
+                mut_mult = float(body.get('mutMult') or 1.0)
+            except (TypeError, ValueError):
+                mut_mult = 1.0
+            score = recompute_score(wave, kills, cleared, diff, humans, mut_mult=mut_mult, season=sv)
             # ignore client score
             dk = day_key(ts)
             con.execute(
-                'INSERT INTO runs(run_id, player_id, week_id, day_key, score, wave, kills, duration_sec, diff, human_count, mode, city_id, ended_ms, created_ms) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                (rid, pid, week, dk, score, wave, kills, dur, diff, humans, mode, p['city_id'], int(body.get('endedAt') or ts), ts))
+                'INSERT INTO runs(run_id, player_id, week_id, day_key, score, wave, kills, duration_sec, diff, human_count, mode, city_id, ended_ms, created_ms, season, endless_wave) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                (rid, pid, week, dk, score, wave, kills, dur, diff, humans, mode, p['city_id'], int(body.get('endedAt') or ts), ts, sv, endless_wave))
             # lock city for the week on first valid submit
             con.execute('UPDATE players SET city_locked_week=?, updated_ms=? WHERE player_id=?', (week, ts, pid))
             con.commit()
-            st = player_week_stats(con, pid, week, ts, p['first_consent_ms'])
+            st = player_week_stats(con, pid, week, ts, p['first_consent_ms'], season=sv)
             return json_ok(handler, {
                 'accepted': True, 'score': score, 'weekScore': st['contrib'],
                 'remainingCap': max(0, WEEKLY_CAP - st['contrib']), 'week': week,
+                'season': sv, 'maxEndlessWave': st.get('maxEndlessWave', 0),
                 'credit': st.get('credit', False)
             })
         return json_ok(handler, {'error': 'not_found'}, 404)

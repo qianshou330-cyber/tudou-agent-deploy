@@ -1,0 +1,31 @@
+{
+ "base": "59b6401cbdb366f3ecbb401db958a301",
+ "index": "1513feef4e00e2f6f916fedeb1f0f7f2",
+ "stages": [
+  "lbfix1",
+  "vfx2fix",
+  "godotfx",
+  "animfw"
+ ],
+ "anim": "empty",
+ "params": {
+  "_说明": "GODOTFX 可调参数（apply_merge1.py 读取）。改完重跑：python3 tools/apply_merge1.py --out release_merge1 。烟色要重渲染图集（design/vfx_godot_explosion/godot_project/layer.gd 的 SM_SH/SM_BASE/SM_HI），尺寸改 worldMul 即可。见 gaps/merge1/README.md 第 4 节。",
+  "sheets_dir": "design/vfx_godot_explosion/sheets",
+  "file": "exp_godot_sheet",
+  "worldMul": 2.6,
+  "fadeFrom": 0.88,
+  "delayMs": 1200,
+  "lowDpr": 1.5
+ },
+ "merge1_src": {
+  "animfw.js": "d52adf356e57458930e6b6ab42dae49f",
+  "gfx1.js": "2c1083b0ecf91e3400ccda7a320e8c81",
+  "godotfx_params.json": "63ea517ac569118a670148860b534d52",
+  "stage_animfw.py": "db0655801fff83b030a8e47d142b6c5c",
+  "stage_godotfx.py": "0caec327b162ef9cc244a647c4bd9ea8",
+  "stage_lbfix1.py": "0444cbdcf1e3b44c3737427264811f7a",
+  "stage_vfx2fix.py": "a8aa1eefe1ccbe5fd7bf6036c2c84572",
+  "vfx2fix.frag.js": "f13fb8684baa7d0d6d82609814aa8503"
+ },
+ "script": "4b693f998b37d6f0c2fbd3637ba076dd"
+}

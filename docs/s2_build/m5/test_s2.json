@@ -1,0 +1,224 @@
+{
+ "name": "test_s2",
+ "time_bj": "2026-12-04 13:51:28",
+ "n": 14,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "B1 5 种波次编队与 8 种波次事件就绪",
+   "pass": true,
+   "info": {
+    "out": {
+     "ring": {
+      "ok": true,
+      "spawns": 14,
+      "teles": 1
+     },
+     "line": {
+      "ok": true,
+      "spawns": 6,
+      "teles": 2
+     },
+     "sniper_tri": {
+      "ok": true,
+      "spawns": 4,
+      "teles": 3
+     },
+     "phalanx": {
+      "ok": true,
+      "spawns": 6,
+      "teles": 4
+     },
+     "escort": {
+      "ok": true,
+      "spawns": 7,
+      "teles": 5
+     }
+    },
+    "total": 5,
+    "evCount": 8
+   }
+  },
+  {
+   "name": "B2 精英 6 词缀全覆盖 + 护盾吸收/免击退 + 分裂生 3 小怪",
+   "pass": true,
+   "info": {
+    "affCount": 6,
+    "seen": [
+     "frenzy",
+     "swift",
+     "split",
+     "shield",
+     "vortex",
+     "vamp"
+    ],
+    "shieldRem": 10,
+    "pre": {
+     "dmg": 0,
+     "noKb": true
+    },
+    "splitDelta": 3,
+    "affixedTotal": 40
+   }
+  },
+  {
+   "name": "s2_b1_b2: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "B3 武器进化(T4)：商店检视条显示进化按钮、成功进化加特林/龙息霰弹、每局上限 2 把",
+   "pass": true,
+   "info": {
+    "btn": "⚡ 进化→加特林 (60)",
+    "cap": {
+     "w0": {
+      "tier": 4,
+      "evo": "gatling",
+      "name": "加特林"
+     },
+     "w1": {
+      "tier": 4,
+      "evo": "dragon_breath",
+      "name": "龙息霰弹"
+     },
+     "evoCount": 2,
+     "has3rdBtn": false
+    },
+    "meta": {
+     "extraLen": 8,
+     "evosLen": 8
+    }
+   }
+  },
+  {
+   "name": "B3 机制道具与进化效果生效：燃烧区/折射/子雷/冰封/影刃/弹射/复仇/磁暴/狂战/火靴/稻草人保命",
+   "pass": true,
+   "info": {
+    "saved": true,
+    "hpAfterSave": 1,
+    "freeze": 1,
+    "burnZones": 3,
+    "bomblets": 4,
+    "itemProcs": {
+     "orbit_sat": 0,
+     "ricochet": 4,
+     "revenge_heart": 1,
+     "mag_coil": 1,
+     "lucky_coin": 0,
+     "berserk_mask": 1,
+     "flame_boots": 1,
+     "scarecrow": 1
+    },
+    "evoProcs": {
+     "gatling": 0,
+     "dragon_breath": 1,
+     "prism_laser": 1,
+     "cluster_rocket": 1,
+     "shadow_blade": 1,
+     "reaper_scythe": 0,
+     "drone_wrench": 0,
+     "frost_watch": 1
+    }
+   }
+  },
+  {
+   "name": "s2_b3: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "B4 Boss 三阶段(66%/33%)：依次触发二/三阶段、1s无敌、台词气泡与护卫召唤",
+   "pass": true,
+   "info": {
+    "p0": 1,
+    "p1": 2,
+    "inv1": 1,
+    "p2": 3,
+    "inv2": 1,
+    "phases": 2,
+    "bubbles": 2
+   }
+  },
+  {
+   "name": "B4 无尽模式第 21 波：弹 3 选 1 全局词条弹窗并生效积分倍率",
+   "pass": true,
+   "info": {
+    "choices": 3,
+    "state": {
+     "wave": 21,
+     "muts": [
+      "mut_tax"
+     ],
+     "mult": 1.15
+    }
+   }
+  },
+  {
+   "name": "B4 城市榜 S2 新赛季 / S1 荣誉榜切换栏请求参数正确",
+   "pass": true,
+   "info": {
+    "s_now": 1,
+    "urls": [
+     "http://127.0.0.1:8098/api/lb/run",
+     "http://127.0.0.1:8098/api/lb/profile?playerId=p_c37cf24c-8634-44f1-936c-4dbc71e68dd5",
+     "http://127.0.0.1:8098/api/lb/board?playerId=p_c37cf24c-8634-44f1-936c-4dbc71e68dd5&tab=near&season=2",
+     "http://127.0.0.1:8098/api/lb/board?playerId=p_c37cf24c-8634-44f1-936c-4dbc71e68dd5&tab=near&season=1"
+    ]
+   }
+  },
+  {
+   "name": "s2_b4: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "B2 联机快照可选词缀字段：新客机收到第 7 项词缀数组且无报错",
+   "pass": true,
+   "info": {
+    "entry": [
+     7777,
+     "bruiser",
+     60,
+     0,
+     28,
+     1,
+     [
+      "swift",
+      "shield"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "s2_coop: 两端 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "?s2=0 主开关：S2 全部关闭且道具被隔离",
+   "pass": true,
+   "info": {
+    "on": false,
+    "bv": "s2-20261204",
+    "hasOrbit": true
+   }
+  },
+  {
+   "name": "s2_off: 0 pageerror",
+   "pass": true,
+   "info": null
+  }
+ ],
+ "errors": {
+  "s2_b1_b2": [],
+  "s2_b3": [],
+  "s2_b4": [],
+  "s2_coop_h": [],
+  "s2_coop_g": [],
+  "s2_off": []
+ },
+ "extra": {},
+ "sec": 38.2
+}
