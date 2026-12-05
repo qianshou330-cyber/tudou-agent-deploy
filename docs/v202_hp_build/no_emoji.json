@@ -1,0 +1,32 @@
+{
+ "name": "no_emoji",
+ "time_bj": "2026-12-05 15:12:42",
+ "n": 4,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "m390: 全界面 DOM + Canvas 白名单外 emoji 为 0",
+   "pass": true,
+   "info": {}
+  },
+  {
+   "name": "m390: 全程 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "d1280: 全界面 DOM + Canvas 白名单外 emoji 为 0",
+   "pass": true,
+   "info": {}
+  },
+  {
+   "name": "d1280: 全程 0 pageerror",
+   "pass": true,
+   "info": []
+  }
+ ],
+ "errors": {},
+ "extra": {},
+ "sec": 27.4
+}

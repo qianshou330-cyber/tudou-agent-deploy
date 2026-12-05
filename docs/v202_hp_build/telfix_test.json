@@ -1,0 +1,152 @@
+{
+ "name": "telfix_test",
+ "time_bj": "2026-12-05 15:11:14",
+ "n": 6,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "TELFIX-1 ?telfix=0 完整复现巨型粉色圆盘（射程外 aiTimer 负漂 + w>50 + 巨面积 #f472b6 实心圆）",
+   "pass": true,
+   "info": {
+    "drift": {
+     "on": false,
+     "dist": 460,
+     "aiTimerAfter450ms": -0.40010000000000046
+    },
+    "w_before": 75.43,
+    "px_before": {
+     "w": 390,
+     "h": 844,
+     "exactPink": 9687,
+     "nearPink": 54658,
+     "total": 329160
+    }
+   }
+  },
+  {
+   "name": "TELFIX-2 默认开启：四类怪射程外久留 aiTimer 稳停 0 绝不负漂、无假预警、零粉色大圆盘",
+   "pass": true,
+   "info": {
+    "t2": {
+     "on": true,
+     "timers": [
+      {
+       "kind": "spitter",
+       "dist": 460,
+       "t": 0,
+       "w": 0
+      },
+      {
+       "kind": "sniper",
+       "dist": 600,
+       "t": 0,
+       "w": 0
+      },
+      {
+       "kind": "inferno",
+       "dist": 482,
+       "t": 0,
+       "w": 0
+      },
+      {
+       "kind": "ghost",
+       "dist": 470,
+       "t": 0,
+       "w": 0
+      }
+     ]
+    },
+    "px_out": {
+     "w": 390,
+     "h": 844,
+     "exactPink": 0,
+     "nearPink": 0,
+     "total": 329160
+    }
+   }
+  },
+  {
+   "name": "TELFIX-3 射程外零假预警 & 射程内正常 5~8px 柔和蓄力珠（已生成修前/修后并排对照图）",
+   "pass": true,
+   "info": {
+    "t3": {
+     "wFar": 0,
+     "wNear": 0.6571428571428571
+    },
+    "px_after": {
+     "w": 390,
+     "h": 844,
+     "exactPink": 0,
+     "nearPink": 21,
+     "total": 329160
+    },
+    "pair_kb": 138.1
+   }
+  },
+  {
+   "name": "TELFIX-4 极值防御：强注 aiTimer=-999 / _auTel=75.3 仍强钳 w=1、触发封顶计数、不炸屏",
+   "pass": true,
+   "info": {
+    "t4": {
+     "wDirect": 1,
+     "clampedDelta": 2
+    },
+    "px_extreme": {
+     "w": 390,
+     "h": 844,
+     "exactPink": 0,
+     "nearPink": 2,
+     "total": 329160
+    }
+   }
+  },
+  {
+   "name": "TELFIX-5 四类怪射程过滤 + 冰冻/死亡早退 + 负值封顶 + 联机队友兼容全通过",
+   "pass": true,
+   "info": {
+    "spitterFar": 0,
+    "spitterNear": 0.7142857142857143,
+    "spitterNeg": 1,
+    "sniperFar": 0,
+    "sniperNear": 0.6363636363636364,
+    "sniperNeg": 1,
+    "infernoFar": 0,
+    "infernoNear": 0.6666666666666667,
+    "ghostTooNear": 0,
+    "ghostTooFar": 0,
+    "ghostMid": 0.7142857142857143,
+    "healerNeg": 1,
+    "bossNeg": 1,
+    "frozenZero": 0,
+    "deadZero": 0,
+    "coopAllyNear": 0.6571428571428571,
+    "coopDeadAlly": 0
+   }
+  },
+  {
+   "name": "TELFIX-6 version.json & PN1 公告匹配 + 手机390/电脑1280 全程 0 pageerror / 0 静态 4xx/5xx",
+   "pass": true,
+   "info": {
+    "vj": {
+     "ver": "2.0.2",
+     "date": "2026-12-05",
+     "minVer": null,
+     "theme": "winter",
+     "headline": "电脑团战更丝滑，打击感升级，修好大粉盘！",
+     "glRollout": 0.1
+    },
+    "pn": {
+     "ver": "2.0.2",
+     "hasExpect": true,
+     "has202": true
+    },
+    "errs": [],
+    "bad_reqs": []
+   }
+  }
+ ],
+ "errors": {},
+ "extra": {},
+ "sec": 20.3
+}

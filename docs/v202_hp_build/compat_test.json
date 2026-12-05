@@ -1,0 +1,99 @@
+{
+ "name": "compat_test",
+ "time_bj": "2026-12-05 15:15:19",
+ "n": 8,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "m390: 无 roundRect 时 polyfill 生效",
+   "pass": true,
+   "info": {
+    "on": true,
+    "polyfilled": true,
+    "renderErrs": 0,
+    "consecErrs": 0,
+    "lastErr": "",
+    "prompted": false,
+    "sentBeacon": false,
+    "runRender": null
+   }
+  },
+  {
+   "name": "m390: 老内核打满 3 波战场画面非空",
+   "pass": true,
+   "info": {
+    "ok": true,
+    "nonBlack": 4096,
+    "colors": 158,
+    "w": 585,
+    "h": 1266
+   }
+  },
+  {
+   "name": "m390: 老内核 3 波+商店 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "d1280: 无 roundRect 时 polyfill 生效",
+   "pass": true,
+   "info": {
+    "on": true,
+    "polyfilled": true,
+    "renderErrs": 0,
+    "consecErrs": 0,
+    "lastErr": "",
+    "prompted": false,
+    "sentBeacon": false,
+    "runRender": null
+   }
+  },
+  {
+   "name": "d1280: 老内核打满 3 波战场画面非空",
+   "pass": true,
+   "info": {
+    "ok": true,
+    "nonBlack": 4096,
+    "colors": 150,
+    "w": 1280,
+    "h": 800
+   }
+  },
+  {
+   "name": "d1280: 老内核 3 波+商店 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "主循环 render 连续出错 30 次不抛未捕获异常且弹出刷新提示",
+   "pass": true,
+   "info": {
+    "called": 31,
+    "renderErrs": 31,
+    "consecErrs": 31,
+    "prompted": true,
+    "hasBar": true
+   }
+  },
+  {
+   "name": "?compat1=0 关闭 polyfill（roundRect 仍为 undefined）",
+   "pass": true,
+   "info": {
+    "c": {
+     "on": false,
+     "polyfilled": false,
+     "renderErrs": 0,
+     "consecErrs": 0,
+     "lastErr": "",
+     "prompted": false,
+     "sentBeacon": false
+    },
+    "hasRR": "undefined"
+   }
+  }
+ ],
+ "errors": {},
+ "extra": {},
+ "sec": 30.9
+}

@@ -1,0 +1,163 @@
+{
+ "name": "test_gfx2",
+ "time_bj": "2026-12-05 15:09:48",
+ "n": 15,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "Q2 自动画质：初始 high，模拟连续 >30ms×3s 自动降档至 low",
+   "pass": true,
+   "info": {
+    "init": {
+     "mode": "auto",
+     "tier": "high",
+     "bv": "v2-s3-20261204"
+    },
+    "downgrade": {
+     "tier": "low",
+     "downgrades": 1,
+     "changes": [
+      [
+       "low",
+       36
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "name": "Q2 手动锁档：#pauseQualBtn 切换至锁定中且刷新持久化",
+   "pass": true,
+   "info": {
+    "btn0": "画质：自动(低)",
+    "btn_med": "画质：锁定中",
+    "ls": "med",
+    "pers": {
+     "mode": "med",
+     "tier": "med"
+    }
+   }
+  },
+  {
+   "name": "q2_tiers: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "ENEMYANIM(2D): 清单与序列帧加载成功且绘制/死亡动画生效",
+   "pass": true,
+   "info": {
+    "ready": true,
+    "loaded": 10,
+    "draws2d": 1925,
+    "drawsGl": 0,
+    "deaths": 1,
+    "fallbacks": 121,
+    "errors": []
+   }
+  },
+  {
+   "name": "A3 4场景地表差异烘焙 + 半分辨率 2D 光照(high)生效",
+   "pass": true,
+   "info": {
+    "groundBaked": 4,
+    "lightFrames": 243,
+    "lightsLast": 7
+   }
+  },
+  {
+   "name": "A4 打击感二期：方向受击位移、碎裂块、精英慢动作触发",
+   "pass": true,
+   "info": {
+    "dirHits": 29,
+    "shardsSpawned": 6,
+    "slowMos": 1,
+    "vibs": 7
+   }
+  },
+  {
+   "name": "A5 HUD2：屏外指示箭头、Boss 66%/33% 刻度、最后 5s 脉冲触发",
+   "pass": true,
+   "info": {
+    "arrowsLast": 5,
+    "phaseTicksDrawn": 63,
+    "pulses": 4
+   }
+  },
+  {
+   "name": "A4 触觉震动按钮：#pauseVibBtn 切换并持久化 tudou_vib_v1",
+   "pass": true,
+   "info": {
+    "vb0": "震动：已开启",
+    "vb1": "震动：已关闭",
+    "ls": "0"
+   }
+  },
+  {
+   "name": "m4_2d_d1280: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "低档/分开关(?q=low&eanim=0&light2=0): 序列帧与光照正确跳过",
+   "pass": true,
+   "info": {
+    "tier": "low",
+    "eOn": false,
+    "draws2d": 0,
+    "lightFrames": 0
+   }
+  },
+  {
+   "name": "m4_low_off: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "M4 + PixiJS WebGL(?gl=1&q=high): 怪物序列帧上 GL + ADD 发光/Bloom + DC <= 20",
+   "pass": true,
+   "info": {
+    "glActive": true,
+    "dc": 2,
+    "maxDc": 2,
+    "drawsGl": 777,
+    "addLast": 14,
+    "blooms": 4,
+    "light2dFrames": 0,
+    "light2dDeltaDuringGl": 0
+   }
+  },
+  {
+   "name": "m4_gl_w15: 0 pageerror",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "?gfxm4=0 主开关：M4 全部特性关闭且无报错",
+   "pass": true,
+   "info": {
+    "on": false,
+    "eOn": false,
+    "fOn": false,
+    "hOn": false,
+    "gnd": 0,
+    "lf": 0
+   }
+  },
+  {
+   "name": "gfxm4_off: 0 pageerror",
+   "pass": true,
+   "info": null
+  }
+ ],
+ "errors": {
+  "q2_tiers": [],
+  "m4_2d_d1280": [],
+  "m4_low_off": [],
+  "m4_gl_w15": [],
+  "gfxm4_off": []
+ },
+ "extra": {},
+ "sec": 112.8
+}

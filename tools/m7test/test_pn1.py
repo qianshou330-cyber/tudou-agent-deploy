@@ -56,9 +56,12 @@ with sync_playwright() as p:
     pg.wait_for_timeout(150)
     pg.evaluate("() => { const h = document.getElementById('pnHistBtn'); h && h.click(); }")
     pg.wait_for_timeout(150)
-    exp_past = 'v' + json.loads((ROOT / 'patch_notes' / 'notes.json').read_text(encoding='utf-8'))['versions'][1]['ver']
+    _vers = [v['ver'] for v in json.loads((ROOT / 'patch_notes' / 'notes.json').read_text(encoding='utf-8'))['versions']]
+    _cur_ver = pg.evaluate("() => window.__pn1 && window.__pn1.version")
+    _idx = _vers.index(_cur_ver) if _cur_ver in _vers else 0
+    exp_past = 'v' + _vers[min(_idx + 1, len(_vers) - 1)]
     past_ver = pg.evaluate("() => document.querySelector('.pn-sub b') && document.querySelector('.pn-sub b').textContent")
-    R.check(f'切换往期公告展示 {exp_past}', past_ver == exp_past, {'got': past_ver, 'exp': exp_past})
+    R.check(f'切换往期公告展示 {exp_past}', past_ver == exp_past, {'got': past_ver, 'exp': exp_past, 'cur': _cur_ver})
     pg.keyboard.press('Escape')
     pg.wait_for_timeout(200)
     closed = pg.evaluate("() => !document.getElementById('pnOverlay') && localStorage.getItem('tudou_pn_seen') === window.__pn1.version")

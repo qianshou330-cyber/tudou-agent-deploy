@@ -1,0 +1,105 @@
+{
+  "before_center": {
+    "avg": 62.04,
+    "p50": 59.7,
+    "p95": 92.8,
+    "fps": 16.1,
+    "cv": "1920x1080",
+    "hpSt": {
+      "on": false,
+      "hits": 0,
+      "crits": 0,
+      "killStops": 0,
+      "killStopsSkipped": 0,
+      "whiteBaked": 0,
+      "white2dDraws": 0,
+      "whiteGlDraws": 0,
+      "tintedFallbacks": 1349,
+      "glShellSkipped": 0,
+      "sparksDrawn": 0,
+      "pcGlForced": false,
+      "glPref": "auto"
+    }
+  },
+  "before_edge": {
+    "avg": 24.73,
+    "p50": 24.1,
+    "p95": 29.4,
+    "fps": 40.4,
+    "cv": "1920x1080",
+    "hpSt": {
+      "on": false,
+      "hits": 0,
+      "crits": 0,
+      "killStops": 0,
+      "killStopsSkipped": 0,
+      "whiteBaked": 0,
+      "white2dDraws": 0,
+      "whiteGlDraws": 0,
+      "tintedFallbacks": 1351,
+      "glShellSkipped": 0,
+      "sparksDrawn": 0,
+      "pcGlForced": false,
+      "glPref": "auto"
+    }
+  },
+  "before_freeze": {
+    "total": 60,
+    "frozen": 13,
+    "frozenPct": 21.7,
+    "hitfxStops": 8,
+    "maxGap": 69.2
+  },
+  "after_center": {
+    "avg": 48.69,
+    "p50": 43.2,
+    "p95": 86.7,
+    "fps": 20.5,
+    "cv": "1555x874",
+    "hpSt": {
+      "on": true,
+      "hits": 1,
+      "crits": 0,
+      "killStops": 0,
+      "killStopsSkipped": 0,
+      "whiteBaked": 10,
+      "white2dDraws": 604,
+      "whiteGlDraws": 0,
+      "tintedFallbacks": 0,
+      "glShellSkipped": 0,
+      "sparksDrawn": 1,
+      "pcGlForced": false,
+      "glPref": "auto"
+    }
+  },
+  "after_edge": {
+    "avg": 24.23,
+    "p50": 22.4,
+    "p95": 34.4,
+    "fps": 41.3,
+    "cv": "1555x874",
+    "hpSt": {
+      "on": true,
+      "hits": 1,
+      "crits": 0,
+      "killStops": 0,
+      "killStopsSkipped": 0,
+      "whiteBaked": 10,
+      "white2dDraws": 604,
+      "whiteGlDraws": 0,
+      "tintedFallbacks": 0,
+      "glShellSkipped": 0,
+      "sparksDrawn": 1,
+      "pcGlForced": false,
+      "glPref": "auto"
+    }
+  },
+  "after_freeze": {
+    "total": 74,
+    "frozen": 0,
+    "frozenPct": 0,
+    "hitfxStops": 0,
+    "maxGap": 53.9
+  },
+  "center_drop_pct": 21.5
+}

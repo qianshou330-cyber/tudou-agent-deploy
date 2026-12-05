@@ -33,6 +33,7 @@ docs/v2_build/**/*.png
 docs/perf3_build/**/*.png
 docs/v201_build/**/*.png
 docs/v202_build/**/*.png
+docs/v202_hp_build/**/*.png
 docs/rig2_build/**/*.png
 docs/cny1_build/**/*.png
 docs/v21_build/**/*.png

@@ -3,11 +3,11 @@
 > 新会话或上下文被压缩后，**先 `git pull`，再完整读完本文件和 [AGENTS.md](AGENTS.md)**，然后再动手。
 > 有新结论、踩到新坑、出了新版本、上线或回滚之后，**马上更新本文件**，提交并推送到 main。
 > 本文件公开：**不写**服务器地址、域名、密码、私钥、token、LB 密钥，也不写同机其他服务的名称。
-> 最后更新：2026-12-05 12:48 北京时间
+> 最后更新：2026-12-05 15:22 北京时间
 
 ## 1. 项目一句话
 - **是什么**：ALLIN 科技的 H5 生存射击游戏，手机竖屏为主，电脑也能玩。
-- **结构**：主入口 `index.html`（经首屏拆分后约 1.62MB，原 3.9MB；大资源外置至 `assets_ext/`），外加 `version.json`、手绘图标 `icons/`、数值字库 `fonts/ta-num.woff2`、冬季主题 `theme/`、RIG2 9 层部件 `rig2/`、2027 新春模块 `cny/`、动画、音效、特效等静态资源。
+- **结构**：主入口 `index.html`（经首屏拆分后约 1.62MB，原 3.9MB；大资源外置至 `assets_ext/`），外加 `version.json`、手绘图标 `icons/`、数值字库 `fonts/ta-num.woff2`、冬季主题 `theme/`、RIG2 9 层部件 `rig2/`、2027 新春模块 `cny/`、PC 流畅度与命中动画模块 `hitperf/`、动画、音效、特效等静态资源。
 - **联机**：最多 4 人。**房主浏览器做权威模拟，服务器只转发 WebSocket**（Node 中继 `potato-relay`，nginx 反代 `/ws`、`/region`）。
 - **排行榜**：城市榜后端 `lbsrv_build/server/lb_server.py`（`tudou-lbsrv`，SQLite，默认 `CURRENT_SEASON=3`，按 `season` + `danger` + `week_id` 分榜，另有独立 `daily_runs` 每日挑战表；本地仓库已预备 D38 头像框/称号白名单列迁移，线上暂保持 S3 未更新）。
 - **用户**：牵手。只有牵手能批准上线、确定范围和文案。
@@ -17,8 +17,8 @@
 | 项 | 值 |
 |---|---|
 | ★ 线上 | `release_v201`（**v2.0.1 流畅版 + WebGL 敌弹置顶**：`release_perf3` + `[EBTOP]`），md5 `e7ad7050f1f057a65b4f0cf21e95d698`（服务器上 `current` → `releases/20261204-150103`）；`lbsrv` 保持 S3（`season: 3` + 每日挑战 + 危险 0–5） |
-| 热修待批 | **`release_v202`**（**v2.0.2 热修**：`release_v201` + `[TELFIX]` 远程怪蓄力预警异常膨胀修复），md5 **`f3034b27aa759b59a38ec1a01b972446`**（`index.html` gzip **550.2 KB**，`theme=winter`）。本机复测 **130/130 全绿（含双向联机 20/20、修前/修后实机对照图已人工核验）**，**严守 D29 未部署** |
-| 候选待批 | **`release_v210`**（**v2.1.0 最新候选**：`release_cny1` + `[TELFIX]`，含 RIG2 9 层贴身部件 15 特工+商人+16 道具穿戴+P1-①/②/③ + 2027 羊年两段新春主题+纯免费新春商店+D38 头像框/称号+纯视觉武器外观+P1-④ 配色守卫+远程怪蓄力修复），md5 **`854af5111e66b64fd448b39d6af0fb54`**（`index.html` gzip **554.8 KB**，`theme=cny`）。本机新鲜实测 **178/178（累计 254/254 + 21/21 部件质检 + 2,160 局平衡模拟）全绿**，**严守 D29 未部署、未动线上 `lbsrv`** |
+| ★ 热修待批（最新） | **`release_v202_hp`**（**v2.0.2 热修完整版**：`release_v202` + `[HITPERF]` PC 地图中央提速 + 取消普通暴击硬顿帧/精英 24ms 轻顿帧 + 怪物命中动画重塑 + 真显卡 PC 默认开 WebGL &「高速渲染」开关，含 `[TELFIX]` 大粉盘修复），md5 **`6a20702c8f9fec4d6669bbcd3668a7a7`**（`index.html` gzip **552.4 KB**，4G 首屏 `3.51s`，`theme=winter`）。本机新鲜实测 **199/199 + 2,160 局平衡模拟全绿（含对比线上 `v2.0.1` 双向联机 20/20、3×4 受击连拍图已人工核验）**，**严守 D29 未部署** |
+| 候选待批 | **`release_v210`**（**v2.1.0 新春候选**：`release_cny1` + `[TELFIX]`，含 RIG2 9 层贴身部件 15 特工+商人+16 道具穿戴+P1-①/②/③ + 2027 羊年两段新春主题+纯免费新春商店+D38 头像框/称号+纯视觉武器外观+P1-④ 配色守卫+远程怪蓄力修复；待 v2.0.2 热修验收后再叠加 `[HITPERF]`），md5 **`854af5111e66b64fd448b39d6af0fb54`**（`index.html` gzip **554.8 KB**，`theme=cny`）。本机新鲜实测 **178/178（累计 254/254 + 21/21 部件质检 + 2,160 局平衡模拟）全绿**，**严守 D29 未部署、未动线上 `lbsrv`** |
 | 回滚目标 | `release_v2_s3`（v2.0.0 冬季新赛季全量版），md5 `3b5fb0ef24cedd15d6485f719fb49f93`（服务器上 `previous` → `releases/20261204-091615`） |
 | 最近一次上线验证 | 2026-12-04 23:06 北京时间（D29 23:00 低峰 `rooms=0`）：4 点 MD5 一致（本地 / 服务器 `current/index.html` / `.md5` / 直连 `<HOST>` HTTP / 直连 `<HOST>` HTTPS 均为 `e7ad7050…`；公开域名除 CF beacon 行外 0 差异）；`/version.json` 返回 `ver: "2.0.1", theme: "winter", glRollout: 0.1`；`/__perf` 返回 `204`；`/api/lb/health` 返回 `ok: true, season: 3`；全部 25 个运行中系统服务（含同机业务服务）MainPID 部署前后完全不变（diff=0）；`healthz ok rooms=0`；正式域名 Playwright 冒烟 6/6 通过（手机 390 + 电脑 1280、v2.0.1 公告自动弹出、FPS 胶囊生效、0 pageerror、静态资源 0 个 4xx/5xx） |
 
@@ -26,8 +26,9 @@
 
 | 版本 | md5 | 状态 |
 |---|---|---|
-| **release_v210**（**v2.1.0 最新候选** = `release_cny1` + `[TELFIX]` 远程怪蓄力预警根因修复） | `854af5111e66b64fd448b39d6af0fb54` | **本机出品待批（D29 未部署）**。本机新鲜实测 **178/178（累计 254/254 + 21/21 部件质检 + 2,160 局平衡模拟）全绿**、对比线上 `release_v201` 双向联机 20/20 全绿、0 pageerror（见 `docs/v21_build/README.md`） |
-| **release_v202**（**v2.0.2 热修候选** = `release_v201` + `[TELFIX]` 远程怪蓄力预警根因修复，冬季主题） | `f3034b27aa759b59a38ec1a01b972446` | **本机出品待批（D29 未部署）**。本机全量复测 **130/130 全绿**（含 `test_telfix` 6/6 修前/修后对照 + 对比线上 `release_v201` 双向联机 20/20）、0 pageerror（见 `docs/v202_build/README.md`） |
+| **release_v202_hp**（**v2.0.2 热修完整版** = `release_v202` + `[HITPERF]` PC 流畅度与怪物受击动画重塑，冬季主题） | `6a20702c8f9fec4d6669bbcd3668a7a7` | **本机出品待批（D29 未部署）**。本机全量复测 **199/199 + 2,160 局平衡模拟全绿**（密集冻结帧 21.7%→0%、PC 1080p 2D 地图中央 -21.5%、预烘焙纯白剪影 0 离屏回退、真显卡 PC 默认开 GL 零黑屏、对比线上 `release_v201` 双向联机 20/20、0 pageerror，见 `docs/v202_hp_build/README.md`） |
+| **release_v210**（**v2.1.0 新春候选** = `release_cny1` + `[TELFIX]` 远程怪蓄力预警根因修复） | `854af5111e66b64fd448b39d6af0fb54` | **本机出品待批（D29 未部署）**。本机新鲜实测 **178/178（累计 254/254 + 21/21 部件质检 + 2,160 局平衡模拟）全绿**、对比线上 `release_v201` 双向联机 20/20 全绿、0 pageerror（见 `docs/v21_build/README.md`） |
+| **release_v202**（v2.0.2 `[TELFIX]` 前置基线 = `release_v201` + 远程怪蓄力预警修复，冬季主题） | `f3034b27aa759b59a38ec1a01b972446` | 已由 `release_v202_hp` 增量覆盖（保留作为 `apply_hitperf.py` 基线，冻结，130/130 PASS，见 `docs/v202_build/README.md`） |
 | **release_cny1**（v2.1.0 前置基线 = `release_rig2` + `[CNY1]`） | `fba147de4e681e4398bcf9862783d8b6` | 已由 `release_v210` 增量覆盖（保留作为 `apply_telfix.py` 基线，冻结） |
 | ★ **release_v201**（v2.0.1 流畅版 + WebGL 敌弹置顶 = `release_perf3` + `[EBTOP]` 顶层 2D 敌弹补画与 `eb.ek` 字段修复） | `e7ad7050f1f057a65b4f0cf21e95d698` | **线上运行中**（2026-12-04 23:01 上线，冻结）。本机复测 **208/208 + 2,160 局平衡模拟全绿**、0 pageerror、正式域名冒烟 6/6（见 `docs/v201_build/README.md`） |
 | **release_perf3**（v2.0.1 PERF3 中间基线 = `release_v2_s3` + 自动 WebGL 10% 灰度放量/3s 自检/远程熔断 + p99/长帧遥测 + 实时帧率显示与 60/跟随屏幕开关 + 预解码 + 合并多余 rAF + swapPop/对象池/TANum 13 字形条/低血缓存/战中零写盘） | `860e04feb05658082c0306a3d96c2ac5` | 已由 `release_v201` 增量覆盖（保留作为 `apply_ebtop.py` 基线） |
@@ -39,7 +40,7 @@
 可复现补丁链（中间目录不进仓库，见 `.gitignore` 与 `docs/v2_build/README.md`）：
 - M1 链：`titlefx2 (3f05d9cc…)` → `merged_v1 (d47c4c5f…)` → `bugfix1 (6faa2bd2…)` → `hotfix1 (ccff9955…)`。
 - v2/S3/v2.0.2/v2.1 链：`m6 (fe241518…)` → … → `release_v2_s3 (3b5fb0ef…)`（回滚点）→ `release_perf3 (860e04fe…)` → **`release_v201 (e7ad7050…)`**（线上）：
-  - 热修分支：`release_v201` → **`release_v202 (f3034b27…)`**（v2.0.2 待批）；
+  - 热修分支：`release_v201` → `release_v202 (f3034b27…)` → **`release_v202_hp (6a20702c…)`**（v2.0.2 热修完整版待批）；
   - 新春分支：`release_v201` → `release_rig2 (593d1f8f…)`（ignored）→ `release_cny1 (fba147de…)` → **`release_v210 (854af511…)`**（v2.1.0 待批）。
 
 美术资源：子弹和弹壳切图在 `art_bullets_shells/final/`（整组 md5 `4813d505c17ccc8cf06fe18fb8c58a8f`）；手绘界面/道具/角色切图 54 枚（108 张 `@1x/@2x .webp`）在 `release_v2_s3/icons/` 与 `art/`；**RIG2 9 层部件全量 21 组资产**（15 特工 + 商人 + 共享身体 + 16 道具装备 + 羊年皮肤 + 新春大厅装饰，21/21 贴合自动质检 0 errors）在 `art_src/rig2/out/`；原创程序化新春音频许可声明见 `docs/cny1_audio_licenses.md`。
@@ -173,6 +174,7 @@
 - **S3 数值调平防回归**：用 `tools/m7test/balance_sim_s3.py`（2,160 局）校验 15 角色 D1 胜率（35–65%）与危险 0–5 曲线；此前吸血土豆 `-20%` 血量叠加 16 基础血仅 16.7% 胜率，而豆苗/站桩/和平过高（87–96%），已调至全员 37.5–62.5%、平均阵亡波次 8.15。
 - **RIG2 与 CNY1 整合防坑（v2.1.0）**：① `test_audit.py` P1-6 严守 `index.html` gzip ≤ 600 KB，新大模块务必外置 JS（`rig2/rig2-bridge.js`、`cny/cny1-core.js`、`cny/cny1-audio.js`），`release_cny1/index.html` gzip 仅 554.3 KB；② `?cny1=0` 必须在 `apply()` 顶部提前返回，防止被 `THEME1.apply()` 联动调用时注入隐藏 DOM；③ 大厅红灯笼须下移至 `.best-record` 下方（`top: 46–52px`），且在 `#titleOverlay[data-view="select"]` 选角视图隐藏灯笼与春联，避免压盖角色卡片；④ 联机房 `renderLobbyCharPicker()` 与右侧选角详情 `#lfSelHead` 须同步切换 RIG2 立绘并监听 `cny_cosmetics` 图集加载完成刷新缓存；⑤ `test_perf1.py` 复测 PERF3 及之后版本须传 `M2_VER=v2.0.1-perf3`。
 - **远程怪蓄力预警异常膨胀（巨型粉色/紫色/蓝色圆盘，2026-12-05 已由 `[TELFIX]` 根治）**：`index.html` 中 `spitter`/`sniper`/`ghost`/`inferno` 等敌人每帧 `en.aiTimer -= dt` 但仅在射程内重置，玩家风筝超 20s 后 `aiTimer` 跌至 `-26`；而 `anim-upgrade.js` 的 `telegraphWindow(en)` 返回 `(0.35 - t)/0.35` 未做 `[0, 1]` 钳制，导致 `w ≈ 75`、`drawTelegraph` 把原本 `5–8px` 蓄力点画成偏移 `460px`、直径 `466px`、不透明度 `1.0` 的纯粉大圆盘。`tools/apply_telfix.py` 从逻辑层将全部 9 处 `aiTimer` 递减钳制 `>= 0`，渲染层加死亡/冰冻早退、全队最近距离射程过滤与双重 `clamp(w, 0, 1)`，并将蓄力珠美化为 `4.5–7.3px` 柔和发光珠（`?telfix=0` 可一键复现对照）；另记：Arena 世界坐标中心是 `(0, 0)`、范围 `[-680, +680]`，`M1_NEW`/`M1_OLD` 环境变量不可带尾斜杠（否则 `roomcap_devserver.mjs` `new URL('//?...', 'http://x')` 报 `ERR_INVALID_URL`）。
+- **PC 网页版地图中央卡顿与自动 WebGL 隐蔽黑屏坑（2026-12-05 已由 `[HITPERF]` 根治）**：① `HITFX.hitStop`（50ms / 0.25s 冷却）在密集交火中硬冻结 21.7% 帧，必须取消普通暴击硬顿帧，仅精英/Boss 击杀保留 `24ms` 轻顿帧（冷却 ≥ 0.8s）；② 原 `PERF2.wantAlpha = !on || g('gl') === '1'` 存在隐蔽缺陷——自动启用 WebGL（URL 无 `?gl=1`）时顶层 `#gameCanvas` 会被设 `{ alpha: false }` 用不透明黑画布盖住底层 `#pixiCanvas`，必须改为 `PERF2.wantAlpha || (PIXI1.st && PIXI1.st.wantGl)` 且勿在 `const PIXI1` 声明前直接引用词法变量（改用 `window.__pixi1` 防 TDZ）；③ Canvas2D 在 1080p 大屏上 `GFXM4.drawLighting` 软件 `lighter` 混合占 ~9.6ms、`HITFX` 84 万像素每帧 `cliffShade` 线性渐变/二层视差/摇草/飘尘占 ~20.9ms、怪物受击 `drawTintedFrame` 的 `source-atop` 离屏刷新开销极高——大屏跳过阈值应设 `vw * vh > 1.2e6`（保住 `1280×800` 2D 光照兼容 `test_gfx2`），怪物纯白剪影须在序列帧加载后一次性离线预烘焙（2D `rec.whiteImg` + GL `rec.pixiWhiteFrames`），彻底清零运行时离屏回退并修复 WebGL 受击闪回旧单图；④ `test_pn1.py` 校验往期公告版本号须基于页面当前 `window.__pn1.version` 在 `notes.json` 中取紧邻下一条（而非硬编码 `versions[1]`），兼容同时维护 v2.0.2 热修线与 v2.1.0 候选线。
 
 ## 9. 测试与统计工具（M1–v2.1）
 - `tools/m1test/serve_m1.sh`：本地中继 8787 + 8091–8099 各版本预览；`roomcap_devserver.mjs` 支持任意 `release_*` 与 `/__perf` 返回 204。
@@ -184,15 +186,16 @@
 - `tools/m6test/`：`test_lbsrv_daily.py`（6 项 `/api/lb/daily` 3 次上限/防作弊/周榜隔离）、`test_m6.py`（11 项 M6 专项：每日挑战、图鉴与徽章、30 项成就页签、联机战术标记、`?m6=0`）。
 - `tools/icon1test/`：`no_emoji.py`（手机 390 + 电脑 1280 全界面 DOM + Canvas 零违规 emoji 守卫）。
 - `tools/m7test/`：`test_compat.py`（8 项老内核无 `roundRect` 兼容）、`test_audit.py`（9 项每日计分对齐/周榜隔离/50 局双 RNG 确定性/首屏 4G 体积）、`test_pn1.py`（10 项木牌三态公告与 `version.json` 轮询）、`test_theme1.py`（8 项冬季日期窗口/设置与远程开关/战斗零开销）、`test_ta_shop2.py`（7 项艺术字与商店改版/手机常驻三行属性/桌面 880px）、`test_m7a.py`（7 项前期缓坡/单人 2×/DPS 浮层）、`test_m7b.py`（5 项 8 标签 6 件质变与 20 原创道具图标）、`test_m8_s3.py`（8 项 15 角色规则/6 新立绘/危险 0–5/旧星迁移/辅助滑块/大嗓门 W15 性能）、`balance_sim_s3.py`（2,160 局 S3 平衡模拟）、`test_lbsrv_v2.py`（10 项 S3/危险 0–5/辅助禁榜/每日 `mutId` 计分/D38 头像框称号白名单）。
-- `tools/perf3test/test_perf3.py`、`test_ebtop.py` & `test_telfix.py`：v2.0.1 流畅版 16 项专项 + WebGL 敌弹置顶 7 项专项 + `[TELFIX]` 远程怪蓄力膨胀 6 项复现/修复验收与修前/修后并排对照图。
+- `tools/perf3test/test_perf3.py`、`test_ebtop.py`、`test_telfix.py` & `test_hitperf.py`：v2.0.1 流畅版 16 项专项 + WebGL 敌弹置顶 7 项专项 + `[TELFIX]` 远程怪蓄力膨胀 6 项验收 + `[HITPERF]` PC 地图中央提速/取消普通暴击硬顿帧/预烘焙纯白剪影/PC 自动 GL 防黑屏/「高速渲染」开关/3×4 受击连拍图 8 项专项。
 - `tools/gen_rig2_manifest.py`、`tools/rig2_cut.py`、`tools/apply_rig2.py`、`tools/rig2test/check_parts.py` & `test_rig2.py`：RIG2 9 层部件设定表生成、贴身服装提取、补丁构建与 21 组资产质检 + 14 项运行时专项。
 - `tools/apply_cny1.py`、`tools/cny1test/test_cny1.py` & `color_guard.py`：2027 丁未羊年两段主题/纯免费新春商店/武器外观/D38 头像框称号补丁构建 + 16 项功能专项 + 8 组 P1-④ 功能色对比度守卫。
-- `tools/apply_telfix.py`：`[TELFIX]` 双线可复现补丁生成器（支持 `release_v201` → `release_v202` 与 `release_cny1` → `release_v210`）。
+- `tools/apply_telfix.py` & `tools/apply_hitperf.py`（配套外置模块 `tools/hitperf_src/hitperf-core.js`）：`[TELFIX]` 与 `[HITPERF]` 可复现补丁生成器（支持 `release_v202` → `release_v202_hp`，亦兼容后续叠加至 `release_v210`）。
 - `tools/build_patchnotes.py`：由 `patch_notes/notes.json` 生成 `version.json`（含 `glRollout`）并校验玩家可读文案格式。
 - `tools/perf_report.py`：解析本地或 SSH 只读拉取的 `potato_perf.log` 生成帧率汇总与 D27 WebGL 灰度放量判定报告。
 - 语法检查：`node tools/syntax_check.mjs <index.html>`。
 
 ## 10. 变更日志
+- 2026-12-05 15:22 北京时间：**`[HITPERF]` PC 网页版地图中央提速 + 怪物命中动画重塑落地 `release_v202_hp`（v2.0.2 热修完整版，md5 `6a20702c…`，gzip 552.4 KB，严守 D29 未部署）**。按牵手批复（方案 B 单打 v2.0.2 热修 + 取消普通暴击硬顿帧/精英 Boss 保留 24ms 轻顿帧 + 真显卡 PC 默认开 WebGL &「高速渲染」开关），新增外置模块 `tools/hitperf_src/hitperf-core.js`、可复现补丁 `tools/apply_hitperf.py` 与专项测试 `tools/perf3test/test_hitperf.py`，基于冻结的 `release_v202` 产出 `release_v202_hp`：① 取消 `HITFX.hitStop` 50ms 与普通暴击击杀 22ms 硬冻结（密集交火冻结帧 **21.7% → 0.0%**），精英/Boss 击杀保留 `24ms` 轻顿帧（冷却 ≥ 0.8s）；② 真显卡 PC 默认自动开启 WebGL（修复原无 `?gl=1` 时 `#gameCanvas` 缺少 `alpha: true` 盖成黑屏的隐蔽缺陷，保留 3s 自动退 2D 与远程熔断），设置与暂停菜单新增「高速渲染：自动 / 开启 / 关闭」（`tudou_gl_pref_v1`），GL 模式无叠加普通怪跳过空转 2D 外壳；③ PC 2D 大屏（1080p）收口像素预算至 `1.35e6` 并跳过软件 `lighter` 光晕（`>1.2e6`）/ 84 万像素每帧 `cliffShade` / 二层视差 / 中央过绘，地图中央 2D 帧耗时实测 **62.04ms → 48.69ms（-21.5%）**；④ 怪物序列帧离线一次性预烘焙纯白剪影（2D 0 次离屏 `source-atop` 回退、WebGL 不再闪回旧单图）+ 56/72ms 时间无关轮廓闪光 + 入射方向弹退/面积守恒挤压/轻歪头阻尼回正 + 64 槽接触点 3 尖刺火花 / 暴击 4 角金白交叉星芒；⑤ 全部 15 套零回归新鲜独立复测 **199 / 199 PASS + 2,160 局 S3 平衡模拟 PASS**（含对比线上 `release_v201` 双向联机 20/20、0 `pageerror`、0 静态 4xx/5xx），3×4 受击连拍图与设置/暂停/公告截图均人工肉眼复核并归档至 `docs/v202_hp_build/README.md`，待牵手看过实测图与数据后亲口批准上线。
 - 2026-12-05 12:48 北京时间：**`[TELFIX]` 战场巨型粉色圆盘 Bug 标本兼治修复并完成双线出品与独立全量复测全绿（`release_v202` v2.0.2 热修 + `release_v210` v2.1.0 候选，严守 D29 均未部署）**。① 100% 实锤定位牵手截图里的直径 467px 纯粉实心圆盘（`#f472b6`）为 `spitter` 射程外久留 `aiTimer` 负漂（`-26`）叠加 `anim-upgrade.js` `telegraphWindow` 未钳制 `[0, 1]` 引发 75 倍线性膨胀（同步清除 `sniper` / `ghost` / `inferno` / `healer` / `boss` / `mut_danmaku` 同类雷区）；② 新增 `tools/apply_telfix.py`（逻辑层全部 9 处 `aiTimer >= 0` + 渲染层死亡/冰冻早退、联机兼容最近目标射程过滤、双重 `clamp(w, 0, 1)`、`4.5–7.3px` 柔和发光蓄力珠，`?telfix=0` 一键对照）与 `tools/perf3test/test_telfix.py`，并更新 `patch_notes/notes.json` v2.0.2 修复说明；③ 产出 `release_v202`（md5 `f3034b27…`，gzip 550.2 KB，本机 **130/130 PASS**，对比线上 v2.0.1 双向联机 20/20）与 `release_v210`（md5 `854af511…`，gzip 554.8 KB，本机新鲜实测 **178/178**、累计 **254/254 + 21/21 质检 + 2,160 局平衡模拟全绿**，对比线上 v2.0.1 双向联机 20/20），修前 467px 粉盘 vs 修后柔和蓄力珠实机并排对照图已人工复核归档至 `docs/v202_build/README.md` 与 `docs/v21_build/README.md`，待牵手看图拍板决定先上 `v2.0.2` 还是直接上 `v2.1.0`。
 - 2026-12-05 00:22 北京时间：**v2.1.0 候选（`release_cny1`，md5 `fba147de…`，gzip 554.3 KB）本机出品与全量独立复测 100% 全绿（严守 D29 未部署、未动线上 `lbsrv`）**。基于线上 `release_v201` 经 `tools/apply_rig2.py` → `tools/apply_cny1.py` 完整交付：① RIG2 9 层贴身部件系统全面上线全员 15 特工 + 商人 + 16 局内道具叠穿 + D33 浮动小手球 + D34 优先道具/皮肤开关 + P1-①/②/③ 脚底原点/平滑步态/2D+GL 零分配 y 排序与影子垫底/暴击飘字弹跳 + 联机可选 `ap`/`eq`；② CNY1 2027 丁未羊年两段主题（瑞雪迎春 / 红火新春 / 除夕烟花夜与铜钱 ×2 / 兑换延展）+ 纯免费新春商店（8 分页实时试穿、老玩家成就补发、吉羊套餐赠金色烟花拖尾、金羊肤色、红包/爆竹纯外观子弹零数值差）+ D38 联机房/排行榜头像框与称号（含本地 `lbsrv_build` 白名单升级）+ D41 原创五声音阶新春 BGM 与兑换音效 + P1-④ 低对比暖褐地表暗纹；③ 本机全量复测 **248/248 + 21/21 部件质检 + 2,160 局平衡模拟全绿**（含 `release_cny1` vs 线上 `release_v201` 双向联机 20/20、P1-④ 8/8 敌弹 ΔE 73.1–86.6、0 pageerror、0 违规 emoji），全套实机截图经肉眼复核并精修 5 处细节后归档至 `docs/v21_build/README.md`，待牵手看图亲口批准后再上线。
 - 2026-12-04 23:12 北京时间：**v2.0.1（`release_v201`，md5 `e7ad7050…`）正式低峰上线全绿 + RIG2 全量 21 组贴身部件资产量产过检**。① `tools/apply_ebtop.py` 基于 `release_perf3` 补齐 WebGL 敌弹置顶（`[EBTOP]`，`?ebtop=0`）并修好 `PIXI1` 敌弹字段 bug；本机 208/208 + 2,160 局平衡模拟全绿；23:01 CST 低峰（`rooms=0`）部署至 `/srv/potato/releases/20261204-150103`，`previous` → `release_v2_s3`，4 点 MD5 一致、全部 25 个运行中服务（含同机业务服务）MainPID 未变、正式域名 Playwright 冒烟 6/6 全绿（0 pageerror、0 4xx/5xx）。② 按牵手批复 Option B（共享统一光头身体 + 模板贴身重画 + 10% 露小肚皮）完成全部 15 特工 + 商人 + 羊年皮肤 + 16 道具外观 + 新春大厅装饰共 21 组资产并升级 `rig2/potato-rig2.js` 与 `check_parts.py`，达成 **21/21 ALL PASS（0 errors）**，即将整合 `release_rig2` 与 `release_cny1`（v2.1.0 仅本机出品与复测，严守 D29 不上线）。

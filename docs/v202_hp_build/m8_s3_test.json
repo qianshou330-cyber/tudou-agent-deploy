@@ -1,0 +1,202 @@
+{
+ "name": "m8_s3_test",
+ "time_bj": "2026-12-05 15:16:01",
+ "n": 8,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "G5 旧 3 档通关星级自动迁移（1->2, 2->4, 3->6）且渲染危险 0-5 按钮",
+   "pass": true,
+   "info": {
+    "clears": {
+     "balanced": 2,
+     "brawler": 4,
+     "ranger": 6
+    },
+    "dBtns": [
+     "危险0",
+     "危险1",
+     "危险2",
+     "危险3",
+     "危险4",
+     "危险5"
+    ],
+    "count": 6,
+    "okIcons": 6
+   }
+  },
+  {
+   "name": "G4 6 个新原创角色立绘全部 HTTP 200",
+   "pass": true,
+   "info": {
+    "clears": {
+     "balanced": 2,
+     "brawler": 4,
+     "ranger": 6
+    },
+    "dBtns": [
+     "危险0",
+     "危险1",
+     "危险2",
+     "危险3",
+     "危险4",
+     "危险5"
+    ],
+    "count": 6,
+    "okIcons": 6
+   }
+  },
+  {
+   "name": "G4 角色规则（独臂1槽/铁头和平0槽/神枪手禁近战）准确生效",
+   "pass": true,
+   "info": {
+    "onearmSlots": 1,
+    "ironSlots": 0,
+    "pacSlots": 0,
+    "rangerMelee": false,
+    "fcShow": true,
+    "fcTxt": "第 12 波预告：精英领主现身，击杀可抢夺稀有宝箱",
+    "assistOn": true,
+    "allowLb": false,
+    "pl": {
+     "runId": "8ad54399-cf3f-4905-9952-9ee1eda011de",
+     "mode": "solo",
+     "wave": 11,
+     "kills": 0,
+     "durationSec": 1,
+     "diff": 2,
+     "humanCount": 1,
+     "cleared20": false,
+     "endedAt": 1796454950119,
+     "sv": 3,
+     "danger": 2,
+     "assistMod": true
+    },
+    "plNorm": {
+     "runId": "0e2681f0-57aa-4e99-9f1d-4ce204a45fd0",
+     "mode": "solo",
+     "wave": 11,
+     "kills": 0,
+     "durationSec": 1,
+     "diff": 2,
+     "humanCount": 1,
+     "cleared20": false,
+     "endedAt": 1796454950119,
+     "sv": 3,
+     "danger": 2,
+     "assistMod": false
+    }
+   }
+  },
+  {
+   "name": "G5 危险 2+ 第 11-18 波商店精英预告显示",
+   "pass": true,
+   "info": {
+    "onearmSlots": 1,
+    "ironSlots": 0,
+    "pacSlots": 0,
+    "rangerMelee": false,
+    "fcShow": true,
+    "fcTxt": "第 12 波预告：精英领主现身，击杀可抢夺稀有宝箱",
+    "assistOn": true,
+    "allowLb": false,
+    "pl": {
+     "runId": "8ad54399-cf3f-4905-9952-9ee1eda011de",
+     "mode": "solo",
+     "wave": 11,
+     "kills": 0,
+     "durationSec": 1,
+     "diff": 2,
+     "humanCount": 1,
+     "cleared20": false,
+     "endedAt": 1796454950119,
+     "sv": 3,
+     "danger": 2,
+     "assistMod": true
+    },
+    "plNorm": {
+     "runId": "0e2681f0-57aa-4e99-9f1d-4ce204a45fd0",
+     "mode": "solo",
+     "wave": 11,
+     "kills": 0,
+     "durationSec": 1,
+     "diff": 2,
+     "humanCount": 1,
+     "cleared20": false,
+     "endedAt": 1796454950119,
+     "sv": 3,
+     "danger": 2,
+     "assistMod": false
+    }
+   }
+  },
+  {
+   "name": "G5 辅助滑块置 assistMod=true 且阻止上榜；100% 恢复 S3 正常提交",
+   "pass": true,
+   "info": {
+    "pl": {
+     "runId": "8ad54399-cf3f-4905-9952-9ee1eda011de",
+     "mode": "solo",
+     "wave": 11,
+     "kills": 0,
+     "durationSec": 1,
+     "diff": 2,
+     "humanCount": 1,
+     "cleared20": false,
+     "endedAt": 1796454950119,
+     "sv": 3,
+     "danger": 2,
+     "assistMod": true
+    },
+    "plNorm": {
+     "runId": "0e2681f0-57aa-4e99-9f1d-4ce204a45fd0",
+     "mode": "solo",
+     "wave": 11,
+     "kills": 0,
+     "durationSec": 1,
+     "diff": 2,
+     "humanCount": 1,
+     "cleared20": false,
+     "endedAt": 1796454950119,
+     "sv": 3,
+     "danger": 2,
+     "assistMod": false
+    }
+   }
+  },
+  {
+   "name": "M8 全流程 0 pageerror 且图标 0 个 404",
+   "pass": true,
+   "info": {
+    "errs": [],
+    "bad": []
+   }
+  },
+  {
+   "name": "G4 大嗓门土豆 +50% 敌人第 15 波运行稳定且 0 pageerror",
+   "pass": true,
+   "info": {
+    "lm": {
+     "cid": "loudmouth",
+     "mult": 1.5,
+     "matMult": 1.6
+    },
+    "avg_ms": 35.55,
+    "errs": []
+   }
+  },
+  {
+   "name": "?nocharrule=1&nodanger=1 一键关闭回退旧 3 档难度",
+   "pass": true,
+   "info": {
+    "c": false,
+    "d": false,
+    "nDiff": 3
+   }
+  }
+ ],
+ "errors": {},
+ "extra": {},
+ "sec": 19.3
+}
