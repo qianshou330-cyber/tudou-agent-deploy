@@ -1,0 +1,148 @@
+{
+ "name": "mobperf_test",
+ "time_bj": "2026-12-05 17:20:30",
+ "n": 7,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "MOBPERF-1 手机 390x844 与 412x915 第 15 波 75 怪 2D 帧耗时大幅下降（≥40%）且 p95 明显降低（≥40% 且 ≤65ms）",
+   "pass": true,
+   "info": {
+    "m390": {
+     "before": 63.86,
+     "after": 30.9,
+     "drop_pct": 51.6,
+     "p95_before": 83.1,
+     "p95_after": 42.7,
+     "p95_drop_pct": 48.6
+    },
+    "m412": {
+     "before": 67.17,
+     "after": 29.01,
+     "drop_pct": 56.8,
+     "p95_before": 78.7,
+     "p95_after": 48.3
+    }
+   }
+  },
+  {
+   "name": "MOBPERF-2 手机端物理像素预算生效（390→DPR≤1.52, 412→DPR≤1.45）+ 防波间商店误回升生效",
+   "pass": true,
+   "info": {
+    "dpr390": 1.51,
+    "cv390": "588x1274",
+    "dpr412": 1.41,
+    "cv412": "580x1290",
+    "upBlockedEmpty": true
+   }
+  },
+  {
+   "name": "MOBPERF-3 手机真硬件 GPU 默认自动开 WebGL（非黑屏）+ 修复 iOS Safari 屏蔽 debug 扩展误判 soft_gpu",
+   "pass": true,
+   "info": {
+    "gl_auto": {
+     "glActive": true,
+     "mobGlAuto": true,
+     "dpr": 1.51,
+     "probe": {
+      "checked": true,
+      "eligible": true,
+      "reason": "ok",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x000",
+      "bucket": 0,
+      "rollout": 0.1,
+      "mode": "auto"
+     }
+    },
+    "gl_luma": 89.2,
+    "safari_probe": {
+     "checked": true,
+     "eligible": true,
+     "reason": "ok",
+     "renderer": "Apple GPU",
+     "bucket": 80,
+     "rollout": 0.1,
+     "mode": "auto"
+    }
+   }
+  },
+  {
+   "name": "MOBPERF-4 手机优先 @1x 怪图 + 分批预解码 + 错峰白剪影 + 波间空闲预烘焙 + 进战释放雪花画布显存",
+   "pass": true,
+   "info": {
+    "monSheets_sample": [
+     "chaser_1x.webp",
+     "swarmer_1x.webp",
+     "charger_1x.webp",
+     "spitter_1x.webp",
+     "bomber_1x.webp"
+    ],
+    "all_1x": true,
+    "predecodeBatches": 39,
+    "whiteLazyBaked": 10,
+    "tintedFallbacks": 0,
+    "prebakeDelta": 1,
+    "snowSize": [
+     0,
+     0
+    ],
+    "snowFreed": 1
+   }
+  },
+  {
+   "name": "MOBPERF-5 O(N) 空间哈希软分离生效（无重叠、0 报错）+ 手机 2D 粒子免描边 + 缓存 Canvas Rect 零重排",
+   "pass": true,
+   "info": {
+    "sepOk": true,
+    "distAfter": 36.8,
+    "gridSepFrames": 60,
+    "particleStrokeSkipped": 1729,
+    "rectHitDelta": 1
+   }
+  },
+  {
+   "name": "MOBPERF-6 震动 120ms 节流 + 手机音频 12 声道保护 + ?mobperf=0 一键回退 + v2.0.2 公告含手机项 + 0 pageerror",
+   "pass": true,
+   "info": {
+    "vib": [
+     true,
+     false,
+     false,
+     2
+    ],
+    "sfx": [
+     true,
+     true
+    ],
+    "off": {
+     "on": false,
+     "active": false,
+     "dpr": 2,
+     "vj": {
+      "ver": "2.0.2",
+      "date": "2026-12-05",
+      "minVer": null,
+      "theme": "winter",
+      "headline": "手机电脑更丝滑，打击感升级，修好大粉盘！",
+      "glRollout": 0.1
+     },
+     "pnHasMobile": true
+    },
+    "errs": [],
+    "bad": []
+   }
+  },
+  {
+   "name": "MOBPERF-7 手机 390x844 修前(DPR=2) vs 修后(DPR=1.5) 第 15 波并排清晰度实机对照图已生成",
+   "pass": true,
+   "info": {
+    "path": "docs/v202_m_build/shots/mobperf_before_after_m390.jpg",
+    "kb": 529.1
+   }
+  }
+ ],
+ "errors": {},
+ "extra": {},
+ "sec": 87.0
+}

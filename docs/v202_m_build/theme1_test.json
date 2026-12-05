@@ -1,0 +1,88 @@
+{
+ "name": "theme1_test",
+ "time_bj": "2026-12-05 17:07:01",
+ "n": 8,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "日期窗口自动切换（12/1与2/28开，3/1与11/30关）",
+   "pass": true,
+   "info": {
+    "12-01": [
+     "winter",
+     "winter"
+    ],
+    "02-28": [
+     "winter",
+     "winter"
+    ],
+    "03-01": [
+     "off",
+     "off"
+    ],
+    "11-30": [
+     "off",
+     "off"
+    ]
+   }
+  },
+  {
+   "name": "冬季大厅彩灯不压最高纪录、丝带/徽章/飘雪就绪",
+   "pass": true,
+   "info": {
+    "active": "winter",
+    "ticks": 50,
+    "flakes": 55,
+    "lightsAboveBest": true,
+    "ribbon": true,
+    "emblem": true
+   }
+  },
+  {
+   "name": "进入战斗后雪花循环完全停止（0 局内开销）",
+   "pass": true,
+   "info": {
+    "t1": 60,
+    "t2": 60
+   }
+  },
+  {
+   "name": "version.json 远程热切换 off / winter 生效",
+   "pass": true,
+   "info": {
+    "rem_off": "off",
+    "rem_on": "winter"
+   }
+  },
+  {
+   "name": "390 视口 0 pageerror",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "?theme=winter 非冬季日期强制开启",
+   "pass": true,
+   "info": "winter"
+  },
+  {
+   "name": "prefers-reduced-motion 保留静态换装且不跑飘雪循环",
+   "pass": true,
+   "info": {
+    "active": "winter",
+    "ticks": 0
+   }
+  },
+  {
+   "name": "?theme=off 一键关闭",
+   "pass": true,
+   "info": {
+    "active": "off",
+    "attr": null
+   }
+  }
+ ],
+ "errors": {},
+ "extra": {},
+ "sec": 21.6
+}
