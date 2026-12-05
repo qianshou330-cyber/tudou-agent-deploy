@@ -1,6 +1,6 @@
 {
  "name": "theme1_test",
- "time_bj": "2026-12-05 00:20:16",
+ "time_bj": "2026-12-05 12:43:44",
  "n": 8,
  "n_fail": 0,
  "fail": [],
@@ -32,7 +32,7 @@
    "pass": true,
    "info": {
     "active": "winter",
-    "ticks": 67,
+    "ticks": 64,
     "flakes": 55,
     "lightsAboveBest": true,
     "ribbon": true,
@@ -43,8 +43,8 @@
    "name": "进入战斗后雪花循环完全停止（0 局内开销）",
    "pass": true,
    "info": {
-    "t1": 78,
-    "t2": 78
+    "t1": 74,
+    "t2": 74
    }
   },
   {
@@ -84,5 +84,5 @@
  ],
  "errors": {},
  "extra": {},
- "sec": 26.5
+ "sec": 24.8
 }

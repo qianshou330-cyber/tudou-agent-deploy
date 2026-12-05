@@ -1,6 +1,6 @@
 {
  "name": "cny1_test",
- "time_bj": "2026-12-05 00:19:49",
+ "time_bj": "2026-12-05 12:41:12",
  "n": 16,
  "n_fail": 0,
  "fail": [],
@@ -17,7 +17,7 @@
     "papercutOk": true,
     "emblemOk": true,
     "btnBelowSingle": true,
-    "themeTicks": 33
+    "themeTicks": 34
    }
   },
   {
@@ -31,7 +31,7 @@
    "info": {
     "phase": "red",
     "attr": "red",
-    "ticks": 6,
+    "ticks": 7,
     "yearArtVis": true,
     "ribbon": "红火新春 · 2027 丁未羊年"
    }
@@ -160,8 +160,8 @@
    "name": "进入战斗后 CNY1 大厅粒子/烟花循环彻底停止（0 局内大厅开销）",
    "pass": true,
    "info": {
-    "ct1": 35,
-    "ct2": 35
+    "ct1": 40,
+    "ct2": 40
    }
   },
   {
@@ -243,7 +243,7 @@
    "info": {
     "active": true,
     "festive": true,
-    "mDraws": 100
+    "mDraws": 101
    }
   },
   {
@@ -311,5 +311,5 @@
  ],
  "errors": {},
  "extra": {},
- "sec": 33.8
+ "sec": 32.6
 }

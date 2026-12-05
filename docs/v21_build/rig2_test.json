@@ -1,6 +1,6 @@
 {
  "name": "rig2_test",
- "time_bj": "2026-12-05 00:19:14",
+ "time_bj": "2026-12-05 12:40:38",
  "n": 14,
  "n_fail": 0,
  "fail": [],
@@ -43,7 +43,7 @@
    "name": "D33 全能土豆 6 武器渲染 6 只浮动小手球",
    "pass": true,
    "info": {
-    "draws": 118,
+    "draws": 128,
     "lastCharId": "balanced",
     "lastHandCount": 6,
     "lastSlots": {
@@ -54,7 +54,7 @@
      "foot_l": "item_fire_boot_l",
      "skinTint": "frost"
     },
-    "ysortCalls": 39,
+    "ysortCalls": 42,
     "itemFirstClothes": "item_lead_vest",
     "skinFirstClothes": "cny_tangzhuang",
     "itemFirstTint": "frost",
@@ -67,7 +67,7 @@
    "name": "D34 16 件局内道具按 9 层挂载（高品阶优先 + 同品阶后捡优先）",
    "pass": true,
    "info": {
-    "draws": 118,
+    "draws": 128,
     "lastCharId": "balanced",
     "lastHandCount": 6,
     "lastSlots": {
@@ -78,7 +78,7 @@
      "foot_l": "item_fire_boot_l",
      "skinTint": "frost"
     },
-    "ysortCalls": 39,
+    "ysortCalls": 42,
     "itemFirstClothes": "item_lead_vest",
     "skinFirstClothes": "cny_tangzhuang",
     "itemFirstTint": "frost",
@@ -91,7 +91,7 @@
    "name": "D34 「优先显示道具」vs「优先显示皮肤」切换准确生效",
    "pass": true,
    "info": {
-    "draws": 118,
+    "draws": 128,
     "lastCharId": "balanced",
     "lastHandCount": 6,
     "lastSlots": {
@@ -102,7 +102,7 @@
      "foot_l": "item_fire_boot_l",
      "skinTint": "frost"
     },
-    "ysortCalls": 39,
+    "ysortCalls": 42,
     "itemFirstClothes": "item_lead_vest",
     "skinFirstClothes": "cny_tangzhuang",
     "itemFirstTint": "frost",
@@ -146,7 +146,7 @@
      120,
      300
     ],
-    "ysortCalls": 42,
+    "ysortCalls": 45,
     "scEarly": 1.38,
     "scMid": 1.12,
     "scLate": 1,
@@ -169,7 +169,7 @@
      120,
      300
     ],
-    "ysortCalls": 42,
+    "ysortCalls": 45,
     "scEarly": 1.38,
     "scMid": 1.12,
     "scLate": 1,
@@ -192,7 +192,7 @@
      120,
      300
     ],
-    "ysortCalls": 42,
+    "ysortCalls": 45,
     "scEarly": 1.38,
     "scMid": 1.12,
     "scLate": 1,
@@ -205,7 +205,7 @@
    "info": {
     "m": {
      "okM": true,
-     "mDraws": 146
+     "mDraws": 160
     },
     "end": {
      "r2Pose": "block",
@@ -236,5 +236,5 @@
  ],
  "errors": {},
  "extra": {},
- "sec": 24.4
+ "sec": 22.7
 }

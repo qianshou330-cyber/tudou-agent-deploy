@@ -1,6 +1,6 @@
 {
  "name": "perf3_test",
- "time_bj": "2026-12-04 23:53:42",
+ "time_bj": "2026-12-05 12:42:26",
  "n": 16,
  "n_fail": 0,
  "fail": [],
@@ -40,7 +40,7 @@
    "pass": true,
    "info": {
     "vis": "block",
-    "txt": "19 FPS · 2D"
+    "txt": "26 FPS · 2D"
    }
   },
   {
@@ -48,13 +48,13 @@
    "pass": true,
    "info": {
     "predecoded": 234,
-    "swapPops": 80,
-    "poolRecycled": 36,
-    "poolReused": 31,
-    "glyphBuilt": 4,
-    "glyphHit": 286,
+    "swapPops": 62,
+    "poolRecycled": 27,
+    "poolReused": 22,
+    "glyphBuilt": 2,
+    "glyphHit": 165,
     "vigBaked": 1,
-    "deferredSaves": 24,
+    "deferredSaves": 20,
     "flushedBeforePause": 0,
     "combatSetItems": []
    }
@@ -64,13 +64,13 @@
    "pass": true,
    "info": {
     "predecoded": 234,
-    "swapPops": 80,
-    "poolRecycled": 36,
-    "poolReused": 31,
-    "glyphBuilt": 4,
-    "glyphHit": 286,
+    "swapPops": 62,
+    "poolRecycled": 27,
+    "poolReused": 22,
+    "glyphBuilt": 2,
+    "glyphHit": 165,
     "vigBaked": 1,
-    "deferredSaves": 24,
+    "deferredSaves": 20,
     "flushedBeforePause": 0,
     "combatSetItems": []
    }
@@ -80,13 +80,13 @@
    "pass": true,
    "info": {
     "predecoded": 234,
-    "swapPops": 80,
-    "poolRecycled": 36,
-    "poolReused": 31,
-    "glyphBuilt": 4,
-    "glyphHit": 286,
+    "swapPops": 62,
+    "poolRecycled": 27,
+    "poolReused": 22,
+    "glyphBuilt": 2,
+    "glyphHit": 165,
     "vigBaked": 1,
-    "deferredSaves": 24,
+    "deferredSaves": 20,
     "flushedBeforePause": 0,
     "combatSetItems": []
    }
@@ -96,13 +96,13 @@
    "pass": true,
    "info": {
     "predecoded": 234,
-    "swapPops": 80,
-    "poolRecycled": 36,
-    "poolReused": 31,
-    "glyphBuilt": 4,
-    "glyphHit": 286,
+    "swapPops": 62,
+    "poolRecycled": 27,
+    "poolReused": 22,
+    "glyphBuilt": 2,
+    "glyphHit": 165,
     "vigBaked": 1,
-    "deferredSaves": 24,
+    "deferredSaves": 20,
     "flushedBeforePause": 0,
     "combatSetItems": []
    }
@@ -112,13 +112,13 @@
    "pass": true,
    "info": {
     "predecoded": 234,
-    "swapPops": 80,
-    "poolRecycled": 36,
-    "poolReused": 31,
-    "glyphBuilt": 4,
-    "glyphHit": 286,
+    "swapPops": 62,
+    "poolRecycled": 27,
+    "poolReused": 22,
+    "glyphBuilt": 2,
+    "glyphHit": 165,
     "vigBaked": 1,
-    "deferredSaves": 24,
+    "deferredSaves": 20,
     "flushedBeforePause": 0,
     "combatSetItems": []
    }
@@ -139,17 +139,17 @@
     "beacon": {
      "v": "v2.0.1-perf3",
      "w": 15,
-     "fa": 22,
-     "f5": 133,
+     "fa": 27,
+     "f5": 117,
      "d": 1.5,
-     "ne": 51,
+     "ne": 40,
      "c": 2,
      "m": 8,
      "sw": "s",
      "ua": "desktop",
      "gl": 0,
-     "f9": 167,
-     "lf": 78,
+     "f9": 200,
+     "lf": 69,
      "hz": 60,
      "qt": "l",
      "ch": "balanced",
@@ -216,5 +216,5 @@
  ],
  "errors": {},
  "extra": {},
- "sec": 36.7
+ "sec": 35.9
 }

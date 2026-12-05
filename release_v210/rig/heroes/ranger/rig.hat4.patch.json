@@ -1,0 +1,26 @@
+{
+  "_note": "替换型：装备 hat4_ranger 时，把 bone \"hat\" 的 part 指向 \"hat4\"（或运行时用下列值覆盖 parts.hat）。bone hat 枢轴 (208,104)、z=72、父骨骼 face 都不变；因贝雷帽外形比牛仔帽大，x/y/w/h 随之更换。",
+  "equip": {
+    "swap_bone_part": {
+      "hat": "hat4"
+    }
+  },
+  "parts": {
+    "hat4": {
+      "file": "hat4.webp",
+      "x": 74,
+      "y": 24,
+      "w": 236,
+      "h": 137,
+      "pivot": [
+        208.0,
+        104.0
+      ],
+      "z": 72
+    }
+  },
+  "bone_hat_pivot": [
+    208.0,
+    104.0
+  ]
+}

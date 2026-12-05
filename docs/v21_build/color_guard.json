@@ -1,6 +1,6 @@
 {
  "name": "color_guard",
- "time_bj": "2026-12-04 23:50:56",
+ "time_bj": "2026-12-05 12:41:27",
  "n": 8,
  "n_fail": 0,
  "fail": [],
@@ -26,13 +26,13 @@
    "info": {
     "ground_median_rgb": [
      74,
-     76,
-     61
+     77,
+     62
     ],
-    "dE_enemy_bullet": 78.6,
-    "dE_exp_mat": 110.0,
-    "dE_crate_gold": 96.0,
-    "loud_red_gold_pct": 0.02
+    "dE_enemy_bullet": 78.9,
+    "dE_exp_mat": 109.6,
+    "dE_crate_gold": 95.9,
+    "loud_red_gold_pct": 0.03
    }
   },
   {
@@ -41,13 +41,13 @@
    "info": {
     "ground_median_rgb": [
      45,
-     60,
+     61,
      51
     ],
-    "dE_enemy_bullet": 86.6,
-    "dE_exp_mat": 114.3,
-    "dE_crate_gold": 104.9,
-    "loud_red_gold_pct": 0.02
+    "dE_enemy_bullet": 86.9,
+    "dE_exp_mat": 113.5,
+    "dE_crate_gold": 104.4,
+    "loud_red_gold_pct": 0.03
    }
   },
   {
@@ -55,14 +55,14 @@
    "pass": true,
    "info": {
     "ground_median_rgb": [
-     59,
+     60,
      51,
-     52
+     53
     ],
-    "dE_enemy_bullet": 77.5,
-    "dE_exp_mat": 124.4,
-    "dE_crate_gold": 108.2,
-    "loud_red_gold_pct": 0.0
+    "dE_enemy_bullet": 77.0,
+    "dE_exp_mat": 125.0,
+    "dE_crate_gold": 108.5,
+    "loud_red_gold_pct": 0.03
    }
   },
   {
@@ -70,13 +70,13 @@
    "pass": true,
    "info": {
     "ground_median_rgb": [
-     84,
-     79,
+     85,
+     80,
      66
     ],
     "dE_enemy_bullet": 74.8,
-    "dE_exp_mat": 111.4,
-    "dE_crate_gold": 95.0,
+    "dE_exp_mat": 110.8,
+    "dE_crate_gold": 94.3,
     "loud_red_gold_pct": 0.02
    }
   },
@@ -85,14 +85,14 @@
    "pass": true,
    "info": {
     "ground_median_rgb": [
-     73,
+     74,
      77,
-     61
+     62
     ],
-    "dE_enemy_bullet": 79.4,
-    "dE_exp_mat": 109.0,
-    "dE_crate_gold": 95.6,
-    "loud_red_gold_pct": 0.0
+    "dE_enemy_bullet": 78.9,
+    "dE_exp_mat": 109.6,
+    "dE_crate_gold": 95.9,
+    "loud_red_gold_pct": 0.02
    }
   },
   {
@@ -107,7 +107,7 @@
     "dE_enemy_bullet": 86.4,
     "dE_exp_mat": 114.1,
     "dE_crate_gold": 104.7,
-    "loud_red_gold_pct": 0.0
+    "loud_red_gold_pct": 0.02
    }
   },
   {
@@ -115,18 +115,18 @@
    "pass": true,
    "info": {
     "ground_median_rgb": [
-     58,
+     59,
      51,
-     53
+     52
     ],
-    "dE_enemy_bullet": 77.9,
-    "dE_exp_mat": 124.7,
-    "dE_crate_gold": 108.9,
-    "loud_red_gold_pct": 0.02
+    "dE_enemy_bullet": 77.5,
+    "dE_exp_mat": 124.4,
+    "dE_crate_gold": 108.2,
+    "loud_red_gold_pct": 0.0
    }
   }
  ],
  "errors": {},
  "extra": {},
- "sec": 15.7
+ "sec": 15.1
 }

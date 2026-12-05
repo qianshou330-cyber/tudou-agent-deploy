@@ -1,6 +1,6 @@
 {
  "name": "audit_test",
- "time_bj": "2026-12-04 23:55:06",
+ "time_bj": "2026-12-05 12:44:06",
  "n": 9,
  "n_fail": 0,
  "fail": [],
@@ -9,7 +9,7 @@
    "name": "P1-6 index.html gzip 体积 ≤600 KB（原 2480 KB）",
    "pass": true,
    "info": {
-    "raw_kb": 1632,
+    "raw_kb": 1633,
     "gz_kb": 554
    }
   },
@@ -44,9 +44,9 @@
    "pass": true,
    "info": [
     {
-     "playerId": "p_72cb7cd0-8515-474a-85ed-c236f0b8adda",
+     "playerId": "p_5649353d-340d-4dbf-b832-558d550c6744",
      "date": "2026-12-04",
-     "runId": "daily-2026-12-04-1796399691992-400256",
+     "runId": "daily-2026-12-04-1796445832593-949216",
      "wave": 5,
      "kills": 100,
      "durationSec": 60,
@@ -63,7 +63,7 @@
    "name": "P1-2 普通单人局 lbCollectRun 照常返回周榜 payload",
    "pass": true,
    "info": {
-    "runId": "681a42ed-8245-43db-a8b3-68410b45a15c",
+    "runId": "d5e067a6-7cca-4623-8a42-2500cd6a9b92",
     "mode": "solo",
     "wave": 5,
     "kills": 0,
@@ -71,7 +71,7 @@
     "diff": 1,
     "humanCount": 1,
     "cleared20": false,
-    "endedAt": 1796399697982,
+    "endedAt": 1796445838448,
     "frame": "",
     "title": "",
     "sv": 3,
@@ -88,7 +88,7 @@
    "name": "P1-6 模拟 4G（gzip，同线上 nginx）首屏可玩时间 ≤4.0s",
    "pass": true,
    "info": {
-    "sec": 3.75
+    "sec": 3.57
    }
   },
   {
@@ -103,5 +103,5 @@
  ],
  "errors": {},
  "extra": {},
- "sec": 22.1
+ "sec": 20.9
 }

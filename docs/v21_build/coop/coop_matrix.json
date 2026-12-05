@@ -1,6 +1,6 @@
 {
  "name": "coop_matrix",
- "time_bj": "2026-12-05 00:04:22",
+ "time_bj": "2026-12-05 12:47:58",
  "n": 20,
  "n_fail": 0,
  "fail": [],
@@ -8,14 +8,14 @@
   {
    "name": "newH_newG: 建房 + 加入同一房间",
    "pass": true,
-   "info": "4204"
+   "info": "2358"
   },
   {
    "name": "newH_newG: 客机 7 秒内持续收快照（≥100 帧）、看得到怪",
    "pass": true,
    "info": {
-    "snaps": 148,
-    "guest_enemies": 3
+    "snaps": 143,
+    "guest_enemies": 2
    }
   },
   {
@@ -23,7 +23,7 @@
    "pass": true,
    "info": {
     "host_state": "playing",
-    "snaps_3s": 48
+    "snaps_3s": 49
    }
   },
   {
@@ -62,7 +62,7 @@
      ],
      [
       "ready(shop)",
-      "inactive"
+      "wait"
      ]
     ]
    }
@@ -80,14 +80,14 @@
   {
    "name": "newH_oldG: 建房 + 加入同一房间",
    "pass": true,
-   "info": "1339"
+   "info": "6934"
   },
   {
    "name": "newH_oldG: 客机 7 秒内持续收快照（≥100 帧）、看得到怪",
    "pass": true,
    "info": {
-    "snaps": 152,
-    "guest_enemies": 1
+    "snaps": 146,
+    "guest_enemies": 4
    }
   },
   {
@@ -95,7 +95,7 @@
    "pass": true,
    "info": {
     "host_state": "playing",
-    "snaps_3s": 49
+    "snaps_3s": 46
    }
   },
   {
@@ -129,10 +129,6 @@
       "wait"
      ],
      [
-      "levelup",
-      "wait"
-     ],
-     [
       "ready(shop)",
       "inactive"
      ]
@@ -152,14 +148,14 @@
   {
    "name": "oldH_newG: 建房 + 加入同一房间",
    "pass": true,
-   "info": "5883"
+   "info": "2706"
   },
   {
    "name": "oldH_newG: 客机 7 秒内持续收快照（≥100 帧）、看得到怪",
    "pass": true,
    "info": {
-    "snaps": 144,
-    "guest_enemies": 3
+    "snaps": 148,
+    "guest_enemies": 5
    }
   },
   {
@@ -225,8 +221,8 @@
  "extra": {
   "oldH_newG_old_host_pause": {
    "host_state": "playing",
-   "snaps_3s": 48
+   "snaps_3s": 46
   }
  },
- "sec": 115.8
+ "sec": 112.3
 }

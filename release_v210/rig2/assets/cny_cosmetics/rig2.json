@@ -1,0 +1,213 @@
+{
+  "id": "cny_cosmetics",
+  "kind": "overlay",
+  "name": "2027羊年新春皮肤部件",
+  "squad": "",
+  "defaultSkin": "normal",
+  "rigSpace": 240,
+  "scale2x": 2,
+  "refBodyW": 148,
+  "oneArm": false,
+  "atlas": {
+    "w": 384,
+    "h": 432,
+    "2x": "atlas_2x.webp",
+    "1x": "atlas_1x.webp"
+  },
+  "layersOrder": [
+    "back",
+    "hair_back",
+    "foot_l",
+    "foot_r",
+    "body",
+    "clothes",
+    "face",
+    "face_acc",
+    "hair_front",
+    "head_acc",
+    "hands"
+  ],
+  "frames": {
+    "cny_redpack_bag": {
+      "x": 4,
+      "y": 4,
+      "w": 156,
+      "h": 148,
+      "layer": "back",
+      "anchor": [
+        0.5,
+        0.52
+      ],
+      "offset": [
+        0,
+        -4
+      ]
+    },
+    "cny_lion_cape": {
+      "x": 164,
+      "y": 4,
+      "w": 182,
+      "h": 140,
+      "layer": "back",
+      "anchor": [
+        0.5,
+        0.4
+      ],
+      "offset": [
+        0,
+        12
+      ]
+    },
+    "cny_lion_hat": {
+      "x": 4,
+      "y": 156,
+      "w": 150,
+      "h": 112,
+      "layer": "head_acc",
+      "anchor": [
+        0.5,
+        0.68
+      ],
+      "offset": [
+        0,
+        -74
+      ]
+    },
+    "cny_sheep_hat": {
+      "x": 158,
+      "y": 156,
+      "w": 162,
+      "h": 96,
+      "layer": "head_acc",
+      "anchor": [
+        0.5,
+        0.66
+      ],
+      "offset": [
+        0,
+        -76
+      ]
+    },
+    "cny_tangzhuang": {
+      "x": 4,
+      "y": 272,
+      "w": 148,
+      "h": 86,
+      "layer": "clothes",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0.0,
+        18.64
+      ],
+      "allowSleeves": false
+    },
+    "cny_melon_hat": {
+      "x": 156,
+      "y": 272,
+      "w": 98,
+      "h": 76,
+      "layer": "head_acc",
+      "anchor": [
+        0.5,
+        0.75
+      ],
+      "offset": [
+        0,
+        -76
+      ]
+    },
+    "cny_blush_face": {
+      "x": 258,
+      "y": 272,
+      "w": 66,
+      "h": 56,
+      "layer": "face",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -30
+      ]
+    },
+    "cny_firework_proj": {
+      "x": 328,
+      "y": 272,
+      "w": 46,
+      "h": 54,
+      "layer": "hands",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "cny_fu_clip": {
+      "x": 4,
+      "y": 362,
+      "w": 36,
+      "h": 54,
+      "layer": "head_acc",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        44,
+        -64
+      ]
+    },
+    "cny_sheep_shoe_l": {
+      "x": 44,
+      "y": 362,
+      "w": 62,
+      "h": 42,
+      "layer": "foot_l",
+      "anchor": [
+        0.5,
+        0.38
+      ],
+      "offset": [
+        -30,
+        82
+      ]
+    },
+    "cny_sheep_shoe_r": {
+      "x": 110,
+      "y": 362,
+      "w": 62,
+      "h": 42,
+      "layer": "foot_r",
+      "anchor": [
+        0.5,
+        0.38
+      ],
+      "offset": [
+        30,
+        82
+      ]
+    },
+    "cny_gold_shades": {
+      "x": 176,
+      "y": 362,
+      "w": 100,
+      "h": 38,
+      "layer": "face_acc",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        -34
+      ]
+    }
+  }
+}

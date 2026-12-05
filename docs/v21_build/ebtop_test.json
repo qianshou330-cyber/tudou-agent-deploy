@@ -1,6 +1,6 @@
 {
  "name": "ebtop_test",
- "time_bj": "2026-12-04 23:53:04",
+ "time_bj": "2026-12-05 12:41:50",
  "n": 7,
  "n_fail": 0,
  "fail": [],
@@ -18,7 +18,7 @@
      "lastNearPlayer": 1,
      "lastOverBoss": 0,
      "lastCapped": 0,
-     "totalOverlay": 6
+     "totalOverlay": 7
     }
    }
   },
@@ -43,7 +43,7 @@
     "lastNearPlayer": 2,
     "lastOverBoss": 2,
     "lastCapped": 0,
-    "totalOverlay": 28
+    "totalOverlay": 37
    }
   },
   {
@@ -57,7 +57,7 @@
     "lastNearPlayer": 24,
     "lastOverBoss": 0,
     "lastCapped": 6,
-    "totalOverlay": 224
+    "totalOverlay": 237
    }
   },
   {
@@ -101,5 +101,5 @@
  ],
  "errors": {},
  "extra": {},
- "sec": 22.8
+ "sec": 21.9
 }

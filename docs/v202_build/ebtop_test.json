@@ -1,0 +1,105 @@
+{
+ "name": "ebtop_test",
+ "time_bj": "2026-12-05 12:34:02",
+ "n": 7,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "EBTOP-1 GL 模式下近身敌弹置顶，远距敌弹保留 GL 批处理",
+   "pass": true,
+   "info": {
+    "gl": true,
+    "eb": {
+     "on": true,
+     "maxOverlay": 24,
+     "lastHostCount": 1,
+     "lastClientCount": 0,
+     "lastNearPlayer": 1,
+     "lastOverBoss": 0,
+     "lastCapped": 0,
+     "totalOverlay": 7
+    }
+   }
+  },
+  {
+   "name": "EBTOP-2 顶层 2D 画布角色重叠处像素确实被敌弹覆盖（未被角色身体挡住）",
+   "pass": true,
+   "info": {
+    "sx": 195,
+    "sy": 406,
+    "maxChroma": 169,
+    "bulletPx": 44
+   }
+  },
+  {
+   "name": "EBTOP-3 Boss 身体上发射的敌弹同样置顶可见",
+   "pass": true,
+   "info": {
+    "on": true,
+    "maxOverlay": 24,
+    "lastHostCount": 4,
+    "lastClientCount": 0,
+    "lastNearPlayer": 2,
+    "lastOverBoss": 2,
+    "lastCapped": 0,
+    "totalOverlay": 33
+   }
+  },
+  {
+   "name": "EBTOP-4 每帧补画硬封顶 24 颗，且玩家附近优先于 Boss",
+   "pass": true,
+   "info": {
+    "on": true,
+    "maxOverlay": 24,
+    "lastHostCount": 24,
+    "lastClientCount": 0,
+    "lastNearPlayer": 24,
+    "lastOverBoss": 0,
+    "lastCapped": 6,
+    "totalOverlay": 205
+   }
+  },
+  {
+   "name": "EBTOP-5 GL 运行全程 0 pageerror、0 静态 4xx/5xx",
+   "pass": true,
+   "info": {
+    "errs": [],
+    "bad": []
+   }
+  },
+  {
+   "name": "EBTOP-6 ?ebtop=0 一键关闭生效（顶层不补画，敌弹像素明显低于开启态）",
+   "pass": true,
+   "info": {
+    "st": {
+     "on": false,
+     "cnt": 0
+    },
+    "px_off": {
+     "sx": 195,
+     "sy": 406,
+     "maxChroma": 57,
+     "bulletPx": 0
+    },
+    "px_on": {
+     "sx": 195,
+     "sy": 406,
+     "maxChroma": 169,
+     "bulletPx": 44
+    }
+   }
+  },
+  {
+   "name": "EBTOP-7 2D 模式走原有路径（overlay 计数为 0，行为不变）",
+   "pass": true,
+   "info": {
+    "gl": false,
+    "cnt": 0
+   }
+  }
+ ],
+ "errors": {},
+ "extra": {},
+ "sec": 21.2
+}

@@ -1,6 +1,6 @@
 {
  "name": "m8_s3_test",
- "time_bj": "2026-12-04 23:57:14",
+ "time_bj": "2026-12-05 12:44:25",
  "n": 8,
  "n_fail": 0,
  "fail": [],
@@ -60,7 +60,7 @@
     "assistOn": true,
     "allowLb": false,
     "pl": {
-     "runId": "4470d9f3-dec5-490f-957c-9d117c3a4e27",
+     "runId": "31c4fd8b-42b2-420f-a3b5-da2efc5412eb",
      "mode": "solo",
      "wave": 11,
      "kills": 0,
@@ -68,7 +68,7 @@
      "diff": 2,
      "humanCount": 1,
      "cleared20": false,
-     "endedAt": 1796399823004,
+     "endedAt": 1796445854681,
      "frame": "",
      "title": "",
      "sv": 3,
@@ -76,7 +76,7 @@
      "assistMod": true
     },
     "plNorm": {
-     "runId": "a5cff8cd-4ee6-4f9e-a840-8c677f61192b",
+     "runId": "1d40d4f8-3183-498a-a2ce-c0ebe3806037",
      "mode": "solo",
      "wave": 11,
      "kills": 0,
@@ -84,7 +84,7 @@
      "diff": 2,
      "humanCount": 1,
      "cleared20": false,
-     "endedAt": 1796399823005,
+     "endedAt": 1796445854681,
      "frame": "",
      "title": "",
      "sv": 3,
@@ -106,7 +106,7 @@
     "assistOn": true,
     "allowLb": false,
     "pl": {
-     "runId": "4470d9f3-dec5-490f-957c-9d117c3a4e27",
+     "runId": "31c4fd8b-42b2-420f-a3b5-da2efc5412eb",
      "mode": "solo",
      "wave": 11,
      "kills": 0,
@@ -114,7 +114,7 @@
      "diff": 2,
      "humanCount": 1,
      "cleared20": false,
-     "endedAt": 1796399823004,
+     "endedAt": 1796445854681,
      "frame": "",
      "title": "",
      "sv": 3,
@@ -122,7 +122,7 @@
      "assistMod": true
     },
     "plNorm": {
-     "runId": "a5cff8cd-4ee6-4f9e-a840-8c677f61192b",
+     "runId": "1d40d4f8-3183-498a-a2ce-c0ebe3806037",
      "mode": "solo",
      "wave": 11,
      "kills": 0,
@@ -130,7 +130,7 @@
      "diff": 2,
      "humanCount": 1,
      "cleared20": false,
-     "endedAt": 1796399823005,
+     "endedAt": 1796445854681,
      "frame": "",
      "title": "",
      "sv": 3,
@@ -144,7 +144,7 @@
    "pass": true,
    "info": {
     "pl": {
-     "runId": "4470d9f3-dec5-490f-957c-9d117c3a4e27",
+     "runId": "31c4fd8b-42b2-420f-a3b5-da2efc5412eb",
      "mode": "solo",
      "wave": 11,
      "kills": 0,
@@ -152,7 +152,7 @@
      "diff": 2,
      "humanCount": 1,
      "cleared20": false,
-     "endedAt": 1796399823004,
+     "endedAt": 1796445854681,
      "frame": "",
      "title": "",
      "sv": 3,
@@ -160,7 +160,7 @@
      "assistMod": true
     },
     "plNorm": {
-     "runId": "a5cff8cd-4ee6-4f9e-a840-8c677f61192b",
+     "runId": "1d40d4f8-3183-498a-a2ce-c0ebe3806037",
      "mode": "solo",
      "wave": 11,
      "kills": 0,
@@ -168,7 +168,7 @@
      "diff": 2,
      "humanCount": 1,
      "cleared20": false,
-     "endedAt": 1796399823005,
+     "endedAt": 1796445854681,
      "frame": "",
      "title": "",
      "sv": 3,
@@ -194,7 +194,7 @@
      "mult": 1.5,
      "matMult": 1.6
     },
-    "avg_ms": 34.81,
+    "avg_ms": 37.03,
     "errs": []
    }
   },
@@ -210,5 +210,5 @@
  ],
  "errors": {},
  "extra": {},
- "sec": 19.8
+ "sec": 19.1
 }

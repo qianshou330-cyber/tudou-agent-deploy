@@ -1,0 +1,92 @@
+{
+  "id": "cny_lobby",
+  "kind": "overlay",
+  "name": "2027新春大厅装饰素材",
+  "squad": "",
+  "defaultSkin": "normal",
+  "rigSpace": 240,
+  "scale2x": 2,
+  "refBodyW": 148,
+  "oneArm": false,
+  "atlas": {
+    "w": 384,
+    "h": 416,
+    "2x": "atlas_2x.webp",
+    "1x": "atlas_1x.webp"
+  },
+  "layersOrder": [
+    "back",
+    "hair_back",
+    "foot_l",
+    "foot_r",
+    "body",
+    "clothes",
+    "face",
+    "face_acc",
+    "hair_front",
+    "head_acc",
+    "hands"
+  ],
+  "frames": {
+    "cny_emblem": {
+      "x": 4,
+      "y": 4,
+      "w": 184,
+      "h": 220,
+      "layer": "head_acc",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "cny_lantern": {
+      "x": 192,
+      "y": 4,
+      "w": 134,
+      "h": 182,
+      "layer": "head_acc",
+      "anchor": [
+        0.5,
+        0.0
+      ],
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "cny_papercut_sheep": {
+      "x": 4,
+      "y": 228,
+      "w": 176,
+      "h": 176,
+      "layer": "head_acc",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "cny_redpack_icon": {
+      "x": 184,
+      "y": 228,
+      "w": 116,
+      "h": 158,
+      "layer": "head_acc",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "offset": [
+        0,
+        0
+      ]
+    }
+  }
+}
