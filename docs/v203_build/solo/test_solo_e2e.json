@@ -1,0 +1,396 @@
+{
+ "name": "test_solo_e2e",
+ "time_bj": "2026-12-13 21:34:52",
+ "n": 27,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "FLOW-06: 多层弹窗(#pnOverlay + #paSettingsOverlay)单次 Esc 仅关闭最顶层绝不穿透",
+   "pass": true,
+   "info": {
+    "pre": {
+     "pnOpen": true,
+     "setOpen": true
+    },
+    "mid": {
+     "pnOpen": false,
+     "setOpen": true
+    },
+    "end": {
+     "pnOpen": false,
+     "setOpen": false
+    }
+   }
+  },
+  {
+   "name": "REND-02: 主角朝左武器反镜像修复生效并产出左右对照图",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "PHYS-08 & COMBAT-06 & BUF: 高速 CCD + 独立查询缓冲 + 近战砍树触发第 6 击蓄电电容守卫拦住 tree 不误伤远怪零报错",
+   "pass": true,
+   "info": {
+    "pre": {
+     "ccdHit": true,
+     "ccdMiss": true,
+     "bufDistinct": true,
+     "v0": 5
+    },
+    "tree": {
+     "treesLeft": 0,
+     "treeHp": 0,
+     "fruitDrops": 0,
+     "v1": 6,
+     "farUntouched": true
+    }
+   }
+  },
+  {
+   "name": "COMBAT-REENTRY & SPLIT: 棱镜激光不坏外层 QUERY_BUF 且裂变子怪带 spawnAnim 破土保护",
+   "pass": true,
+   "info": {
+    "bufIntact": true,
+    "snap0": [
+     2,
+     0,
+     1
+    ],
+    "snap1": [
+     2,
+     0,
+     1
+    ],
+    "miniCount": 3,
+    "miniSpawnAnims": [
+     0.26,
+     0.26,
+     0.26
+    ]
+   }
+  },
+  {
+   "name": "COMBAT-05: 贴墙炮台发射子弹回夹出膛有效命中不被第 0 帧秒删",
+   "pass": true,
+   "info": {
+    "enemy_hp_after": 160
+   }
+  },
+  {
+   "name": "ECON-02: speedPct=-150% 时移速钳制 >=30% 且按 D 向右移动不反转",
+   "pass": true,
+   "info": {
+    "speedMult": 0.3,
+    "x0": 0,
+    "x1": 32.9
+   }
+  },
+  {
+   "name": "REV-PRIEST-01: 单人波间商人外观保持正常商人 (priestState().morph === 0，绝不变紫大祭司)",
+   "pass": true,
+   "info": {
+    "shopActive": true,
+    "priestOn": 0,
+    "morph": 0,
+    "clock": 0
+   }
+  },
+  {
+   "name": "FLOW-01 & PHYS-09: ShopNPC 自动降 1x、开店按 Space 不冲刺、按 Esc 只关窗不误暂停",
+   "pass": true,
+   "info": {
+    "before_sp": {
+     "x": 100,
+     "y": -150,
+     "dash": 0,
+     "speed": 1
+    },
+    "after_sp": {
+     "x": 100,
+     "y": -150,
+     "dash": 0,
+     "shopOpen": true
+    },
+    "after_esc": {
+     "shopOpen": false,
+     "pauseOpen": false,
+     "state": "playing"
+    }
+   }
+  },
+  {
+   "name": "FLOW-RESTART: 连续「再来一局」重开两局零残留、商人形态正常且 rAF 无叠加加速",
+   "pass": true,
+   "info": [
+    {
+     "wave": 1,
+     "kills": 0,
+     "mats": 0,
+     "shopActive": false,
+     "drops": 0,
+     "turrets": 0,
+     "rafPerSec": 56,
+     "initReset": {
+      "w": 1,
+      "k": 0,
+      "m": 0,
+      "morph": 0
+     }
+    },
+    {
+     "wave": 1,
+     "kills": 0,
+     "mats": 0,
+     "shopActive": false,
+     "drops": 0,
+     "turrets": 0,
+     "rafPerSec": 60,
+     "initReset": {
+      "w": 1,
+      "k": 0,
+      "m": 0,
+      "morph": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "PHYS-03 (Q2-A): 独臂土豆 1 槽商店正常刷武器 + 同款升阶 T1->T2 + 异款替换折抵",
+   "pass": true,
+   "info": {
+    "init": {
+     "charId": "onearm",
+     "wid0": "smg",
+     "tier0": 1,
+     "hasWeaponOffer": true,
+     "wLen": 1
+    },
+    "after_up": {
+     "len": 1,
+     "id": "smg",
+     "tier": 2,
+     "mats": 980
+    },
+    "after_swap": {
+     "len": 1,
+     "id": "pistol",
+     "tier": 1,
+     "mats": 965
+    }
+   }
+  },
+  {
+   "name": "PHYS-04: T4 武器回收 UI 结算 materials 有限非 NaN 且获得回收金币",
+   "pass": true,
+   "info": {
+    "m0": 965,
+    "m1": 973,
+    "finite": true,
+    "gain": 8
+   }
+  },
+  {
+   "name": "ECON-05: 宝箱快速双连点防重入锁生效（不重复领奖且计数不为负）",
+   "pass": true,
+   "info": {
+    "pendingAfter": 0,
+    "itemsGain": 1
+   }
+  },
+  {
+   "name": "REND-12: S3 新增角色(独臂土豆)结算页正常渲染零报错",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "PERF-08: drops 软上限 180 无损合并，材料与经验 100% 守恒",
+   "pass": true,
+   "info": {
+    "len": 180,
+    "sumV": 900,
+    "gotV": 900,
+    "sumX": 600,
+    "gotX": 600,
+    "ok": true
+   }
+  },
+  {
+   "name": "PERF-09: PERF3.swapPop + allocFloat 真同引用复用且扩展字段彻底复位",
+   "pass": true,
+   "info": {
+    "sameRef": true,
+    "genInc": true,
+    "fieldsReset": true,
+    "ok": true
+   }
+  },
+  {
+   "name": "PERF-14: PERF3.isReduceMotionCached 已正确导出且返回布尔值",
+   "pass": true,
+   "info": {
+    "exported": true,
+    "val": false
+   }
+  },
+  {
+   "name": "PHYS-05: 原始 6 件羁绊满血吃果绝不反扣血",
+   "pass": true,
+   "info": {
+    "before": 42,
+    "after": 44
+   }
+  },
+  {
+   "name": "PHYS-02: 和平土豆波末 6 只存活敌人放生结算材料 >= 12",
+   "pass": true,
+   "info": {
+    "mats": 13
+   }
+  },
+  {
+   "name": "PHYS-01: 无尽 W25->26 词条弹窗关闭 ShopNPC 且停留 450ms 绝不重触发 finishWave/双倍结算",
+   "pass": true,
+   "info": {
+    "open": {
+     "called": true,
+     "ovVis": true,
+     "shopAct": false,
+     "immediateDone": false,
+     "mats0": 13,
+     "isMutOpen": true
+    },
+    "mid": {
+     "shopReopened": false,
+     "matsAfterWait": 13,
+     "stillMutOpen": true
+    },
+    "pick": {
+     "clicked": true,
+     "mutDone": true,
+     "mutClosed": true
+    }
+   }
+  },
+  {
+   "name": "REND-01: 手机横屏 640x360 商店底部栏可见且顶部角标与武器名零重叠",
+   "pass": true,
+   "info": {
+    "shopActive": true,
+    "nextBtnVisible": true,
+    "badgeOverlaps": [],
+    "vw": 640,
+    "vh": 360
+   }
+  },
+  {
+   "name": "REND-01: 手机横屏 844x390 商店底部栏可见且顶部角标与武器名零重叠",
+   "pass": true,
+   "info": {
+    "shopActive": true,
+    "nextBtnVisible": true,
+    "badgeOverlaps": [],
+    "vw": 844,
+    "vh": 390
+   }
+  },
+  {
+   "name": "REND-06: 手机竖屏 390x844 HUD 按钮零重叠",
+   "pass": true,
+   "info": {
+    "rects": [
+     {
+      "id": "pauseBtn",
+      "l": 342,
+      "t": 10,
+      "r": 378,
+      "b": 46
+     },
+     {
+      "id": "dashBtn",
+      "l": 310,
+      "t": 682,
+      "r": 376,
+      "b": 748
+     }
+    ],
+    "overlaps": []
+   }
+  },
+  {
+   "name": "PERF-01: 禁用 localStorage 隐私模式正常启动且 0 崩溃",
+   "pass": true,
+   "info": {
+    "ok": true,
+    "errs": []
+   }
+  },
+  {
+   "name": "FLOW-02: 新手教学真实 #tutLayer 退出彻底清理 + 聚光灯(.is-shop/auto/.tut-featured)挖空真实鼠标点击严格单发(clicks===1)",
+   "pass": true,
+   "info": {
+    "open": true,
+    "after_quit": {
+     "layerExists": true,
+     "layerHidden": true,
+     "hasIsShop": false,
+     "cvInlinePe": "",
+     "wtVis": "",
+     "titleActive": true
+    },
+    "spot_info": {
+     "layerHidden": false,
+     "isShop": true,
+     "cvPe": "auto",
+     "hasFeatured": true,
+     "hasHole": true,
+     "hasTarget": true,
+     "x": 725.625,
+     "y": 420.015625
+    },
+    "spot_after": {
+     "clicks": 1,
+     "cvInlinePe": ""
+    }
+   }
+  },
+  {
+   "name": "PERF-03 & REND-04/07: WebGL 正常渲染后触发 fallback() 彻底销毁 #glCanvas 显存、getDpr()>0 并切回 2D 零报错",
+   "pass": true,
+   "info": {
+    "before": {
+     "pixiActive": true,
+     "glCanvasW": 1280,
+     "glCanvasH": 800,
+     "dpr": 1
+    },
+    "after": {
+     "pixiActive": false,
+     "glCanvasExists": false,
+     "dpr": 1
+    }
+   }
+  },
+  {
+   "name": "SOLO-ZERO-ERR: 单人全闭环与全部定向回归 0 pageerror & 0 console.error",
+   "pass": true,
+   "info": {}
+  },
+  {
+   "name": "SOLO-ZERO-HTTP-ERR: 全程静态资源 0 个 4xx/5xx",
+   "pass": true,
+   "info": []
+  }
+ ],
+ "errors": {
+  "solo_desktop": [],
+  "land_640x360": [],
+  "land_844x390": [],
+  "mobile_hud": [],
+  "privacy_no_ls": [],
+  "tut_quit": [],
+  "webgl_solo": []
+ },
+ "extra": {},
+ "sec": 75.2
+}

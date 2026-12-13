@@ -1,0 +1,69 @@
+{
+ "version": 1,
+ "note": "角色序列帧清单。placeholder=true 的条目默认不启用，只有 ?animfw=1 才启用；Godot 正式素材放 anim/<角色id>/ 并把 placeholder 设为 false（或删掉该字段）。",
+ "chars": {
+  "balanced": {
+   "json": "balanced/balanced.json",
+   "source": "godot charanim_build",
+   "variants": {
+    "hat4": "balanced/hat4/balanced.json"
+   }
+  },
+  "brawler": {
+   "json": "brawler/brawler.json",
+   "source": "godot charanim_build",
+   "variants": {
+    "hat4": "brawler/hat4/brawler.json"
+   }
+  },
+  "ranger": {
+   "json": "ranger/ranger.json",
+   "source": "godot charanim_build",
+   "variants": {
+    "hat4": "ranger/hat4/ranger.json"
+   }
+  },
+  "engineer": {
+   "json": "engineer/engineer.json",
+   "source": "godot charanim_build",
+   "variants": {
+    "hat4": "engineer/hat4/engineer.json"
+   }
+  },
+  "demoman": {
+   "json": "demoman/demoman.json",
+   "source": "godot charanim_build",
+   "variants": {
+    "hat4": "demoman/hat4/demoman.json"
+   }
+  },
+  "vampire": {
+   "json": "vampire/vampire.json",
+   "source": "godot charanim_build",
+   "variants": {
+    "hat4": "vampire/hat4/vampire.json"
+   }
+  },
+  "detective": {
+   "json": "detective/detective.json",
+   "source": "godot charanim_build",
+   "variants": {
+    "hat4": "detective/hat4/detective.json"
+   }
+  },
+  "shopkeeper": {
+   "json": "shopkeeper/shopkeeper.json",
+   "source": "godot charanim_build",
+   "variants": {
+    "hat4": "shopkeeper/hat4/shopkeeper.json"
+   }
+  },
+  "orchard": {
+   "json": "orchard/orchard.json",
+   "source": "godot charanim_build",
+   "variants": {
+    "hat4": "orchard/hat4/orchard.json"
+   }
+  }
+ }
+}

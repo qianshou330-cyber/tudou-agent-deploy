@@ -1,0 +1,32 @@
+{
+  "_note": "替换型：装备 hat4_shopkeeper 时 bone \"hat\" 的 part 指向 \"hat4\"（枢轴 (212,88)、z72、父骨骼 face 不变）。",
+  "equip": {
+    "swap_bone_part": {
+      "hat": "hat4"
+    },
+    "points_override": {
+      "headTop": [
+        212.0,
+        2.0
+      ]
+    }
+  },
+  "parts": {
+    "hat4": {
+      "file": "hat4.webp",
+      "x": 144,
+      "y": 2,
+      "w": 134,
+      "h": 105,
+      "pivot": [
+        212.0,
+        88.0
+      ],
+      "z": 72
+    }
+  },
+  "bone_hat_pivot": [
+    212.0,
+    88.0
+  ]
+}

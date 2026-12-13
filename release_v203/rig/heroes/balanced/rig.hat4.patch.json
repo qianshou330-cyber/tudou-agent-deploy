@@ -1,0 +1,44 @@
+{
+  "_note": "新增型：装备 hat4_balanced 时 ①新增 bone \"hat4\"（parent face，pivot 见下）+ part hat4；②parts.body.file 换成 body_nohat.webp（尺寸/位置/枢轴与原 body 完全一致）；③隐藏 tail（头巾飘带）。卸下时三项全部还原。",
+  "equip": {
+    "add_bones": [
+      {
+        "name": "hat4",
+        "parent": "face",
+        "pivot": [
+          215.0,
+          108.0
+        ],
+        "part": "hat4"
+      }
+    ],
+    "parts_override": {
+      "body": {
+        "file": "body_nohat.webp"
+      }
+    },
+    "hide_bones": [
+      "tail"
+    ],
+    "points_override": {
+      "headTop": [
+        215.0,
+        2.0
+      ]
+    }
+  },
+  "parts": {
+    "hat4": {
+      "file": "hat4.webp",
+      "x": 136,
+      "y": 2,
+      "w": 206,
+      "h": 145,
+      "pivot": [
+        215.0,
+        108.0
+      ],
+      "z": 72
+    }
+  }
+}

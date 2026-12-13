@@ -1,0 +1,275 @@
+{
+  "name": "hero_balanced",
+  "title": "全能土豆",
+  "id": "balanced",
+  "space": "2x of the 192px game sprite (384x384); game draws the hero at 66px => scale 66/384",
+  "size": [
+    384,
+    384
+  ],
+  "outline": "#120605",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "pivot": [
+        224.0,
+        348.0
+      ],
+      "part": null
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "pivot": [
+        224.0,
+        332.0
+      ],
+      "part": "body"
+    },
+    {
+      "name": "tail",
+      "parent": "body",
+      "pivot": [
+        118.0,
+        100.0
+      ],
+      "part": "tail"
+    },
+    {
+      "name": "foot_l",
+      "parent": "body",
+      "pivot": [
+        164.0,
+        326.0
+      ],
+      "part": "foot_l"
+    },
+    {
+      "name": "foot_r",
+      "parent": "body",
+      "pivot": [
+        282.0,
+        322.0
+      ],
+      "part": "foot_r"
+    },
+    {
+      "name": "arm_r",
+      "parent": "body",
+      "pivot": [
+        332.0,
+        208.0
+      ],
+      "part": "arm_r"
+    },
+    {
+      "name": "gun",
+      "parent": "arm_r",
+      "pivot": [
+        360.0,
+        196.0
+      ],
+      "part": "gun"
+    },
+    {
+      "name": "arm_l",
+      "parent": "body",
+      "pivot": [
+        110.0,
+        216.0
+      ],
+      "part": "arm_l"
+    },
+    {
+      "name": "face",
+      "parent": "body",
+      "pivot": [
+        254.0,
+        160.0
+      ],
+      "part": null
+    },
+    {
+      "name": "eye_l",
+      "parent": "face",
+      "pivot": [
+        213.0,
+        162.0
+      ],
+      "part": "eye_l"
+    },
+    {
+      "name": "eye_r",
+      "parent": "face",
+      "pivot": [
+        295.0,
+        156.0
+      ],
+      "part": "eye_r"
+    },
+    {
+      "name": "brow_l",
+      "parent": "face",
+      "pivot": [
+        212.0,
+        142.0
+      ],
+      "part": "brow_l"
+    },
+    {
+      "name": "brow_r",
+      "parent": "face",
+      "pivot": [
+        292.0,
+        137.0
+      ],
+      "part": "brow_r"
+    },
+    {
+      "name": "mouth",
+      "parent": "face",
+      "pivot": [
+        254.0,
+        175.0
+      ],
+      "part": "mouth"
+    }
+  ],
+  "parts": {
+    "tail": {
+      "file": "tail.webp",
+      "x": 3.0,
+      "y": 78.0,
+      "w": 121,
+      "h": 166,
+      "z": 10
+    },
+    "arm_r": {
+      "file": "arm_r.webp",
+      "x": 315.0,
+      "y": 175.5,
+      "w": 66,
+      "h": 66,
+      "z": 20
+    },
+    "foot_l": {
+      "file": "foot_l.webp",
+      "x": 135.0,
+      "y": 306.5,
+      "w": 56,
+      "h": 48,
+      "z": 30
+    },
+    "foot_r": {
+      "file": "foot_r.webp",
+      "x": 255.0,
+      "y": 290.0,
+      "w": 58,
+      "h": 60,
+      "z": 30
+    },
+    "arm_l": {
+      "file": "arm_l.webp",
+      "x": 70.0,
+      "y": 190.5,
+      "w": 56,
+      "h": 59,
+      "z": 80
+    },
+    "eye_l": {
+      "file": "eye_l.webp",
+      "x": 196.0,
+      "y": 147.0,
+      "w": 34,
+      "h": 28,
+      "z": 60
+    },
+    "eye_r": {
+      "file": "eye_r.webp",
+      "x": 276.0,
+      "y": 141.0,
+      "w": 30,
+      "h": 31,
+      "z": 60
+    },
+    "brow_l": {
+      "file": "brow_l.webp",
+      "x": 191.0,
+      "y": 135.0,
+      "w": 40,
+      "h": 16,
+      "z": 62
+    },
+    "brow_r": {
+      "file": "brow_r.webp",
+      "x": 273.5,
+      "y": 127.0,
+      "w": 36,
+      "h": 23,
+      "z": 62
+    },
+    "mouth": {
+      "file": "mouth.webp",
+      "x": 234.0,
+      "y": 166.5,
+      "w": 38,
+      "h": 20,
+      "z": 61
+    },
+    "body": {
+      "file": "body.webp",
+      "x": 98.5,
+      "y": 28.5,
+      "w": 240,
+      "h": 313,
+      "z": 50
+    },
+    "gun": {
+      "file": "gun.webp",
+      "x": 321.0,
+      "y": 122.0,
+      "w": 173,
+      "h": 124,
+      "z": 15
+    }
+  },
+  "points": {
+    "headTop": [
+      215.04,
+      46.08
+    ],
+    "eyes": [
+      249.6,
+      153.6
+    ],
+    "mouth": [
+      249.6,
+      184.32
+    ],
+    "chest": [
+      222.72,
+      261.12
+    ],
+    "feetL": [
+      161.28,
+      337.92
+    ],
+    "feetR": [
+      276.48,
+      334.08
+    ],
+    "muzzle": [
+      493.7,
+      154.7
+    ],
+    "eject": [
+      423.0,
+      140.0
+    ]
+  },
+  "tail": {
+    "axis": "x-",
+    "length": 121.0
+  }
+}

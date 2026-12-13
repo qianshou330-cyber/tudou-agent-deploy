@@ -188,6 +188,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--url', default='http://127.0.0.1:8214/')
     ap.add_argument('--out', default='docs/v202_m_build')
+    ap.add_argument('--expect-ver', default='2.0.2')
     a = ap.parse_args()
 
     out = pathlib.Path(a.out)
@@ -284,7 +285,10 @@ def main():
             off_chk = pg4.evaluate("""async () => {
               const vj = await (await fetch('version.json')).json();
               window.__pn1.open();
-              const pnTxt = (document.getElementById('pnOverlay') || document.body).innerText || '';
+              const getTxt = () => (document.getElementById('pnOverlay') || document.body).innerText || '';
+              let pnTxt = getTxt();
+              const hb = document.getElementById('pnHistBtn');
+              if (hb) { hb.click(); pnTxt += '\\n' + getTxt(); }
               window.__pn1.close();
               return {
                 on: window.__mobperf && window.__mobperf.on,
@@ -436,7 +440,7 @@ def main():
         extra_checks['vib'][0] is True and extra_checks['vib'][1] is False and extra_checks['vib'][3] >= 2
         and extra_checks['sfxNormalBlocked'] and extra_checks['sfxCritAllowed']
         and off_chk['on'] is False and off_chk['active'] is False and off_chk['dpr'] == 2
-        and off_chk['vj'].get('ver') == '2.0.2' and off_chk['pnHasMobile']
+        and off_chk['vj'].get('ver') == a.expect_ver and off_chk['pnHasMobile']
         and len(all_errs) == 0 and len(all_bad) == 0,
         {'vib': extra_checks['vib'], 'sfx': [extra_checks['sfxNormalBlocked'], extra_checks['sfxCritAllowed']], 'off': off_chk, 'errs': all_errs, 'bad': all_bad},
     )

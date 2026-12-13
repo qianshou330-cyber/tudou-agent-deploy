@@ -1,0 +1,434 @@
+{
+ "name": "test_coop_e2e",
+ "time_bj": "2026-12-13 21:31:47",
+ "n": 28,
+ "n_fail": 0,
+ "fail": [],
+ "items": [
+  {
+   "name": "SRV-RELAY-01: relay-node /healthz 返回 ok",
+   "pass": true,
+   "info": {
+    "status": 200,
+    "body": "ok rooms=0"
+   }
+  },
+  {
+   "name": "SRV-RELAY-02: 超过 64KB 载荷自动拒绝断开",
+   "pass": true,
+   "info": {
+    "oversizeClosed": true,
+    "oversizeCode": 1009,
+    "rateClosed": true,
+    "rateCode": 4009,
+    "badRoomClosed": true,
+    "badRoomCode": 0,
+    "spoofBlocked": true,
+    "guestGotSysSpoof": false,
+    "guestGotNormalSnap": true,
+    "healthAfter": true
+   }
+  },
+  {
+   "name": "SRV-RELAY-03: 高频 300+/s 踢出(4009) + 畸形 URL/非法房号拒绝且进程存活",
+   "pass": true,
+   "info": {
+    "probe": {
+     "oversizeClosed": true,
+     "oversizeCode": 1009,
+     "rateClosed": true,
+     "rateCode": 4009,
+     "badRoomClosed": true,
+     "badRoomCode": 0,
+     "spoofBlocked": true,
+     "guestGotSysSpoof": false,
+     "guestGotNormalSnap": true,
+     "healthAfter": true
+    },
+    "bad_raw_http": "HTTP/1.1 400 Bad Request"
+   }
+  },
+  {
+   "name": "SRV-RELAY-04: 快路径 _sys 伪造注入彻底拦截且正常快照正常转发",
+   "pass": true,
+   "info": {
+    "oversizeClosed": true,
+    "oversizeCode": 1009,
+    "rateClosed": true,
+    "rateCode": 4009,
+    "badRoomClosed": true,
+    "badRoomCode": 0,
+    "spoofBlocked": true,
+    "guestGotSysSpoof": false,
+    "guestGotNormalSnap": true,
+    "healthAfter": true
+   }
+  },
+  {
+   "name": "SRV-LB-01a: lb_server /api/lb/health 正常",
+   "pass": true,
+   "info": {
+    "status": 200,
+    "body": "{\"ok\": true, \"week\": \"2026-W50\", \"runs\": 0, \"dailyRuns\": 0, \"season\": 3}"
+   }
+  },
+  {
+   "name": "SRV-LB-01b: 并发 8 线程提交相同 runId 零 500 且精确 1 次入库 + 7 次 duplicate",
+   "pass": true,
+   "info": {
+    "statuses": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ],
+    "acc": 1,
+    "dups": 7
+   }
+  },
+  {
+   "name": "SRV-LB-01c: 伪造日期返回 400 bad_date，并发 8 线程每日挑战严格 3 次成功 + 5 次限额",
+   "pass": true,
+   "info": {
+    "bad_dt": [
+     400,
+     "{\"accepted\": false, \"reason\": \"bad_date\", \"expected\": \"2026-12-13\"}"
+    ],
+    "acc": 3,
+    "cap": 5
+   }
+  },
+  {
+   "name": "SRV-LB-01f: /api/lb/daily 仅传 frame 不清空已有 title 且立即刷新 board 缓存",
+   "pass": true,
+   "info": {
+    "profile": {
+     "frame": "frame_lion_red",
+     "title": "title_lucky_sheep"
+    },
+    "board_row": {
+     "player_id": "p-cos-1",
+     "name": "特工",
+     "score": 14800,
+     "contrib": 14800,
+     "best": 14800,
+     "maxEndlessWave": 0,
+     "frame": "frame_lion_red",
+     "title": "title_lucky_sheep"
+    }
+   }
+  },
+  {
+   "name": "SRV-LB-01d: 超 16KB 载荷拒收(400/413)",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "name": "SRV-LB-01e: city_board 单 SQL JOIN + TTL 缓存命中(<50ms)",
+   "pass": true,
+   "info": {
+    "rows": 6,
+    "cold_ms": 11.28,
+    "warm_ms": 2.03
+   }
+  },
+  {
+   "name": "COOP-BOOT: 双端加载 AUDITFIX 模块并进入大厅",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "COOP-ROOM: 桌面房主建房 + 手机客机加入成功",
+   "pass": true,
+   "info": {
+    "room": "6604"
+   }
+  },
+  {
+   "name": "COMBAT-ISO: 队友开火命中目标且绝不误触发房主蓄电电容/枪械6计数",
+   "pass": true,
+   "info": {
+    "pre": {
+     "volt0": 0,
+     "shots0": 0,
+     "b0": 0
+    },
+    "post": {
+     "volt1": 0,
+     "shots1": 0,
+     "enemyDamaged": true
+    }
+   }
+  },
+  {
+   "name": "COMBAT-03: 客机实时收到并渲染刷怪预警红叉 (sn.spn)",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "COOP-06 & HPERF-01: 单包广播(无 to)生效 + 100 怪空间网格命中",
+   "pass": true,
+   "info": {
+    "af": {
+     "gridQueries": 557,
+     "gridBuilds": 426,
+     "snapBcast": 116,
+     "mobGridSep": 82,
+     "guestSnaps": 116
+    },
+    "ws_host_snap_no_to": 116,
+    "ws_host_snap_to": 0,
+    "max_snap_bytes": 2392,
+    "spawned": {
+     "enemies": 94
+    }
+   }
+  },
+  {
+   "name": "ECON-03: 第 1 波结束波尾吸金残箱不丢且双端进入商人营业",
+   "pass": true,
+   "info": {
+    "in_shop_both": true,
+    "crate_preserved": true
+   }
+  },
+  {
+   "name": "COOP-05 (Q3-A): 联机客机买装 + Ready 真实禁用 #shopRerollBtn/.buy-btn 防刷钱 + 取消准备双向解锁",
+   "pass": true,
+   "info": {
+    "bought": [
+     {
+      "mats": 2000,
+      "w": 1,
+      "it": 0,
+      "shopOpen": true
+     },
+     {
+      "mats": 1971,
+      "w": 1,
+      "it": 1
+     }
+    ],
+    "locked": {
+     "locked": true,
+     "rbExists": true,
+     "rbDisabled": true,
+     "allBuyDisabled": true,
+     "matsUnchanged": true,
+     "snpTxt": "取消准备 1/2",
+     "nwTxt": "已就绪 · 点此取消准备"
+    },
+    "host_r1": 1,
+    "unlocked": {
+     "clientReady": false,
+     "rbDisabled": false
+    },
+    "host_r2": 0
+   }
+  },
+  {
+   "name": "COMBAT-02/07/HALF-REVIVE: 第 2 波同步 + 客机 T4 不降阶 + 倒地队友半血复活 + invuln<=0.65",
+   "pass": true,
+   "info": {
+    "host_w2": {
+     "wave": 2,
+     "allyWeapons": [
+      {
+       "id": "smg",
+       "tier": 4,
+       "evolved": true
+      }
+     ],
+     "allyInvuln": 0.2,
+     "allyDead": false,
+     "allyHp": 50000,
+     "allyMaxHp": 100000,
+     "expectedHalf": 50000
+    },
+    "guest_wave": 2
+   }
+  },
+  {
+   "name": "COOP-01: 客机中途断线后房主端幽灵队友立刻清除且正常继续战斗",
+   "pass": true,
+   "info": {
+    "before": 1,
+    "after": {
+     "alliesLen": 0,
+     "rosterLen": 1,
+     "state": "playing"
+    }
+   }
+  },
+  {
+   "name": "COOP-RESTART & FLOW-04: 重连后主动念咒结算回房连续重开两局零残留且念咒音必停",
+   "pass": true,
+   "info": [
+    {
+     "round": 1,
+     "host": {
+      "wave": 1,
+      "kills": 0,
+      "allies": 1,
+      "priestOn": false,
+      "chantLooping": false,
+      "shopActive": false
+     },
+     "guest": {
+      "wave": 1,
+      "state": "playing",
+      "seq": 323
+     }
+    },
+    {
+     "round": 2,
+     "host": {
+      "wave": 1,
+      "kills": 0,
+      "allies": 1,
+      "priestOn": false,
+      "chantLooping": false,
+      "shopActive": false
+     },
+     "guest": {
+      "wave": 1,
+      "state": "playing",
+      "seq": 324
+     }
+    }
+   ]
+  },
+  {
+   "name": "COMBAT-NOWPN-ALLY: 联机和平土豆队友初始化零武器且不发射武器",
+   "pass": true,
+   "info": {
+    "found": true,
+    "weaponsLen": 0,
+    "allies": [
+     {
+      "slot": 1,
+      "charId": "balanced",
+      "wLen": 1
+     },
+     {
+      "slot": 2,
+      "charId": "pacifist",
+      "wLen": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "COOP-06 (3人房): 房主发包严格走单包广播(无 to)，双客机均持续收帧",
+   "pass": true,
+   "info": {
+    "h3_snap_no_to": 44,
+    "h3_snap_to": 0,
+    "seqA": 44,
+    "seqB": 45
+   }
+  },
+  {
+   "name": "COOP-01-SLOT-HUD: P2 掉线后留存 P3(slot 2) 在 HUD 保持 P3 标签与绿色而非错位成 P2",
+   "pass": true,
+   "info": {
+    "active": true,
+    "pTag": "P3",
+    "color": "rgb(74, 222, 128)",
+    "slots": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "COOP-02: 3 人房主迁移重开，留存客机 lastSnapSeq 复位零冻结且画面正常同步",
+   "pass": true,
+   "info": {
+    "roleB": {
+     "mode": "host",
+     "slot": 0,
+     "seq": 0,
+     "roster": 2,
+     "lobby": true
+    },
+    "roleC": {
+     "mode": "client",
+     "slot": 1,
+     "seq": 0,
+     "roster": 2,
+     "lobby": true
+    },
+    "ng_seq": [
+     6,
+     37
+    ],
+    "ng_enemies": 6
+   }
+  },
+  {
+   "name": "COOP-ENDLESS-W25-MUT (R2-FAIL-1): 联机无尽 W25->26 词条停留 450ms 零二次 finishWave，选词条后双端同步进 W26",
+   "pass": true,
+   "info": {
+    "pre": {
+     "mats0": 0
+    },
+    "wait": {
+     "mutOpen": true,
+     "ovVis": true,
+     "shopReopened": false,
+     "matsAfterWait": 0,
+     "waveWhileOpen": 25
+    },
+    "after": {
+     "hostWave": 26,
+     "guestWave": 26,
+     "mutClosed": true
+    }
+   }
+  },
+  {
+   "name": "COOP-03-HOST-LOST (R2-FAIL-2): 晋升房主含 AI Bot/能量石战中 WS 断开清 Bot 与炮台、归还能量石、切真 solo 且结算可见 #restartBtn",
+   "pass": true,
+   "info": {
+    "solo_fb": {
+     "mode": "solo",
+     "state": "playing",
+     "alliesLen": 0,
+     "botTurretsLeft": 0,
+     "stoneState": "ground",
+     "stoneCarrierNull": true,
+     "hudVis": true,
+     "coopHudHidden": true
+    },
+    "restartVisible": true
+   }
+  },
+  {
+   "name": "COOP-ZERO-ERR: 全程所有客户端 0 pageerror & 0 console.error",
+   "pass": true,
+   "info": {}
+  },
+  {
+   "name": "COOP-ZERO-HTTP-ERR: 全程静态与中继接口 0 个 4xx/5xx",
+   "pass": true,
+   "info": []
+  }
+ ],
+ "errors": {
+  "host_main": [],
+  "guest_mobile": [],
+  "guest_rejoin": [],
+  "mig_host": [],
+  "mig_guestA": [],
+  "mig_guestB": [],
+  "mig_guestC": []
+ },
+ "extra": {},
+ "sec": 87.1
+}

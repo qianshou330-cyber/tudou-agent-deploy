@@ -1,0 +1,506 @@
+{
+  "host_main": {
+    "sent": 358,
+    "sent_bytes": 332755,
+    "recv": 220,
+    "recv_bytes": 23829,
+    "snap_sent": 326,
+    "snap_with_to": 0,
+    "snap_without_to": 326,
+    "max_snap_bytes": 2392,
+    "samples": [
+      {
+        "dir": "rx",
+        "len": 100,
+        "head": "{\"type\":\"_sys\",\"event\":\"created\",\"room\":\"6604\",\"hint\":\"apac\",\"colo\":\"\",\"country\":\"\",\"label\":\"自有服务器\"}"
+      },
+      {
+        "dir": "rx",
+        "len": 83,
+        "head": "{\"type\":\"_sys\",\"event\":\"peer-join\",\"peerId\":\"f2e0227f-dc5b-4857-a403-b10c4b9d9f84\"}"
+      },
+      {
+        "dir": "tx",
+        "len": 313,
+        "head": "{\"to\":\"f2e0227f-dc5b-4857-a403-b10c4b9d9f84\",\"data\":{\"type\":\"welcome\",\"slot\":1,\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charI"
+      },
+      {
+        "dir": "tx",
+        "len": 286,
+        "head": "{\"to\":\"f2e0227f-dc5b-4857-a403-b10c4b9d9f84\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balance"
+      },
+      {
+        "dir": "rx",
+        "len": 183,
+        "head": "{\"type\":\"_data\",\"peerId\":\"f2e0227f-dc5b-4857-a403-b10c4b9d9f84\",\"data\":{\"type\":\"char\",\"bv\":\"v2-s3-20261204\",\"charId\":\"ba"
+      },
+      {
+        "dir": "tx",
+        "len": 330,
+        "head": "{\"to\":\"f2e0227f-dc5b-4857-a403-b10c4b9d9f84\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balance"
+      },
+      {
+        "dir": "tx",
+        "len": 69,
+        "head": "{\"to\":\"f2e0227f-dc5b-4857-a403-b10c4b9d9f84\",\"data\":{\"type\":\"start\"}}"
+      },
+      {
+        "dir": "tx",
+        "len": 615,
+        "head": "{\"data\":{\"type\":\"s\",\"q\":1,\"w\":1,\"t\":20,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,22,22,1,0,16,0,0,[[\"smg\",1,0]],[]],[1,\"balanced\","
+      },
+      {
+        "dir": "tx",
+        "len": 623,
+        "head": "{\"data\":{\"type\":\"s\",\"q\":2,\"w\":1,\"t\":20,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,22,22,1,0,16,0,0,[[\"smg\",1,-1.57]],[]],[1,\"balanc"
+      },
+      {
+        "dir": "tx",
+        "len": 625,
+        "head": "{\"data\":{\"type\":\"s\",\"q\":3,\"w\":1,\"t\":19.9,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,22,22,1,0,16,0,0,[[\"smg\",1,-1.57]],[]],[1,\"bala"
+      },
+      {
+        "dir": "rx",
+        "len": 102,
+        "head": "{\"type\":\"_data\",\"peerId\":\"f2e0227f-dc5b-4857-a403-b10c4b9d9f84\",\"data\":{\"type\":\"input\",\"dx\":0,\"dy\":0}}"
+      },
+      {
+        "dir": "rx",
+        "len": 102,
+        "head": "{\"type\":\"_data\",\"peerId\":\"f2e0227f-dc5b-4857-a403-b10c4b9d9f84\",\"data\":{\"type\":\"input\",\"dx\":0,\"dy\":0}}"
+      }
+    ]
+  },
+  "guest_mobile": {
+    "sent": 212,
+    "sent_bytes": 7810,
+    "recv": 322,
+    "recv_bytes": 305445,
+    "snap_sent": 0,
+    "snap_with_to": 0,
+    "snap_without_to": 0,
+    "max_snap_bytes": 0,
+    "samples": [
+      {
+        "dir": "rx",
+        "len": 147,
+        "head": "{\"type\":\"_sys\",\"event\":\"joined\",\"room\":\"6604\",\"peerId\":\"f2e0227f-dc5b-4857-a403-b10c4b9d9f84\",\"hint\":\"apac\",\"colo\":\"\",\"c"
+      },
+      {
+        "dir": "tx",
+        "len": 111,
+        "head": "{\"type\":\"char\",\"bv\":\"v2-s3-20261204\",\"charId\":\"balanced\",\"ld\":{\"w\":null,\"t\":null,\"h\":null},\"ttl\":\"\",\"ttNeed\":0}"
+      },
+      {
+        "dir": "rx",
+        "len": 284,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"welcome\",\"slot\":1,\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\""
+      },
+      {
+        "dir": "rx",
+        "len": 257,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\"h4\":\"\",\"ttl"
+      },
+      {
+        "dir": "rx",
+        "len": 301,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\"h4\":\"\",\"ttl"
+      },
+      {
+        "dir": "rx",
+        "len": 40,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"start\"}}"
+      },
+      {
+        "dir": "rx",
+        "len": 630,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":1,\"w\":1,\"t\":20,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,22,22,1,0,16,0,0,[[\"smg\",1,0]],[]]"
+      },
+      {
+        "dir": "rx",
+        "len": 638,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":2,\"w\":1,\"t\":20,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,22,22,1,0,16,0,0,[[\"smg\",1,-1.57]]"
+      },
+      {
+        "dir": "rx",
+        "len": 640,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":3,\"w\":1,\"t\":19.9,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,22,22,1,0,16,0,0,[[\"smg\",1,-1.57"
+      },
+      {
+        "dir": "tx",
+        "len": 30,
+        "head": "{\"type\":\"input\",\"dx\":0,\"dy\":0}"
+      },
+      {
+        "dir": "tx",
+        "len": 30,
+        "head": "{\"type\":\"input\",\"dx\":0,\"dy\":0}"
+      },
+      {
+        "dir": "rx",
+        "len": 640,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":4,\"w\":1,\"t\":19.8,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,22,22,1,0,16,0,0,[[\"smg\",1,-1.57"
+      }
+    ]
+  },
+  "guest_rejoin": {
+    "sent": 1,
+    "sent_bytes": 111,
+    "recv": 32,
+    "recv_bytes": 26510,
+    "snap_sent": 0,
+    "snap_with_to": 0,
+    "snap_without_to": 0,
+    "max_snap_bytes": 0,
+    "samples": [
+      {
+        "dir": "rx",
+        "len": 147,
+        "head": "{\"type\":\"_sys\",\"event\":\"joined\",\"room\":\"6604\",\"peerId\":\"9ae46f01-5265-402c-8ea2-b676af5448f2\",\"hint\":\"apac\",\"colo\":\"\",\"c"
+      },
+      {
+        "dir": "tx",
+        "len": 111,
+        "head": "{\"type\":\"char\",\"bv\":\"v2-s3-20261204\",\"charId\":\"balanced\",\"ld\":{\"w\":null,\"t\":null,\"h\":null},\"ttl\":\"\",\"ttNeed\":0}"
+      },
+      {
+        "dir": "rx",
+        "len": 282,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"welcome\",\"slot\":1,\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\""
+      },
+      {
+        "dir": "rx",
+        "len": 257,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\"h4\":\"\",\"ttl"
+      },
+      {
+        "dir": "rx",
+        "len": 301,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\"h4\":\"\",\"ttl"
+      },
+      {
+        "dir": "rx",
+        "len": 1860,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":305,\"w\":2,\"t\":15.9,\"st\":1,\"p\":[[0,\"balanced\",0,0,-1,99974,100000,2,26,44,26,0,[[\""
+      },
+      {
+        "dir": "rx",
+        "len": 1214,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":306,\"w\":2,\"t\":15.9,\"st\":1,\"p\":[[0,\"balanced\",0,0,-1,99974,100000,2,26,44,26,0,[[\""
+      },
+      {
+        "dir": "rx",
+        "len": 1276,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":307,\"w\":2,\"t\":15.8,\"st\":1,\"p\":[[0,\"balanced\",0,0,-1,99971,100000,2,28,44,27,0,[[\""
+      },
+      {
+        "dir": "rx",
+        "len": 1184,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":308,\"w\":2,\"t\":15.7,\"st\":1,\"p\":[[0,\"balanced\",0,0,-1,99971,100000,2,28,44,27,0,[[\""
+      },
+      {
+        "dir": "rx",
+        "len": 1185,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":309,\"w\":2,\"t\":15.7,\"st\":1,\"p\":[[0,\"balanced\",0,0,-1,99971,100000,2,28,44,27,0,[[\""
+      },
+      {
+        "dir": "rx",
+        "len": 1267,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":310,\"w\":2,\"t\":15.6,\"st\":1,\"p\":[[0,\"balanced\",0,0,-1,99971,100000,2,28,44,27,0,[[\""
+      },
+      {
+        "dir": "rx",
+        "len": 1311,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":311,\"w\":2,\"t\":15.6,\"st\":1,\"p\":[[0,\"balanced\",0,0,-1,99971,100000,2,28,44,27,0,[[\""
+      }
+    ]
+  },
+  "mig_host": {
+    "sent": 208,
+    "sent_bytes": 163618,
+    "recv": 157,
+    "recv_bytes": 16300,
+    "snap_sent": 184,
+    "snap_with_to": 0,
+    "snap_without_to": 184,
+    "max_snap_bytes": 1079,
+    "samples": [
+      {
+        "dir": "rx",
+        "len": 100,
+        "head": "{\"type\":\"_sys\",\"event\":\"created\",\"room\":\"2623\",\"hint\":\"apac\",\"colo\":\"\",\"country\":\"\",\"label\":\"自有服务器\"}"
+      },
+      {
+        "dir": "rx",
+        "len": 83,
+        "head": "{\"type\":\"_sys\",\"event\":\"peer-join\",\"peerId\":\"f7b526ce-8da4-4104-ba79-5524041064e4\"}"
+      },
+      {
+        "dir": "tx",
+        "len": 313,
+        "head": "{\"to\":\"f7b526ce-8da4-4104-ba79-5524041064e4\",\"data\":{\"type\":\"welcome\",\"slot\":1,\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charI"
+      },
+      {
+        "dir": "tx",
+        "len": 286,
+        "head": "{\"to\":\"f7b526ce-8da4-4104-ba79-5524041064e4\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balance"
+      },
+      {
+        "dir": "rx",
+        "len": 183,
+        "head": "{\"type\":\"_data\",\"peerId\":\"f7b526ce-8da4-4104-ba79-5524041064e4\",\"data\":{\"type\":\"char\",\"bv\":\"v2-s3-20261204\",\"charId\":\"ba"
+      },
+      {
+        "dir": "tx",
+        "len": 330,
+        "head": "{\"to\":\"f7b526ce-8da4-4104-ba79-5524041064e4\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balance"
+      },
+      {
+        "dir": "rx",
+        "len": 83,
+        "head": "{\"type\":\"_sys\",\"event\":\"peer-join\",\"peerId\":\"73735811-e3d8-43a9-b420-00305a2f21a6\"}"
+      },
+      {
+        "dir": "tx",
+        "len": 463,
+        "head": "{\"to\":\"73735811-e3d8-43a9-b420-00305a2f21a6\",\"data\":{\"type\":\"welcome\",\"slot\":2,\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charI"
+      },
+      {
+        "dir": "tx",
+        "len": 436,
+        "head": "{\"to\":\"f7b526ce-8da4-4104-ba79-5524041064e4\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balance"
+      },
+      {
+        "dir": "tx",
+        "len": 436,
+        "head": "{\"to\":\"73735811-e3d8-43a9-b420-00305a2f21a6\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balance"
+      },
+      {
+        "dir": "rx",
+        "len": 183,
+        "head": "{\"type\":\"_data\",\"peerId\":\"73735811-e3d8-43a9-b420-00305a2f21a6\",\"data\":{\"type\":\"char\",\"bv\":\"v2-s3-20261204\",\"charId\":\"ba"
+      },
+      {
+        "dir": "tx",
+        "len": 481,
+        "head": "{\"to\":\"f7b526ce-8da4-4104-ba79-5524041064e4\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balance"
+      }
+    ]
+  },
+  "mig_guestA": {
+    "sent": 32,
+    "sent_bytes": 1049,
+    "recv": 54,
+    "recv_bytes": 39745,
+    "snap_sent": 0,
+    "snap_with_to": 0,
+    "snap_without_to": 0,
+    "max_snap_bytes": 0,
+    "samples": [
+      {
+        "dir": "rx",
+        "len": 147,
+        "head": "{\"type\":\"_sys\",\"event\":\"joined\",\"room\":\"2623\",\"peerId\":\"f7b526ce-8da4-4104-ba79-5524041064e4\",\"hint\":\"apac\",\"colo\":\"\",\"c"
+      },
+      {
+        "dir": "tx",
+        "len": 111,
+        "head": "{\"type\":\"char\",\"bv\":\"v2-s3-20261204\",\"charId\":\"balanced\",\"ld\":{\"w\":null,\"t\":null,\"h\":null},\"ttl\":\"\",\"ttNeed\":0}"
+      },
+      {
+        "dir": "rx",
+        "len": 284,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"welcome\",\"slot\":1,\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\""
+      },
+      {
+        "dir": "rx",
+        "len": 257,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\"h4\":\"\",\"ttl"
+      },
+      {
+        "dir": "rx",
+        "len": 301,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\"h4\":\"\",\"ttl"
+      },
+      {
+        "dir": "rx",
+        "len": 407,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\"h4\":\"\",\"ttl"
+      },
+      {
+        "dir": "rx",
+        "len": 452,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\"h4\":\"\",\"ttl"
+      },
+      {
+        "dir": "rx",
+        "len": 452,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\"h4\":\"\",\"ttl"
+      },
+      {
+        "dir": "rx",
+        "len": 40,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"start\"}}"
+      },
+      {
+        "dir": "rx",
+        "len": 695,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":1,\"w\":1,\"t\":20,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,22,22,1,0,16,0,0,[[\"smg\",1,0]],[]]"
+      },
+      {
+        "dir": "rx",
+        "len": 703,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":2,\"w\":1,\"t\":20,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,22,22,1,0,16,0,0,[[\"smg\",1,-1.57]]"
+      },
+      {
+        "dir": "rx",
+        "len": 705,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":3,\"w\":1,\"t\":19.9,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,22,22,1,0,16,0,0,[[\"smg\",1,-1.57"
+      }
+    ]
+  },
+  "mig_guestB": {
+    "sent": 217,
+    "sent_bytes": 70017,
+    "recv": 261,
+    "recv_bytes": 169125,
+    "snap_sent": 88,
+    "snap_with_to": 0,
+    "snap_without_to": 88,
+    "max_snap_bytes": 874,
+    "samples": [
+      {
+        "dir": "rx",
+        "len": 147,
+        "head": "{\"type\":\"_sys\",\"event\":\"joined\",\"room\":\"2623\",\"peerId\":\"73735811-e3d8-43a9-b420-00305a2f21a6\",\"hint\":\"apac\",\"colo\":\"\",\"c"
+      },
+      {
+        "dir": "tx",
+        "len": 111,
+        "head": "{\"type\":\"char\",\"bv\":\"v2-s3-20261204\",\"charId\":\"balanced\",\"ld\":{\"w\":null,\"t\":null,\"h\":null},\"ttl\":\"\",\"ttNeed\":0}"
+      },
+      {
+        "dir": "rx",
+        "len": 434,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"welcome\",\"slot\":2,\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\""
+      },
+      {
+        "dir": "rx",
+        "len": 407,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\"h4\":\"\",\"ttl"
+      },
+      {
+        "dir": "rx",
+        "len": 452,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\"h4\":\"\",\"ttl"
+      },
+      {
+        "dir": "tx",
+        "len": 111,
+        "head": "{\"type\":\"char\",\"bv\":\"v2-s3-20261204\",\"charId\":\"pacifist\",\"ld\":{\"w\":null,\"t\":null,\"h\":null},\"ttl\":\"\",\"ttNeed\":0}"
+      },
+      {
+        "dir": "rx",
+        "len": 452,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\"h4\":\"\",\"ttl"
+      },
+      {
+        "dir": "rx",
+        "len": 40,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"start\"}}"
+      },
+      {
+        "dir": "rx",
+        "len": 695,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":1,\"w\":1,\"t\":20,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,22,22,1,0,16,0,0,[[\"smg\",1,0]],[]]"
+      },
+      {
+        "dir": "rx",
+        "len": 703,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":2,\"w\":1,\"t\":20,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,22,22,1,0,16,0,0,[[\"smg\",1,-1.57]]"
+      },
+      {
+        "dir": "rx",
+        "len": 705,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":3,\"w\":1,\"t\":19.9,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,22,22,1,0,16,0,0,[[\"smg\",1,-1.57"
+      },
+      {
+        "dir": "tx",
+        "len": 30,
+        "head": "{\"type\":\"input\",\"dx\":0,\"dy\":0}"
+      }
+    ]
+  },
+  "mig_guestC": {
+    "sent": 62,
+    "sent_bytes": 2492,
+    "recv": 122,
+    "recv_bytes": 85822,
+    "snap_sent": 0,
+    "snap_with_to": 0,
+    "snap_without_to": 0,
+    "max_snap_bytes": 0,
+    "samples": [
+      {
+        "dir": "rx",
+        "len": 147,
+        "head": "{\"type\":\"_sys\",\"event\":\"joined\",\"room\":\"2623\",\"peerId\":\"55e4c347-fffb-4b5b-bc81-6ba38a45840b\",\"hint\":\"apac\",\"colo\":\"\",\"c"
+      },
+      {
+        "dir": "tx",
+        "len": 111,
+        "head": "{\"type\":\"char\",\"bv\":\"v2-s3-20261204\",\"charId\":\"balanced\",\"ld\":{\"w\":null,\"t\":null,\"h\":null},\"ttl\":\"\",\"ttNeed\":0}"
+      },
+      {
+        "dir": "rx",
+        "len": 433,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"welcome\",\"slot\":1,\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\""
+      },
+      {
+        "dir": "rx",
+        "len": 408,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\"h4\":\"\",\"ttl"
+      },
+      {
+        "dir": "rx",
+        "len": 919,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":166,\"w\":1,\"t\":10,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,99982,100000,2,3,44,7,0,[[\"smg\","
+      },
+      {
+        "dir": "rx",
+        "len": 452,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"lobby\",\"roster\":[{\"slot\":0,\"name\":\"P1 房主\",\"charId\":\"balanced\",\"isBot\":false,\"h4\":\"\",\"ttl"
+      },
+      {
+        "dir": "rx",
+        "len": 908,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":167,\"w\":1,\"t\":10,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,99979,100000,2,3,44,7,0,[[\"smg\","
+      },
+      {
+        "dir": "rx",
+        "len": 850,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":168,\"w\":1,\"t\":9.9,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,99979,100000,2,6,44,8,0,[[\"smg\""
+      },
+      {
+        "dir": "rx",
+        "len": 850,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":169,\"w\":1,\"t\":9.9,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,99979,100000,2,6,44,8,0,[[\"smg\""
+      },
+      {
+        "dir": "rx",
+        "len": 893,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":170,\"w\":1,\"t\":9.8,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,99979,100000,2,6,44,8,0,[[\"smg\""
+      },
+      {
+        "dir": "rx",
+        "len": 848,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":171,\"w\":1,\"t\":9.7,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,99979,100000,2,6,44,8,0,[[\"smg\""
+      },
+      {
+        "dir": "rx",
+        "len": 848,
+        "head": "{\"type\":\"_data\",\"data\":{\"type\":\"s\",\"q\":172,\"w\":1,\"t\":9.7,\"st\":1,\"p\":[[0,\"balanced\",0,0,1,99979,100000,2,6,44,8,0,[[\"smg\""
+      }
+    ]
+  }
+}

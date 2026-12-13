@@ -1,0 +1,47 @@
+{
+  "_note": "替换型：装备 hat4_demoman 时 ①bone \"hat\" 的 part 指向 \"hat4\"（枢轴 (208,72)、z72、父骨骼 face 不变）；②parts.body.file 换成 body_nohat.webp（尺寸/位置/枢轴与原 body 一致，已去掉头盔残留与下巴带、补全头顶）；③隐藏 brow_l/brow_r（这两件在现有包里其实是头盔帽檐的残线，不是眉毛；怒眉画在 eye_l/eye_r 里）。卸下时全部还原。引信火星由程序在 points.fuseTip 画粒子。",
+  "equip": {
+    "swap_bone_part": {
+      "hat": "hat4"
+    },
+    "parts_override": {
+      "body": {
+        "file": "body_nohat.webp"
+      }
+    },
+    "hide_bones": [
+      "brow_l",
+      "brow_r"
+    ],
+    "points_override": {
+      "headTop": [
+        208.0,
+        26.0
+      ]
+    }
+  },
+  "parts": {
+    "hat4": {
+      "file": "hat4.webp",
+      "x": 70,
+      "y": 4,
+      "w": 250,
+      "h": 134,
+      "pivot": [
+        208.0,
+        72.0
+      ],
+      "z": 72
+    }
+  },
+  "bone_hat_pivot": [
+    208.0,
+    72.0
+  ],
+  "points": {
+    "fuseTip": [
+      191.0,
+      4.0
+    ]
+  }
+}

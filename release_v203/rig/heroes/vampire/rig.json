@@ -1,0 +1,323 @@
+{
+  "name": "hero_vampire",
+  "title": "吸血鬼土豆",
+  "id": "vampire",
+  "space": "2x of the 192px game sprite (384x384); game draws the hero at 66px => scale 66/384",
+  "size": [
+    384,
+    384
+  ],
+  "outline": [
+    18,
+    6,
+    5
+  ],
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "pivot": [
+        208.0,
+        352.0
+      ],
+      "part": null
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "pivot": [
+        208.0,
+        296.0
+      ],
+      "part": "body"
+    },
+    {
+      "name": "cape_l",
+      "parent": "body",
+      "pivot": [
+        104.0,
+        200.0
+      ],
+      "part": "cape_l"
+    },
+    {
+      "name": "cape_r",
+      "parent": "body",
+      "pivot": [
+        280.0,
+        200.0
+      ],
+      "part": "cape_r"
+    },
+    {
+      "name": "foot_l",
+      "parent": "body",
+      "pivot": [
+        176.0,
+        340.0
+      ],
+      "part": "foot_l"
+    },
+    {
+      "name": "foot_r",
+      "parent": "body",
+      "pivot": [
+        244.0,
+        340.0
+      ],
+      "part": "foot_r"
+    },
+    {
+      "name": "arm_r",
+      "parent": "body",
+      "pivot": [
+        292.0,
+        244.0
+      ],
+      "part": "arm_r"
+    },
+    {
+      "name": "arm_l",
+      "parent": "body",
+      "pivot": [
+        104.0,
+        244.0
+      ],
+      "part": "arm_l"
+    },
+    {
+      "name": "face",
+      "parent": "body",
+      "pivot": [
+        208.0,
+        160.0
+      ],
+      "part": null
+    },
+    {
+      "name": "eye_l",
+      "parent": "face",
+      "pivot": [
+        172.0,
+        160.0
+      ],
+      "part": "eye_l"
+    },
+    {
+      "name": "eye_r",
+      "parent": "face",
+      "pivot": [
+        248.0,
+        160.0
+      ],
+      "part": "eye_r"
+    },
+    {
+      "name": "brow_l",
+      "parent": "face",
+      "pivot": [
+        172.0,
+        132.0
+      ],
+      "part": "brow_l"
+    },
+    {
+      "name": "brow_r",
+      "parent": "face",
+      "pivot": [
+        248.0,
+        132.0
+      ],
+      "part": "brow_r"
+    },
+    {
+      "name": "mouth",
+      "parent": "face",
+      "pivot": [
+        208.0,
+        192.0
+      ],
+      "part": "mouth"
+    }
+  ],
+  "parts": {
+    "cape_l": {
+      "file": "cape_l.webp",
+      "x": 26.5,
+      "y": 130.5,
+      "w": 95,
+      "h": 184,
+      "pivot": [
+        104.0,
+        200.0
+      ],
+      "z": 12
+    },
+    "cape_r": {
+      "file": "cape_r.webp",
+      "x": 275.0,
+      "y": 130.5,
+      "w": 86,
+      "h": 184,
+      "pivot": [
+        280.0,
+        200.0
+      ],
+      "z": 12
+    },
+    "arm_l": {
+      "file": "arm_l.webp",
+      "x": 66.0,
+      "y": 215.0,
+      "w": 72,
+      "h": 76,
+      "pivot": [
+        104.0,
+        244.0
+      ],
+      "z": 80
+    },
+    "arm_r": {
+      "file": "arm_r.webp",
+      "x": 250.0,
+      "y": 214.0,
+      "w": 72,
+      "h": 76,
+      "pivot": [
+        292.0,
+        244.0
+      ],
+      "z": 22
+    },
+    "foot_l": {
+      "file": "foot_l.webp",
+      "x": 139.0,
+      "y": 298.5,
+      "w": 58,
+      "h": 59,
+      "pivot": [
+        176.0,
+        340.0
+      ],
+      "z": 30
+    },
+    "foot_r": {
+      "file": "foot_r.webp",
+      "x": 248.0,
+      "y": 298.5,
+      "w": 49,
+      "h": 54,
+      "pivot": [
+        244.0,
+        340.0
+      ],
+      "z": 30
+    },
+    "eye_l": {
+      "file": "eye_l.webp",
+      "x": 157.0,
+      "y": 122.0,
+      "w": 53,
+      "h": 48,
+      "pivot": [
+        172.0,
+        160.0
+      ],
+      "z": 60
+    },
+    "eye_r": {
+      "file": "eye_r.webp",
+      "x": 251.0,
+      "y": 122.0,
+      "w": 39,
+      "h": 46,
+      "pivot": [
+        248.0,
+        160.0
+      ],
+      "z": 60
+    },
+    "brow_l": {
+      "file": "brow_l.webp",
+      "x": 158.5,
+      "y": 117.5,
+      "w": 34,
+      "h": 8,
+      "pivot": [
+        172.0,
+        132.0
+      ],
+      "z": 62
+    },
+    "brow_r": {
+      "file": "brow_r.webp",
+      "x": 264.0,
+      "y": 116.5,
+      "w": 29,
+      "h": 12,
+      "pivot": [
+        248.0,
+        132.0
+      ],
+      "z": 62
+    },
+    "mouth": {
+      "file": "mouth.webp",
+      "x": 192.0,
+      "y": 163.5,
+      "w": 72,
+      "h": 28,
+      "pivot": [
+        208.0,
+        192.0
+      ],
+      "z": 61
+    },
+    "body": {
+      "file": "body.webp",
+      "x": 17.0,
+      "y": 26.0,
+      "w": 350,
+      "h": 332,
+      "pivot": [
+        208.0,
+        296.0
+      ],
+      "z": 50
+    }
+  },
+  "points": {
+    "headTop": [
+      208.0,
+      36.0
+    ],
+    "eyes": [
+      208.0,
+      160.0
+    ],
+    "mouth": [
+      208.0,
+      192.0
+    ],
+    "chest": [
+      208.0,
+      248.0
+    ],
+    "feetL": [
+      176.0,
+      340.0
+    ],
+    "feetR": [
+      244.0,
+      340.0
+    ],
+    "handL": [
+      96.0,
+      256.0
+    ],
+    "handR": [
+      300.0,
+      256.0
+    ]
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "version": "2.0.3",
+  "build_dir": "release_v203",
+  "baseline_dir": "release_v202_m",
+  "baseline_md5": "e713c6cbe28e761a774e56e6e4ca3398",
+  "index_md5": "397a459bd8997f8d1e0677fba5bd2f1e",
+  "index_raw_bytes": 1735505,
+  "index_gzip9_bytes": 584162,
+  "index_gzip_kb_audit": 573,
+  "first_playable_4g_sec": 3.61,
+  "generated_at_bj": "2026-12-13 22:05:00",
+  "deployed": false,
+  "policy_note": "Strict D29 compliance: local build and verification only; production server untouched.",
+  "totals": {
+    "new_e2e_passed": 55,
+    "new_e2e_total": 55,
+    "regression_passed": 258,
+    "regression_total": 258,
+    "all_assertions_passed": 313,
+    "all_assertions_total": 313,
+    "all_assertions_failed": 0,
+    "verifiers_passed": 4,
+    "verifiers_total": 4,
+    "balance_sim_runs": 2160,
+    "balance_sim_all_pass": true
+  },
+  "independent_verifiers": [
+    {
+      "role": "Combat & Physics Verifier",
+      "verdict": "PASS",
+      "target_md5": "397a459bd8997f8d1e0677fba5bd2f1e"
+    },
+    {
+      "role": "Economy Input & State Verifier",
+      "verdict": "PASS",
+      "target_md5": "397a459bd8997f8d1e0677fba5bd2f1e"
+    },
+    {
+      "role": "Perf Visual & Server Verifier",
+      "verdict": "PASS",
+      "target_md5": "397a459bd8997f8d1e0677fba5bd2f1e"
+    },
+    {
+      "role": "Coop Sync & Relay Final Verifier",
+      "verdict": "PASS",
+      "target_md5": "397a459bd8997f8d1e0677fba5bd2f1e"
+    }
+  ],
+  "perf_snapshot": {
+    "m390_2d_avg_ms_before": 65.09,
+    "m390_2d_avg_ms_after": 27.92,
+    "m390_2d_p95_ms_before": 78.8,
+    "m390_2d_p95_ms_after": 37.9,
+    "m412_2d_avg_ms_before": 66.13,
+    "m412_2d_avg_ms_after": 28.24,
+    "pc1080_center_2d_avg_ms_before": 60.73,
+    "pc1080_center_2d_avg_ms_after": 36.99,
+    "pc1080_freeze_pct_before": 18.5,
+    "pc1080_freeze_pct_after": 0
+  },
+  "balance_sim_s3": {
+    "total_runs": 2160,
+    "avg_death_wave": 8.15,
+    "d1_win_rate_pct": 48.33,
+    "max_tag_ratio": 1.27,
+    "all_pass": true
+  },
+  "suites": [
+    {
+      "id": "NEW-01",
+      "name": "tools/auditfixtest/test_coop_e2e.py",
+      "category": "new_audit_e2e",
+      "passed": 28,
+      "total": 28,
+      "failed": 0
+    },
+    {
+      "id": "NEW-02",
+      "name": "tools/auditfixtest/test_solo_e2e.py",
+      "category": "new_audit_e2e",
+      "passed": 27,
+      "total": 27,
+      "failed": 0
+    },
+    {
+      "id": "REG-01",
+      "name": "tools/perf3test/test_mobperf.py",
+      "category": "regression",
+      "passed": 7,
+      "total": 7,
+      "failed": 0
+    },
+    {
+      "id": "REG-02",
+      "name": "tools/perf3test/test_hitperf.py",
+      "category": "regression",
+      "passed": 8,
+      "total": 8,
+      "failed": 0
+    },
+    {
+      "id": "REG-03",
+      "name": "tools/perf3test/test_telfix.py",
+      "category": "regression",
+      "passed": 6,
+      "total": 6,
+      "failed": 0
+    },
+    {
+      "id": "REG-04",
+      "name": "tools/perf3test/test_ebtop.py",
+      "category": "regression",
+      "passed": 7,
+      "total": 7,
+      "failed": 0
+    },
+    {
+      "id": "REG-05",
+      "name": "tools/perf3test/test_perf3.py",
+      "category": "regression",
+      "passed": 16,
+      "total": 16,
+      "failed": 0
+    },
+    {
+      "id": "REG-06",
+      "name": "tools/m4test/test_gfx2.py",
+      "category": "regression",
+      "passed": 15,
+      "total": 15,
+      "failed": 0
+    },
+    {
+      "id": "REG-07",
+      "name": "tools/icon1test/no_emoji.py",
+      "category": "regression",
+      "passed": 4,
+      "total": 4,
+      "failed": 0
+    },
+    {
+      "id": "REG-08",
+      "name": "tools/m7test/test_pn1.py",
+      "category": "regression",
+      "passed": 10,
+      "total": 10,
+      "failed": 0
+    },
+    {
+      "id": "REG-09",
+      "name": "tools/m7test/test_theme1.py",
+      "category": "regression",
+      "passed": 8,
+      "total": 8,
+      "failed": 0
+    },
+    {
+      "id": "REG-10",
+      "name": "tools/m7test/test_compat.py",
+      "category": "regression",
+      "passed": 8,
+      "total": 8,
+      "failed": 0
+    },
+    {
+      "id": "REG-11",
+      "name": "tools/m7test/test_audit.py",
+      "category": "regression",
+      "passed": 9,
+      "total": 9,
+      "failed": 0
+    },
+    {
+      "id": "REG-12",
+      "name": "tools/m7test/test_m8_s3.py",
+      "category": "regression",
+      "passed": 8,
+      "total": 8,
+      "failed": 0
+    },
+    {
+      "id": "REG-13",
+      "name": "tools/m7test/test_ta_shop2.py",
+      "category": "regression",
+      "passed": 7,
+      "total": 7,
+      "failed": 0
+    },
+    {
+      "id": "REG-14",
+      "name": "tools/m7test/test_m7a.py",
+      "category": "regression",
+      "passed": 7,
+      "total": 7,
+      "failed": 0
+    },
+    {
+      "id": "REG-15",
+      "name": "tools/m7test/test_m7b.py",
+      "category": "regression",
+      "passed": 5,
+      "total": 5,
+      "failed": 0
+    },
+    {
+      "id": "REG-16",
+      "name": "tools/m6test/test_m6.py",
+      "category": "regression",
+      "passed": 11,
+      "total": 11,
+      "failed": 0
+    },
+    {
+      "id": "REG-17",
+      "name": "tools/m2test/test_perf1.py",
+      "category": "regression",
+      "passed": 28,
+      "total": 28,
+      "failed": 0
+    },
+    {
+      "id": "REG-18",
+      "name": "tools/m1test/regress_m1.py",
+      "category": "regression",
+      "passed": 52,
+      "total": 52,
+      "failed": 0
+    },
+    {
+      "id": "REG-19",
+      "name": "tools/m1test/coop_matrix.py",
+      "category": "regression",
+      "passed": 20,
+      "total": 20,
+      "failed": 0
+    },
+    {
+      "id": "REG-20",
+      "name": "tools/m7test/test_lbsrv_v2.py",
+      "category": "regression",
+      "passed": 10,
+      "total": 10,
+      "failed": 0
+    },
+    {
+      "id": "REG-21",
+      "name": "tools/m6test/test_lbsrv_daily.py",
+      "category": "regression",
+      "passed": 6,
+      "total": 6,
+      "failed": 0
+    },
+    {
+      "id": "REG-22",
+      "name": "tools/m5test/test_lbsrv_s2.py",
+      "category": "regression",
+      "passed": 6,
+      "total": 6,
+      "failed": 0
+    }
+  ]
+}

@@ -236,6 +236,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--url', default='http://127.0.0.1:8212/')
     ap.add_argument('--out', default='docs/v202_hp_build')
+    ap.add_argument('--expect-ver', default='2.0.2')
     a = ap.parse_args()
     out = pathlib.Path(a.out) if pathlib.Path(a.out).is_absolute() else ROOT / a.out
     shots = out / 'shots'
@@ -359,7 +360,10 @@ def main():
             vj = pg3.evaluate("async () => (await fetch('version.json')).json()")
             pn_txt = pg3.evaluate("""() => {
                 window.__pn1.open();
-                const t = (document.getElementById('pnOverlay') || document.body).innerText || '';
+                const getTxt = () => (document.getElementById('pnOverlay') || document.body).innerText || '';
+                let t = getTxt();
+                const hb = document.getElementById('pnHistBtn');
+                if (hb) { hb.click(); t += '\\n' + getTxt(); }
                 window.__pn1.close();
                 return t;
             }""")
@@ -465,7 +469,7 @@ def main():
             )
             R.check(
                 'HITPERF-8 version.json & PN1 v2.0.2 公告含优化项 + 全程 0 pageerror / 0 静态 4xx/5xx',
-                vj.get('ver') == '2.0.2' and vj.get('theme') == 'winter'
+                vj.get('ver') == a.expect_ver and vj.get('theme') == 'winter'
                 and ('高速渲染' in pn_txt) and ('怪物受击动画' in pn_txt) and ('大粉色圆盘' in pn_txt)
                 and len(errs) == 0 and len(bad_reqs) == 0,
                 {'vj': vj, 'errs': errs, 'bad_reqs': bad_reqs},
